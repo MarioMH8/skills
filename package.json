@@ -5,7 +5,7 @@
   "description": "Agent skills for planning, building and shipping software.",
   "type": "module",
   "scripts": {
-    "validate": "node scripts/validate.ts",
+    "validate": "bun scripts/validate.ts",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
