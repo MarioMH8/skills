@@ -2,7 +2,7 @@
   "name": "mariomh-skills",
   "version": "0.0.0",
   "private": true,
-  "description": "Portable agent skills for MarioMH's workflow, stack and repository conventions.",
+  "description": "Agent skills for planning, building and shipping software.",
   "type": "module",
   "packageManager": "bun@1.4.5",
   "scripts": {

@@ -1,6 +1,6 @@
 # Contributing
 
-This repository is a personal skill library. Contributions are welcome when
+This repository is a portable skill library. Contributions are welcome when
 they keep the contract in [AGENTS.md](AGENTS.md) intact.
 
 ## Adding or changing a skill

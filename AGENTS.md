@@ -20,8 +20,8 @@ installed.
 
 ### Harness-neutral vocabulary
 
-Skills must read the same in OpenCode, Copilot, Hermes and any other agent.
-Describe intent, not a product command:
+Skills must read the same in every agent that loads them. Describe intent, not
+a product command:
 
 - Prefer "delegate to a background agent if the harness supports it" over a
   concrete tool name.
@@ -35,9 +35,8 @@ reference file, clearly marked.
 
 ### No secrets, no local state
 
-No tokens, credentials, private hostnames, IP addresses or absolute paths from
-a personal machine. Examples use placeholders such as `${REPOSITORY}` or
-`owner/repo`.
+No tokens, credentials, private hostnames, IP addresses or absolute paths.
+Examples use placeholders such as `${REPOSITORY}` or `owner/repo`.
 
 ## Categories
 
@@ -77,7 +76,7 @@ on every push and pull request.
 
 ## What does not belong here
 
-- Skills for one product only (for example a blog workflow, a Hermes-only
-  preference, or a harness debugger). Those live in the agent profile, not in
-  the portable library.
+- Skills for one product only (for example a blog workflow, a product-specific
+  preference, or a harness debugger). Those belong to that product or agent,
+  not to a portable library.
 - Vendored copies of other people's skills. Adapt the idea, write the text.
