@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "note": "Provenance of adapted skills. This is not an integrity lock: editing a skill never invalidates an entry. License values are 'not verified' until the upstream LICENSE file has been read; the frontmatter scan only found no license field.",
+  "sources": {
+    "mattpocock/skills": {
+      "license": "not verified",
+      "inspired": ["route", "sharpen", "spec", "review", "chart", "probe"]
+    },
+    "gentleman-programming/gentle-ai": {
+      "license": "not verified",
+      "inspired": ["commits", "pr"]
+    },
+    "leonxlnx/taste-skill": {
+      "license": "not verified",
+      "inspired": ["design"]
+    },
+    "pbakaus/impeccable": {
+      "license": "not verified",
+      "inspired": ["design"]
+    },
+    "anthropics/skills": {
+      "license": "not verified",
+      "inspired": ["skills"]
+    }
+  }
+}
