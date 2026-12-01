@@ -6,7 +6,7 @@
 
 [![ci](https://github.com/MarioMH8/skills/actions/workflows/ci.yml/badge.svg)](https://github.com/MarioMH8/skills/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-Apache--2.0-2f81f7.svg)](LICENSE)
-[![skills](https://img.shields.io/badge/skills-26-6e7781.svg)](manifest.json)
+[![skills](https://img.shields.io/badge/skills-27-6e7781.svg)](manifest.json)
 [![npx skills](https://img.shields.io/badge/npx-skills-8957e5.svg)](https://skills.sh)
 
 </div>
@@ -31,7 +31,7 @@ flowchart TD
 | Layer | Question | Skills |
 | --- | --- | --- |
 | `flow` | When, and in what order? | `route` `grill` `spec` `implement` `fix` `diagnose` `review` `triage` `chart` `probe` |
-| `stack` | How is the code written? | `typescript` `testing` `hexagonal` `react` `radix` `tailwind` `a11y` `astro` `design` |
+| `stack` | How is the code written? | `typescript` `testing` `hexagonal` `react` `radix` `tailwind` `a11y` `astro` `design` `linting` |
 | `meta` | How is the work recorded and delivered? | `agents` `context` `commits` `pr` `migrate` `skills` `wait-what` |
 
 `route` is the only router. It reads the repository first — `AGENTS.md`,
@@ -102,12 +102,11 @@ Details and scope rules: [docs/install.md](docs/install.md).
 
 ## Status
 
-The whole `flow` layer is implemented: `route`, `grill`, `spec`, `implement`,
-`fix`, `diagnose`, `review`, `triage`, `chart` and `probe`. The `stack` and
-`meta` layers are declared in [`manifest.json`](manifest.json) and land next.
+Flow and stack are implemented: the 10 process skills and the 10 stack skills.
+The `meta` layer is declared in [`manifest.json`](manifest.json) and lands next.
 
-`node scripts/validate.ts` checks the contract: frontmatter, category/name
-match, references, harness-neutral vocabulary and secrets. It runs in CI.
+`bun run validate` checks the contract: frontmatter, category/name match,
+references, harness-neutral vocabulary and secrets. It runs in CI.
 
 ## Roadmap
 

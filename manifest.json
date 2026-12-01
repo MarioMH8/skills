@@ -99,7 +99,7 @@
     "typescript": {
       "category": "stack",
       "core": true,
-      "status": "planned",
+      "status": "active",
       "description": "TypeScript strict patterns: const types, flat interfaces, imports and no any.",
       "replaces": [
         "typescript"
@@ -108,7 +108,7 @@
     "testing": {
       "category": "stack",
       "core": true,
-      "status": "planned",
+      "status": "active",
       "description": "TDD cycle, test structure, Object Mother and in-memory ports by layer.",
       "replaces": [
         "typescript-tdd",
@@ -118,7 +118,7 @@
     "hexagonal": {
       "category": "stack",
       "core": true,
-      "status": "planned",
+      "status": "active",
       "description": "Hexagonal architecture folders, naming, barrels and layer responsibilities.",
       "replaces": [
         "typescript-hexagonal"
@@ -127,7 +127,7 @@
     "react": {
       "category": "stack",
       "core": true,
-      "status": "planned",
+      "status": "active",
       "description": "React 19 patterns with the compiler: no manual memoization, actions and ref as prop.",
       "replaces": [
         "react-19"
@@ -136,7 +136,7 @@
     "radix": {
       "category": "stack",
       "core": true,
-      "status": "planned",
+      "status": "active",
       "description": "Radix UI wrapper patterns, typing, asChild and data-state styling.",
       "replaces": [
         "radix-ui"
@@ -146,7 +146,7 @@
     "tailwind": {
       "category": "stack",
       "core": true,
-      "status": "planned",
+      "status": "active",
       "description": "Tailwind 4 styling: cn(), CVA variants and no var() or hex in className.",
       "replaces": [
         "tailwind-4"
@@ -155,7 +155,7 @@
     "a11y": {
       "category": "stack",
       "core": true,
-      "status": "planned",
+      "status": "active",
       "description": "WCAG 2.2 patterns for focus, dialogs, forms and live regions.",
       "replaces": [
         "accessibility"
@@ -164,14 +164,14 @@
     "astro": {
       "category": "stack",
       "core": true,
-      "status": "planned",
+      "status": "active",
       "description": "Astro site conventions: content collections, layouts, islands and image handling.",
       "replaces": []
     },
     "design": {
       "category": "stack",
       "core": true,
-      "status": "planned",
+      "status": "active",
       "description": "Design direction and anti-slop standards for landing pages, portfolios and redesigns.",
       "replaces": [
         "design-taste-frontend",
@@ -248,6 +248,13 @@
       "replaces": [
         "wait-what"
       ]
+    },
+    "linting": {
+      "category": "stack",
+      "core": true,
+      "status": "active",
+      "description": "Keep @hexadrop/eslint-config green: import order, tabs, sorted props and the cache.",
+      "replaces": []
     }
   }
 }
