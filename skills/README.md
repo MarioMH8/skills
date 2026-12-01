@@ -16,7 +16,7 @@ skills/
   linked from the body.
 - A skill that is declared but not written yet stays `status: planned` and has
   no directory.
-- `bun run validate` enforces all of the above.
+- `node scripts/validate.ts` enforces all of the above.
 
 Categories keep `npx skills` discovery working: the CLI walks up to three
 levels under `skills/`, so `skills/flow/route/SKILL.md` is found as `route`.

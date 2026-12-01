@@ -102,12 +102,12 @@ Details and scope rules: [docs/install.md](docs/install.md).
 
 ## Status
 
-All 26 skills are declared in [`manifest.json`](manifest.json); none is
-implemented yet. `route`, `grill`, `spec`, `implement`, `fix`, `diagnose` and
-`review` are the first ones landing because they define the flow.
+The whole `flow` layer is implemented: `route`, `grill`, `spec`, `implement`,
+`fix`, `diagnose`, `review`, `triage`, `chart` and `probe`. The `stack` and
+`meta` layers are declared in [`manifest.json`](manifest.json) and land next.
 
-`bun run validate` checks the contract: frontmatter, category/name match,
-references, harness-neutral vocabulary and secrets. It runs in CI.
+`node scripts/validate.ts` checks the contract: frontmatter, category/name
+match, references, harness-neutral vocabulary and secrets. It runs in CI.
 
 ## Roadmap
 

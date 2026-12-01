@@ -1,0 +1,69 @@
+---
+name: fix
+description: >
+  Fast path for a small bug: issue, reproduction, test, minimal fix, review and
+  commit. Use when the bug has a known trigger, the change is small, and the
+  repository's issue gate can be satisfied without a spec.
+license: Apache-2.0
+metadata:
+  author: mariomh8
+  version: "1.0"
+  category: flow
+---
+
+# Fix
+
+The fast path skips planning, not accountability. There is always an issue.
+
+## Limits
+
+Stay on the fast path only when all of these are true:
+
+- One production file, or about 80 changed lines.
+- No public contract, data format or URL change.
+- No new dependency.
+- The cause is understood; the reproduction is stable.
+
+If any limit breaks, stop and switch to `diagnose` or `spec`. A refactor
+smuggled into a bug fix is not a fast path.
+
+## Step 1 — read the gate
+
+- `CONTRIBUTING.md`, `AGENTS.md` and `docs/agents/*`.
+- Does the repository require an approved issue before a pull request?
+- Which checks run on a pull request?
+
+The repository's gate wins over this skill. Where no gate exists, open a
+`type:bug` issue before touching code.
+
+## Step 2 — reproduce
+
+- Write the smallest failing test, or a command that fails for the right reason.
+- Confirm it fails before the fix and passes after.
+- If the cause is not obvious after a short attempt, switch to `diagnose`. Do
+  not guess your way through a loop.
+
+## Step 3 — fix
+
+- Minimal change: the smallest diff that makes the reproduction pass.
+- No drive-by cleanups, no renamed files, no dependency bumps.
+- Run the narrow suite, then the repository's required checks.
+
+## Step 4 — review and commit
+
+- Run `review` on the diff.
+- Use `commits` for the work unit: test, fix and record together.
+- Add a changeset only when package behavior changed.
+
+## Step 5 — pull request
+
+- Body: what broke, the reproduction, the fix, the checks run.
+- Link the issue with `Closes #<n>`.
+- Never merge or deploy.
+
+## Never
+
+- Fix without a reproduction.
+- Skip the issue the repository requires.
+- Bundle a refactor or a style sweep.
+- Claim a check passed when it could not run.

@@ -10,7 +10,7 @@ they keep the contract in [AGENTS.md](AGENTS.md) intact.
 2. Add the entry to `manifest.json` (`status: planned`).
 3. Create `skills/<category>/<name>/SKILL.md` and set the manifest entry to
    `status: active`.
-4. Run `bun run validate`.
+4. Run `node scripts/validate.ts`.
 5. Open a pull request with the validation output.
 
 ## Commit convention

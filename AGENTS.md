@@ -67,7 +67,7 @@ The repository being worked on wins over any skill here. Inside this library,
 ## Validate
 
 ```bash
-bun run validate
+node scripts/validate.ts
 ```
 
 The validator checks the manifest, the frontmatter, the category/name match,

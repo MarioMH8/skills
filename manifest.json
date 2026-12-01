@@ -5,107 +5,142 @@
     "route": {
       "category": "flow",
       "core": true,
-      "status": "planned",
+      "status": "active",
       "description": "Decide which workflow and which skills fit the task at hand.",
-      "replaces": ["ask-matt"]
+      "replaces": [
+        "ask-matt"
+      ]
     },
     "grill": {
       "category": "flow",
       "core": true,
-      "status": "planned",
+      "status": "active",
       "description": "Interview the user to stress-test an idea, a plan or a design before committing to it.",
-      "replaces": ["grilling", "grill-me", "grill-with-docs"]
+      "replaces": [
+        "grilling",
+        "grill-me",
+        "grill-with-docs"
+      ]
     },
     "spec": {
       "category": "flow",
       "core": true,
-      "status": "planned",
+      "status": "active",
       "description": "Turn a conversation into a spec and a GitHub issue hierarchy with dependencies.",
-      "replaces": ["to-spec", "to-tickets"]
+      "replaces": [
+        "to-spec",
+        "to-tickets"
+      ]
     },
     "implement": {
       "category": "flow",
       "core": true,
-      "status": "planned",
+      "status": "active",
       "description": "Implement one approved ticket with TDD, review and an implementation record.",
-      "replaces": ["implement"]
+      "replaces": [
+        "implement"
+      ]
     },
     "fix": {
       "category": "flow",
       "core": true,
-      "status": "planned",
+      "status": "active",
       "description": "Fast path for a small bug: issue, reproduction, test, fix, review and commit.",
       "replaces": []
     },
     "diagnose": {
       "category": "flow",
       "core": true,
-      "status": "planned",
+      "status": "active",
       "description": "Diagnose a hard bug or a performance regression from a tight feedback loop.",
-      "replaces": ["diagnosing-bugs", "systematic-debugging"]
+      "replaces": [
+        "diagnosing-bugs",
+        "systematic-debugging"
+      ]
     },
     "review": {
       "category": "flow",
       "core": true,
-      "status": "planned",
+      "status": "active",
       "description": "Review a diff against the repository standards and the ticket spec.",
-      "replaces": ["code-review", "requesting-code-review"]
+      "replaces": [
+        "code-review",
+        "requesting-code-review"
+      ]
     },
     "triage": {
       "category": "flow",
       "core": true,
-      "status": "planned",
+      "status": "active",
       "description": "Turn external issues and pull requests into labelled, agent-ready briefs.",
-      "replaces": ["triage"]
+      "replaces": [
+        "triage"
+      ]
     },
     "chart": {
       "category": "flow",
       "core": false,
-      "status": "planned",
+      "status": "active",
       "description": "Map a large effort as decision tickets before committing to a build.",
-      "replaces": ["wayfinder"]
+      "replaces": [
+        "wayfinder"
+      ]
     },
     "probe": {
       "category": "flow",
       "core": false,
-      "status": "planned",
+      "status": "active",
       "description": "Build a throwaway prototype to answer one design question.",
-      "replaces": ["prototype", "spike"]
+      "replaces": [
+        "prototype",
+        "spike"
+      ]
     },
     "typescript": {
       "category": "stack",
       "core": true,
       "status": "planned",
       "description": "TypeScript strict patterns: const types, flat interfaces, imports and no any.",
-      "replaces": ["typescript"]
+      "replaces": [
+        "typescript"
+      ]
     },
     "testing": {
       "category": "stack",
       "core": true,
       "status": "planned",
       "description": "TDD cycle, test structure, Object Mother and in-memory ports by layer.",
-      "replaces": ["typescript-tdd", "tdd"]
+      "replaces": [
+        "typescript-tdd",
+        "tdd"
+      ]
     },
     "hexagonal": {
       "category": "stack",
       "core": true,
       "status": "planned",
       "description": "Hexagonal architecture folders, naming, barrels and layer responsibilities.",
-      "replaces": ["typescript-hexagonal"]
+      "replaces": [
+        "typescript-hexagonal"
+      ]
     },
     "react": {
       "category": "stack",
       "core": true,
       "status": "planned",
       "description": "React 19 patterns with the compiler: no manual memoization, actions and ref as prop.",
-      "replaces": ["react-19"]
+      "replaces": [
+        "react-19"
+      ]
     },
     "radix": {
       "category": "stack",
       "core": true,
       "status": "planned",
       "description": "Radix UI wrapper patterns, typing, asChild and data-state styling.",
-      "replaces": ["radix-ui"],
+      "replaces": [
+        "radix-ui"
+      ],
       "transition": "base-ui"
     },
     "tailwind": {
@@ -113,14 +148,18 @@
       "core": true,
       "status": "planned",
       "description": "Tailwind 4 styling: cn(), CVA variants and no var() or hex in className.",
-      "replaces": ["tailwind-4"]
+      "replaces": [
+        "tailwind-4"
+      ]
     },
     "a11y": {
       "category": "stack",
       "core": true,
       "status": "planned",
       "description": "WCAG 2.2 patterns for focus, dialogs, forms and live regions.",
-      "replaces": ["accessibility"]
+      "replaces": [
+        "accessibility"
+      ]
     },
     "astro": {
       "category": "stack",
@@ -134,56 +173,81 @@
       "core": true,
       "status": "planned",
       "description": "Design direction and anti-slop standards for landing pages, portfolios and redesigns.",
-      "replaces": ["design-taste-frontend", "high-end-visual-design", "redesign-existing-projects", "brandkit", "impeccable", "antislop-code", "no-ai-slop"]
+      "replaces": [
+        "design-taste-frontend",
+        "high-end-visual-design",
+        "redesign-existing-projects",
+        "brandkit",
+        "impeccable",
+        "antislop-code",
+        "no-ai-slop"
+      ]
     },
     "agents": {
       "category": "meta",
       "core": true,
       "status": "planned",
       "description": "Write progressive-disclosure AGENTS.md guides for repositories.",
-      "replaces": ["agents-progressive-disclosure"]
+      "replaces": [
+        "agents-progressive-disclosure"
+      ]
     },
     "context": {
       "category": "meta",
       "core": true,
       "status": "planned",
       "description": "Keep CONTEXT-MAP, CONTEXT, ADRs and implementation records consistent.",
-      "replaces": ["domain-modeling"]
+      "replaces": [
+        "domain-modeling"
+      ]
     },
     "commits": {
       "category": "meta",
       "core": true,
       "status": "planned",
       "description": "Plan commits as reviewable work units with Conventional Commits and changesets.",
-      "replaces": ["work-unit-commits"]
+      "replaces": [
+        "work-unit-commits"
+      ]
     },
     "pr": {
       "category": "meta",
       "core": true,
       "status": "planned",
       "description": "Open pull requests that match the repository gates, labels and review rules.",
-      "replaces": ["gentle-ai-chained-pr", "comment-writer"]
+      "replaces": [
+        "gentle-ai-chained-pr",
+        "comment-writer"
+      ]
     },
     "skills": {
       "category": "meta",
       "core": true,
       "status": "planned",
       "description": "Create, edit and audit agent skills, and write documents agents consume.",
-      "replaces": ["skill-creator", "writing-for-agents", "skill-library-audits"]
+      "replaces": [
+        "skill-creator",
+        "writing-for-agents",
+        "skill-library-audits"
+      ]
     },
     "migrate": {
       "category": "meta",
       "core": false,
       "status": "planned",
       "description": "Migrate a repository to the hexadrop conventions using pocket-forge as reference.",
-      "replaces": ["migrate-hexadrop-repository"]
+      "replaces": [
+        "migrate-hexadrop-repository"
+      ]
     },
     "wait-what": {
       "category": "meta",
       "core": false,
       "status": "planned",
       "description": "Re-pitch a message that did not land, with the context the reader was missing.",
-      "replaces": ["wait-what"]
+      "replaces": [
+        "wait-what"
+      ]
     }
   }
 }
