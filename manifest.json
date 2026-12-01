@@ -9,11 +9,11 @@
       "description": "Decide which workflow and which skills fit the task at hand.",
       "replaces": ["ask-matt"]
     },
-    "sharpen": {
+    "grill": {
       "category": "flow",
       "core": true,
       "status": "planned",
-      "description": "Interview the user to sharpen an idea, a plan or a design before committing to it.",
+      "description": "Interview the user to stress-test an idea, a plan or a design before committing to it.",
       "replaces": ["grilling", "grill-me", "grill-with-docs"]
     },
     "spec": {
@@ -178,7 +178,7 @@
       "description": "Migrate a repository to the hexadrop conventions using pocket-forge as reference.",
       "replaces": ["migrate-hexadrop-repository"]
     },
-    "rephrase": {
+    "wait-what": {
       "category": "meta",
       "core": false,
       "status": "planned",

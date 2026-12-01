@@ -8,7 +8,7 @@ is an adaptation, `sources.json` records the origin.
 
 - **mattpocock/skills** — the idea of a routing skill, the grilling interview,
   spec-to-ticket flow, two-axis code review and phase boundaries. `route`,
-  `sharpen`, `spec`, `review`, `chart` and `probe` start from that thinking.
+  `grill`, `spec`, `review`, `chart` and `probe` start from that thinking.
 - **gentleman-programming/gentle-ai** — work-unit commits, chained pull
   requests and warm review comments. `commits` and `pr` build on it.
 

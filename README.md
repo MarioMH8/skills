@@ -8,12 +8,12 @@ source of truth for the laptop (OpenCode, Copilot and any other agent that reads
 
 ```
 skills/
-├── flow/    the process: route, sharpen, spec, implement, fix, diagnose,
+├── flow/    the process: route, grill, spec, implement, fix, diagnose,
 │            review, triage, chart, probe
 ├── stack/   how code is written: typescript, testing, hexagonal, react,
 │            radix, tailwind, a11y, astro, design
 └── meta/    how work is documented and delivered: agents, context, commits,
-             pr, migrate, skills, rephrase
+             pr, migrate, skills, wait-what
 ```
 
 Categories are two levels under `skills/`, which keeps `npx skills` discovery
@@ -46,7 +46,7 @@ directly, but `route` decides when a task needs the full process.
 | Speed | When | Path |
 | --- | --- | --- |
 | Fast | Small bug, one production file, no contract change | `fix`: issue → repro → test → fix → `review` → `commits` |
-| Standard | Feature with verifiable acceptance criteria, one session | `sharpen` → `spec` → `implement` → `review` → `pr` |
+| Standard | Feature with verifiable acceptance criteria, one session | `grill` → `spec` → `implement` → `review` → `pr` |
 | Epic | Multi-session, multi-package or open design decisions | `chart` → `spec` → `implement` per leaf → `docs/content` per task |
 
 **A bug always has an issue.** The fast path skips the spec and the ticket
