@@ -1,0 +1,8 @@
+{
+  "extends": "@hexadrop/tsconfig",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"]
+  },
+  "include": ["scripts/**/*.ts"]
+}

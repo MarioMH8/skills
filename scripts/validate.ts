@@ -4,9 +4,36 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+type Category = "flow" | "stack" | "meta";
+type Status = "planned" | "active" | "deprecated";
+
+interface Entry {
+  category: Category;
+  core: boolean;
+  status: Status;
+  description: string;
+  replaces?: string[];
+  replacedBy?: string;
+  transition?: string;
+}
+
+interface Manifest {
+  version: number;
+  skills: Record<string, Entry>;
+}
+
+interface Skill {
+  category: Category;
+  name: string;
+  dir: string;
+  file: string;
+}
+
+type Frontmatter = Record<string, string>;
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const CATEGORIES = ["flow", "stack", "meta"];
-const STATUSES = ["planned", "active", "deprecated"];
+const CATEGORIES: Category[] = ["flow", "stack", "meta"];
+const STATUSES: Status[] = ["planned", "active", "deprecated"];
 const BANNED = ["/clear", "/compact", "Skill tool", "~/.claude", "disable-model-invocation"];
 const SECRETS = [
   /\bghp_[A-Za-z0-9]{20,}/,
@@ -16,38 +43,45 @@ const SECRETS = [
   /-----BEGIN [A-Z ]*PRIVATE KEY-----/,
 ];
 
-const errors = [];
-const warnings = [];
-const fail = (message) => errors.push(message);
-const warn = (message) => warnings.push(message);
-const clean = (value) => String(value ?? "").replace(/^["']|["']$/g, "").trim();
+const errors: string[] = [];
+const warnings: string[] = [];
+const fail = (message: string): void => {
+  errors.push(message);
+};
+const warn = (message: string): void => {
+  warnings.push(message);
+};
+const clean = (value: string | undefined): string =>
+  String(value ?? "").replace(/^["']|["']$/g, "").trim();
 
-function parseFrontmatter(text) {
+function parseFrontmatter(text: string): Frontmatter | null {
   const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
   if (!match) return null;
 
-  const lines = match[1].split(/\r?\n/);
-  const flat = {};
-  let current = null;
+  const lines = (match[1] ?? "").split(/\r?\n/);
+  const flat: Frontmatter = {};
+  let current: string | null = null;
   let index = 0;
 
   while (index < lines.length) {
-    const raw = lines[index];
+    const raw = lines[index] ?? "";
     const keyMatch = raw.match(/^\s*([A-Za-z0-9_-]+):\s*(.*)$/);
     if (!keyMatch) {
       index += 1;
       continue;
     }
 
-    const indent = (raw.match(/^\s*/) || [""])[0].length;
-    const key = keyMatch[1];
-    let value = keyMatch[2].trim();
+    const indent = raw.length - raw.trimStart().length;
+    const key = keyMatch[1] ?? "";
+    let value = (keyMatch[2] ?? "").trim();
 
     if (value === ">" || value === "|" || value === ">-" || value === "|-") {
-      const block = [];
+      const block: string[] = [];
       index += 1;
-      while (index < lines.length && (/^\s+/.test(lines[index]) || lines[index].trim() === "")) {
-        block.push(lines[index].trim());
+      while (index < lines.length) {
+        const line = lines[index] ?? "";
+        if (!/^\s+/.test(line) && line.trim() !== "") break;
+        block.push(line.trim());
         index += 1;
       }
       value = block.filter(Boolean).join(" ");
@@ -69,8 +103,8 @@ function parseFrontmatter(text) {
   return flat;
 }
 
-async function collectSkills() {
-  const found = [];
+async function collectSkills(): Promise<Skill[]> {
+  const found: Skill[] = [];
   const skillsRoot = path.join(ROOT, "skills");
 
   for (const category of CATEGORIES) {
@@ -90,7 +124,7 @@ async function collectSkills() {
   }
 
   for (const entry of await readdir(skillsRoot, { withFileTypes: true })) {
-    if (!entry.isDirectory() || CATEGORIES.includes(entry.name)) continue;
+    if (!entry.isDirectory() || CATEGORIES.includes(entry.name as Category)) continue;
     if (existsSync(path.join(skillsRoot, entry.name, "SKILL.md"))) {
       warn(`skills/${entry.name}/ uses a flat layout; move it under skills/<category>/`);
     }
@@ -99,12 +133,13 @@ async function collectSkills() {
   return found;
 }
 
-function checkReferences(skill, text) {
+function checkReferences(skill: Skill, text: string): void {
   const linkPattern = /\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g;
   for (const match of text.matchAll(linkPattern)) {
     const target = match[1];
+    if (!target) continue;
     if (/^(https?:|mailto:|#)/.test(target) || target.includes("{")) continue;
-    const cleanTarget = decodeURIComponent(target.split("#")[0]);
+    const cleanTarget = decodeURIComponent(target.split("#")[0] ?? "");
     const resolved = path.resolve(skill.dir, cleanTarget);
     if (!existsSync(resolved)) {
       fail(`${skill.name}: broken reference ${target}`);
@@ -113,18 +148,20 @@ function checkReferences(skill, text) {
 }
 
 const manifestPath = path.join(ROOT, "manifest.json");
-if (!existsSync(manifestPath)) {
-  console.error("manifest.json not found");
-  process.exit(1);
+
+async function readManifest(): Promise<Manifest> {
+  if (!existsSync(manifestPath)) throw new Error("manifest.json not found");
+  try {
+    return JSON.parse(await readFile(manifestPath, "utf8")) as Manifest;
+  } catch (error) {
+    throw new Error(`manifest.json is not valid JSON: ${(error as Error).message}`);
+  }
 }
 
-let manifest;
-try {
-  manifest = JSON.parse(await readFile(manifestPath, "utf8"));
-} catch (error) {
-  console.error(`manifest.json is not valid JSON: ${error.message}`);
+const manifest = await readManifest().catch((error: Error) => {
+  console.error(error.message);
   process.exit(1);
-}
+});
 
 const entries = manifest.skills ?? {};
 const declared = Object.keys(entries);
@@ -189,13 +226,14 @@ for (const skill of found) {
     fail(`${skill.name}: SKILL.md has no frontmatter`);
     continue;
   }
-  if (frontmatter.name !== skill.name) {
-    fail(`${skill.name}: frontmatter name is "${frontmatter.name}"`);
+  if (frontmatter["name"] !== skill.name) {
+    fail(`${skill.name}: frontmatter name is "${frontmatter["name"]}"`);
   }
-  if (!frontmatter.description || frontmatter.description.length < 10 || frontmatter.description.length > 1024) {
+  const description = frontmatter["description"] ?? "";
+  if (description.length < 10 || description.length > 1024) {
     fail(`${skill.name}: description must be between 10 and 1024 characters`);
   }
-  if (frontmatter.license !== "Apache-2.0") {
+  if (frontmatter["license"] !== "Apache-2.0") {
     fail(`${skill.name}: license must be Apache-2.0`);
   }
   if (clean(frontmatter["metadata.author"]).toLowerCase() !== "mariomh8") {

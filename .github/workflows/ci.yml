@@ -14,7 +14,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
       - uses: actions/setup-node@v5
         with:
-          node-version: 22
-      - run: node scripts/validate.mjs
+          node-version: 26
+      - run: bun install
+      - run: bun run typecheck
+      - run: node scripts/validate.ts
