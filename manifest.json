@@ -255,6 +255,15 @@
       "status": "active",
       "description": "Keep @hexadrop/eslint-config green: import order, tabs, sorted props and the cache.",
       "replaces": []
+    },
+    "simplify": {
+      "category": "flow",
+      "core": false,
+      "status": "active",
+      "description": "Remove unnecessary complexity from a recent diff without changing behaviour.",
+      "replaces": [
+        "simplify-code"
+      ]
     }
   }
 }

@@ -44,6 +44,7 @@ If a file is missing, continue. Do not create it as part of routing.
 | --- | --- |
 | A failing test, a crash, wrong behaviour with a known trigger | `fix`, or `diagnose` when the cause is not obvious |
 | A feature with acceptance criteria | `grill` → `spec` → `implement` |
+| A working diff that is correct but noisy | `simplify`, before `review` |
 | Several packages, several sessions, or an undecided approach | `chart` |
 | An issue or pull request you did not create | `triage` |
 | A repository that does not follow the conventions yet | `migrate` |
