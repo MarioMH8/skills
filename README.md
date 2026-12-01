@@ -102,8 +102,7 @@ Details and scope rules: [docs/install.md](docs/install.md).
 
 ## Status
 
-Flow and stack are implemented: the 10 process skills and the 10 stack skills.
-The `meta` layer is declared in [`manifest.json`](manifest.json) and lands next.
+All 27 skills are implemented: 10 in `flow`, 10 in `stack` and 7 in `meta`.
 
 `bun run validate` checks the contract: frontmatter, category/name match,
 references, harness-neutral vocabulary and secrets. It runs in CI.

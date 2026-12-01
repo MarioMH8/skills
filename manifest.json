@@ -186,7 +186,7 @@
     "agents": {
       "category": "meta",
       "core": true,
-      "status": "planned",
+      "status": "active",
       "description": "Write progressive-disclosure AGENTS.md guides for repositories.",
       "replaces": [
         "agents-progressive-disclosure"
@@ -195,7 +195,7 @@
     "context": {
       "category": "meta",
       "core": true,
-      "status": "planned",
+      "status": "active",
       "description": "Keep CONTEXT-MAP, CONTEXT, ADRs and implementation records consistent.",
       "replaces": [
         "domain-modeling"
@@ -204,7 +204,7 @@
     "commits": {
       "category": "meta",
       "core": true,
-      "status": "planned",
+      "status": "active",
       "description": "Plan commits as reviewable work units with Conventional Commits and changesets.",
       "replaces": [
         "work-unit-commits"
@@ -213,7 +213,7 @@
     "pr": {
       "category": "meta",
       "core": true,
-      "status": "planned",
+      "status": "active",
       "description": "Open pull requests that match the repository gates, labels and review rules.",
       "replaces": [
         "gentle-ai-chained-pr",
@@ -223,7 +223,7 @@
     "skills": {
       "category": "meta",
       "core": true,
-      "status": "planned",
+      "status": "active",
       "description": "Create, edit and audit agent skills, and write documents agents consume.",
       "replaces": [
         "skill-creator",
@@ -234,7 +234,7 @@
     "migrate": {
       "category": "meta",
       "core": false,
-      "status": "planned",
+      "status": "active",
       "description": "Migrate a repository to the hexadrop conventions using pocket-forge as reference.",
       "replaces": [
         "migrate-hexadrop-repository"
@@ -243,7 +243,7 @@
     "wait-what": {
       "category": "meta",
       "core": false,
-      "status": "planned",
+      "status": "active",
       "description": "Re-pitch a message that did not land, with the context the reader was missing.",
       "replaces": [
         "wait-what"
