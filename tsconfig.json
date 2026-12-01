@@ -2,7 +2,7 @@
   "extends": "@hexadrop/tsconfig",
   "compilerOptions": {
     "noEmit": true,
-    "types": ["node"]
+    "types": ["bun"]
   },
   "include": ["scripts/**/*.ts"]
 }
