@@ -51,6 +51,9 @@ If a file is missing, continue. Do not create it as part of routing.
 | A repository that does not follow the conventions yet | `migrate` |
 | A merge or rebase in progress | `pr` (conflict section) |
 | A message that did not land | `wait-what` |
+| A question that needs primary-source facts | `research`, then `grill` or `spec` |
+| A module interface or seam that is not settled | `codebase-design`, before `spec` or `testing` |
+| A finished session that should improve the next one | `retro` |
 
 ## Step 3 — choose the speed
 
