@@ -29,7 +29,8 @@ a vague ticket and discover the scope in the diff.
 
 - The issue and all its comments.
 - The parent story and the epic, for context.
-- `CONTEXT.md`, `CONTEXT-MAP.md` and the ADRs that touch the area.
+- `GLOSSARY.md` (or legacy `CONTEXT.md`), `GLOSSARY-MAP.md` (or legacy
+  `CONTEXT-MAP.md`) and the ADRs that touch the area.
 - `AGENTS.md`, `CONTRIBUTING.md`, `docs/agents/*`.
 
 ## Step 2 — claim and branch

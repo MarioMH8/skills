@@ -62,6 +62,7 @@ steps and no rules is a checklist. Most useful skills mix both.
   behaviour into context.
 
 More: [writing-for-agents.md](references/writing-for-agents.md).
+Skill-specific mechanics: [skill-mechanics.md](references/skill-mechanics.md).
 
 ## Editing an existing skill
 

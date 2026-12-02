@@ -48,7 +48,7 @@ Executed on <date>:
 - Epic #<n>
 - Parent #<n>
 - Related ADR: `docs/adr/NNNN-*.md`
-- Glossary: `CONTEXT.md`
+- Glossary: `GLOSSARY.md` (or legacy `CONTEXT.md`)
 ```
 
 Rules:

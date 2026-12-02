@@ -1,18 +1,18 @@
 # Context templates
 
-## CONTEXT-MAP.md
+## GLOSSARY-MAP.md
 
 ```markdown
-# Context Map
+# Glossary Map
 
 This repository uses a multi-context domain layout. Each context has its own
-`CONTEXT.md`.
+`GLOSSARY.md`.
 
-- **<Context>** — `packages/<name>/CONTEXT.md`. <One line.>
-- **<Context>** — `plugins/<name>/CONTEXT.md`. <One line.>
+- **<Context>** — `packages/<name>/GLOSSARY.md`. <One line.>
+- **<Context>** — `plugins/<name>/GLOSSARY.md`. <One line.>
 ```
 
-## CONTEXT.md
+## GLOSSARY.md
 
 ```markdown
 # <Context>
@@ -36,6 +36,14 @@ Rules:
 - Definition first, avoided synonyms after.
 - A term that needs a diagram is two terms.
 - Do not add a term until it is resolved.
+- No implementation details.
+
+## Legacy names
+
+Before `GLOSSARY.md`, the same files were called `CONTEXT-MAP.md` and
+`CONTEXT.md`. Read whichever exists; prefer the glossary names. Never create
+both. In a legacy repository, keep `CONTEXT.md` until the file is edited, then
+rename it and update the map and links in the same commit.
 
 ## ADR
 
@@ -98,5 +106,5 @@ Executed on <date>:
 - Epic #<n>
 - Parent #<n>
 - Related ADR: `docs/adr/NNNN-*.md`
-- Glossary: `CONTEXT.md`
+- Glossary: `GLOSSARY.md`
 ```

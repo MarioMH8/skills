@@ -60,8 +60,9 @@ you have reached a shared understanding.
 
 When the repository has the files, record decisions while they are fresh:
 
-- `CONTEXT.md` — when a term is resolved, add `**Term**: definition` with an
-  `_Avoid_:` line for the synonyms the project rejects.
+- `GLOSSARY.md` (or legacy `CONTEXT.md`) — when a term is resolved, add
+  `**Term**: definition` with an `_Avoid_:` line for the synonyms the project
+  rejects.
 - `docs/adr/NNNN-*.md` — when the decision is hard to reverse: context,
   decision, consequences, alternatives.
 

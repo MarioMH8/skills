@@ -27,7 +27,8 @@ The message failed. Repeating it louder will fail again.
 1. **Name the gap.** What did the reader not have: a term, a decision, a step?
 2. **Give the context first.** One or two sentences that make the rest legible.
 3. **Say it plainly.** Short sentences, no jargon that was not defined.
-4. **Use the project's words.** If `CONTEXT.md` exists, use its terms exactly.
+4. **Use the project's words.** If `GLOSSARY.md` exists (or the legacy
+   `CONTEXT.md`), use its terms exactly.
 5. **End with the question or the next action.** Do not leave an open essay.
 
 ## Shape
@@ -48,8 +49,8 @@ What I need from you: <one question, or "nothing, continue">.
 - Do not defend the original message.
 - Do not introduce a new topic while re-pitching.
 - Do not ask three questions to fix one misunderstanding.
-- If the gap is a missing term, add it to `CONTEXT.md` when the repository has
-  one.
+- If the gap is a missing term, add it to `GLOSSARY.md` (or the legacy
+  `CONTEXT.md`) when the repository has one.
 
 ## Handoff
 

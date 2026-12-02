@@ -32,7 +32,8 @@ Skip it when the task is already a leaf ticket (`implement`), an obvious bug
 Read what exists, never what you expect:
 
 - `AGENTS.md`, `CONTRIBUTING.md`, `docs/agents/*`
-- `CONTEXT-MAP.md`, `CONTEXT.md`, `docs/adr/`
+- `GLOSSARY-MAP.md`, `GLOSSARY.md` (or legacy `CONTEXT-MAP.md`, `CONTEXT.md`),
+  `docs/adr/`
 - issue templates and labels (`gh label list`)
 - `package.json` scripts and the base branch
 
@@ -83,7 +84,7 @@ Repositories differ. When something is missing:
 
 - No `kind:*` labels: create flat issues and link them with `Part of #N`.
 - No sub-issues: put the checklist in the parent body.
-- No `CONTEXT.md`: skip the glossary, do not create one.
+- No glossary: skip it, do not create one.
 - No approval labels: the repository has no approval gate; do not invent one.
 - No `docs/content/`: the record goes in the issue comment instead.
 

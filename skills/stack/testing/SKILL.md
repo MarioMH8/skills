@@ -1,21 +1,25 @@
 ---
 name: testing
 description: >
-  Write tests with Bun, the right file layout and the repository's Object
-  Mother and mock conventions. Use when adding a test, designing a test
-  structure, fixing a failing suite, or deciding what belongs in a domain,
-  application or component test.
+  Write tests with Bun at pre-agreed seams, with the right file layout and the
+  repository's Object Mother and mock conventions. Use when adding a test,
+  designing a test structure, fixing a failing suite, or deciding what belongs
+  in a domain, application or component test.
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.0"
+  version: "2.0"
   category: stack
 ---
 
 # Testing
 
-A test is a promise that the behaviour will keep working. Test behaviour, not
-the shape of the implementation.
+A test is a promise that the behaviour will keep working. Test behaviour through
+public interfaces, not the shape of the implementation. Code can change
+entirely; the tests should not.
+
+When exploring the codebase, read `GLOSSARY.md` (or legacy `CONTEXT.md`) so test
+names and interface vocabulary match the project's language.
 
 ## Runner
 
@@ -32,6 +36,23 @@ source, mothers and mocks. The root script already includes it; add it when
 running `bun test` directly.
 
 `vitest` only appears in legacy repositories. Do not introduce it in new code.
+
+## Seams: where tests go
+
+A **seam** is the public boundary you test at: the interface where you observe
+behaviour without reaching inside.
+
+- **Agree the seams before writing tests.** Name each one and say what it catches
+  and what it misses. No test at an unconfirmed seam.
+- Test only at seams, never against internals.
+- One vertical slice at a time: one test, one minimal implementation, repeat.
+  Each test is a tracer bullet that responds to what the last cycle taught you.
+- Prefer the narrowest seam that still exercises the real call path. A unit test
+  that cannot reproduce the chain that triggered the bug gives false confidence.
+
+When the shape of the interface is itself in question, settle it first with
+`hexagonal` or `chart`; the test should not be the place where the seam is
+discovered.
 
 ## File layout
 
@@ -97,8 +118,25 @@ export default class MockEntityRepository extends EntityRepository {
 - **Components**: Testing Library, user-visible output. The design system
   snapshots `tagName`, `children`, `textContent` and `classList`.
 
-## Rules
+## Anti-patterns
 
+- **Implementation-coupled**: mocks internal collaborators, tests private
+  methods, or verifies through a side channel. The tell: the test breaks when
+  you refactor and behaviour has not changed.
+- **Tautological**: the assertion recomputes the expected value the way the code
+  does (`expect(add(a, b)).toBe(a + b)`), so it passes by construction. Expected
+  values come from an independent source: a known-good literal, a worked example,
+  the spec.
+- **Horizontal slicing**: all tests first, then all implementation. Bulk tests
+  verify imagined behaviour. Work in vertical slices instead.
+
+## Rules of the loop
+
+- **Red before green.** Write the failing test first, then only enough code to
+  pass it. Do not anticipate future tests or add speculative features.
+- **One slice at a time.** One seam, one test, one minimal implementation.
+- **Refactoring is not part of the loop.** It belongs to `simplify` or `review`,
+  not to the red-green cycle.
 - Arrange, act, assert: no assertions in the arrange block.
 - One behaviour per test; a test name that needs "and" is two tests.
 - Prefer `getByRole`, `getByLabelText` and `getByText` over test ids.

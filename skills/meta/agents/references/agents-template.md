@@ -28,7 +28,7 @@ Shared root tasks: branches, commits, pull requests and releases.
 
 - [Issue tracker](docs/agents/issue-tracker.md) — where issues live.
 - [Triage labels](docs/agents/triage-labels.md) — the label vocabulary.
-- [Domain docs](docs/agents/domain.md) — CONTEXT-MAP and ADRs.
+- [Domain docs](docs/agents/domain.md) — GLOSSARY-MAP and ADRs.
 ```
 
 ## development.md
