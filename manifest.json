@@ -9,6 +9,14 @@
       "description": "Decide which workflow and which skills fit the task at hand.",
       "replaces": [
         "ask-matt"
+      ],
+      "adaptedFrom": [
+        {
+          "source": "mattpocock/skills",
+          "skills": [
+            "ask-matt"
+          ]
+        }
       ]
     },
     "grill": {
@@ -20,6 +28,16 @@
         "grilling",
         "grill-me",
         "grill-with-docs"
+      ],
+      "adaptedFrom": [
+        {
+          "source": "mattpocock/skills",
+          "skills": [
+            "grilling",
+            "grill-me",
+            "grill-with-docs"
+          ]
+        }
       ]
     },
     "spec": {
@@ -30,6 +48,15 @@
       "replaces": [
         "to-spec",
         "to-tickets"
+      ],
+      "adaptedFrom": [
+        {
+          "source": "mattpocock/skills",
+          "skills": [
+            "to-spec",
+            "to-tickets"
+          ]
+        }
       ]
     },
     "implement": {
@@ -39,6 +66,14 @@
       "description": "Implement one approved ticket with TDD, review and an implementation record.",
       "replaces": [
         "implement"
+      ],
+      "adaptedFrom": [
+        {
+          "source": "mattpocock/skills",
+          "skills": [
+            "implement"
+          ]
+        }
       ]
     },
     "fix": {
@@ -56,6 +91,21 @@
       "replaces": [
         "diagnosing-bugs",
         "systematic-debugging"
+      ],
+      "adaptedFrom": [
+        {
+          "source": "mattpocock/skills",
+          "skills": [
+            "diagnosing-bugs"
+          ]
+        },
+        {
+          "source": "obra/superpowers",
+          "skills": [
+            "systematic-debugging"
+          ],
+          "via": "Hermes bundled skill"
+        }
       ]
     },
     "review": {
@@ -66,6 +116,21 @@
       "replaces": [
         "code-review",
         "requesting-code-review"
+      ],
+      "adaptedFrom": [
+        {
+          "source": "mattpocock/skills",
+          "skills": [
+            "code-review"
+          ]
+        },
+        {
+          "source": "obra/superpowers",
+          "skills": [
+            "requesting-code-review"
+          ],
+          "via": "Hermes bundled skill"
+        }
       ]
     },
     "triage": {
@@ -75,6 +140,14 @@
       "description": "Turn external issues and pull requests into labelled, agent-ready briefs.",
       "replaces": [
         "triage"
+      ],
+      "adaptedFrom": [
+        {
+          "source": "mattpocock/skills",
+          "skills": [
+            "triage"
+          ]
+        }
       ]
     },
     "chart": {
@@ -84,6 +157,14 @@
       "description": "Map a large effort as decision tickets before committing to a build.",
       "replaces": [
         "wayfinder"
+      ],
+      "adaptedFrom": [
+        {
+          "source": "mattpocock/skills",
+          "skills": [
+            "wayfinder"
+          ]
+        }
       ]
     },
     "probe": {
@@ -94,6 +175,21 @@
       "replaces": [
         "prototype",
         "spike"
+      ],
+      "adaptedFrom": [
+        {
+          "source": "mattpocock/skills",
+          "skills": [
+            "prototype"
+          ]
+        },
+        {
+          "source": "gsd-build/get-shit-done",
+          "skills": [
+            "spike"
+          ],
+          "via": "Hermes bundled skill"
+        }
       ]
     },
     "typescript": {
@@ -113,6 +209,14 @@
       "replaces": [
         "typescript-tdd",
         "tdd"
+      ],
+      "adaptedFrom": [
+        {
+          "source": "mattpocock/skills",
+          "skills": [
+            "tdd"
+          ]
+        }
       ]
     },
     "hexagonal": {
@@ -181,6 +285,35 @@
         "impeccable",
         "antislop-code",
         "no-ai-slop"
+      ],
+      "adaptedFrom": [
+        {
+          "source": "leonxlnx/taste-skill",
+          "skills": [
+            "design-taste-frontend",
+            "high-end-visual-design",
+            "redesign-existing-projects",
+            "brandkit"
+          ]
+        },
+        {
+          "source": "pbakaus/impeccable",
+          "skills": [
+            "impeccable"
+          ]
+        },
+        {
+          "source": "petergyang/no-ai-slop",
+          "skills": [
+            "no-ai-slop"
+          ]
+        },
+        {
+          "source": "miqdadbadjuber/anti-slop",
+          "skills": [
+            "antislop-code"
+          ]
+        }
       ]
     },
     "agents": {
@@ -199,6 +332,14 @@
       "description": "Keep CONTEXT-MAP, CONTEXT, ADRs and implementation records consistent.",
       "replaces": [
         "domain-modeling"
+      ],
+      "adaptedFrom": [
+        {
+          "source": "mattpocock/skills",
+          "skills": [
+            "domain-modeling"
+          ]
+        }
       ]
     },
     "commits": {
@@ -208,6 +349,14 @@
       "description": "Plan commits as reviewable work units with Conventional Commits and changesets.",
       "replaces": [
         "work-unit-commits"
+      ],
+      "adaptedFrom": [
+        {
+          "source": "gentleman-programming/gentle-ai",
+          "skills": [
+            "work-unit-commits"
+          ]
+        }
       ]
     },
     "pr": {
@@ -218,6 +367,15 @@
       "replaces": [
         "gentle-ai-chained-pr",
         "comment-writer"
+      ],
+      "adaptedFrom": [
+        {
+          "source": "gentleman-programming/gentle-ai",
+          "skills": [
+            "gentle-ai-chained-pr",
+            "comment-writer"
+          ]
+        }
       ]
     },
     "skills": {
@@ -229,6 +387,20 @@
         "skill-creator",
         "writing-for-agents",
         "skill-library-audits"
+      ],
+      "adaptedFrom": [
+        {
+          "source": "anthropics/skills",
+          "skills": [
+            "skill-creator"
+          ]
+        },
+        {
+          "source": "mattpocock/skills",
+          "skills": [
+            "writing-for-agents"
+          ]
+        }
       ]
     },
     "migrate": {
@@ -247,6 +419,14 @@
       "description": "Re-pitch a message that did not land, with the context the reader was missing.",
       "replaces": [
         "wait-what"
+      ],
+      "adaptedFrom": [
+        {
+          "source": "mattpocock/skills",
+          "skills": [
+            "wait-what"
+          ]
+        }
       ]
     },
     "linting": {
@@ -263,6 +443,15 @@
       "description": "Remove unnecessary complexity from a recent diff without changing behaviour.",
       "replaces": [
         "simplify-code"
+      ],
+      "adaptedFrom": [
+        {
+          "source": "anthropics/claude-code",
+          "skills": [
+            "simplify"
+          ],
+          "via": "Hermes bundled skill simplify-code"
+        }
       ]
     },
     "skill-distribution": {

@@ -1,26 +1,59 @@
 {
   "version": 1,
-  "note": "Provenance of adapted skills. This is not an integrity lock: editing a skill never invalidates an entry. License values are 'not verified' until the upstream LICENSE file has been read; the frontmatter scan only found no license field.",
+  "note": "Provenance of adapted skills. Not an integrity lock: editing a skill never invalidates an entry. 'adaptedSkills' lists the skills in this repository that took an idea from the source; 'originals' lists the upstream skill names. License values are 'not verified' until the upstream LICENSE file has been read; the frontmatter scan only found no license field.",
   "sources": {
     "mattpocock/skills": {
       "license": "not verified",
-      "inspired": ["route", "grill", "spec", "review", "chart", "probe"]
+      "adaptedSkills": ["route", "grill", "spec", "implement", "diagnose", "review", "triage", "chart", "probe", "wait-what", "context", "testing", "skills"],
+      "originals": ["ask-matt", "grilling", "grill-me", "grill-with-docs", "to-spec", "to-tickets", "implement", "diagnosing-bugs", "code-review", "triage", "wayfinder", "prototype", "wait-what", "domain-modeling", "tdd", "writing-for-agents"]
     },
     "gentleman-programming/gentle-ai": {
       "license": "not verified",
-      "inspired": ["commits", "pr"]
+      "adaptedSkills": ["commits", "pr"],
+      "originals": ["work-unit-commits", "gentle-ai-chained-pr", "comment-writer"]
     },
     "leonxlnx/taste-skill": {
       "license": "not verified",
-      "inspired": ["design"]
+      "adaptedSkills": ["design"],
+      "originals": ["design-taste-frontend", "high-end-visual-design", "redesign-existing-projects", "brandkit"]
     },
     "pbakaus/impeccable": {
       "license": "not verified",
-      "inspired": ["design"]
+      "adaptedSkills": ["design"],
+      "originals": ["impeccable"]
+    },
+    "petergyang/no-ai-slop": {
+      "license": "not verified",
+      "adaptedSkills": ["design"],
+      "originals": ["no-ai-slop"]
+    },
+    "miqdadbadjuber/anti-slop": {
+      "license": "not verified",
+      "adaptedSkills": ["design"],
+      "originals": ["antislop-code"]
     },
     "anthropics/skills": {
       "license": "not verified",
-      "inspired": ["skills"]
+      "adaptedSkills": ["skills"],
+      "originals": ["skill-creator"]
+    },
+    "anthropics/claude-code": {
+      "license": "not verified",
+      "adaptedSkills": ["simplify"],
+      "originals": ["simplify"],
+      "via": "Hermes bundled skill simplify-code"
+    },
+    "obra/superpowers": {
+      "license": "not verified",
+      "adaptedSkills": ["diagnose", "review"],
+      "originals": ["systematic-debugging", "requesting-code-review"],
+      "via": "Hermes bundled skills"
+    },
+    "gsd-build/get-shit-done": {
+      "license": "not verified",
+      "adaptedSkills": ["probe"],
+      "originals": ["spike"],
+      "via": "Hermes bundled skill"
     }
   }
 }

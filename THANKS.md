@@ -1,27 +1,51 @@
 # Thanks
 
-This library is written from scratch, but several skills encode ideas learned
-from other people's work. No third-party text is copied verbatim; where a skill
-is an adaptation, `sources.json` records the origin.
+This library is written from scratch. Where a skill takes an idea from someone
+else's work, the table below records the source and the original skill. No
+third-party text is copied verbatim.
 
-## Workflow and delivery
+## Adapted skills
 
-- **mattpocock/skills** — the idea of a routing skill, the grilling interview,
-  spec-to-ticket flow, two-axis code review and phase boundaries. `route`,
-  `grill`, `spec`, `review`, `chart` and `probe` start from that thinking.
-- **gentleman-programming/gentle-ai** — work-unit commits, chained pull
-  requests and warm review comments. `commits` and `pr` build on it.
+| Skill | Source | Original |
+| --- | --- | --- |
+| `route` | `mattpocock/skills` | `ask-matt` |
+| `grill` | `mattpocock/skills` | `grilling`, `grill-me`, `grill-with-docs` |
+| `spec` | `mattpocock/skills` | `to-spec`, `to-tickets` |
+| `implement` | `mattpocock/skills` | `implement` |
+| `diagnose` | `mattpocock/skills`; `obra/superpowers` (via Hermes) | `diagnosing-bugs`; `systematic-debugging` |
+| `review` | `mattpocock/skills`; `obra/superpowers` (via Hermes) | `code-review`; `requesting-code-review` |
+| `triage` | `mattpocock/skills` | `triage` |
+| `chart` | `mattpocock/skills` | `wayfinder` |
+| `probe` | `mattpocock/skills`; `gsd-build/get-shit-done` (via Hermes) | `prototype`; `spike` |
+| `wait-what` | `mattpocock/skills` | `wait-what` |
+| `context` | `mattpocock/skills` | `domain-modeling` |
+| `testing` | `mattpocock/skills` | `tdd` |
+| `commits` | `gentleman-programming/gentle-ai` | `work-unit-commits` |
+| `pr` | `gentleman-programming/gentle-ai` | `gentle-ai-chained-pr`, `comment-writer` |
+| `design` | `leonxlnx/taste-skill`; `pbakaus/impeccable`; `petergyang/no-ai-slop`; `miqdadbadjuber/anti-slop` | `design-taste-frontend`, `high-end-visual-design`, `redesign-existing-projects`, `brandkit`; `impeccable`; `no-ai-slop`; `antislop-code` |
+| `skills` | `anthropics/skills`; `mattpocock/skills` | `skill-creator`; `writing-for-agents` |
+| `simplify` | `anthropics/claude-code` (via Hermes) | `simplify` |
 
-## Design and writing
+Everything not listed is original: `typescript`, `hexagonal`, `react`, `radix`,
+`tailwind`, `a11y`, `astro`, `linting`, `agents`, `migrate` and `fix`.
 
-- **leonxlnx/taste-skill** — anti-slop frontend direction and premium visual
-  standards. `design` starts there.
-- **pbakaus/impeccable** — the design audit and polish vocabulary.
-- **petergyang/no-ai-slop** and **miqdadbadjuber/anti-slop** — detecting and
-  removing AI slop from prose and code comments.
-- **anthropics/skills** — the skill-authoring discipline behind `skills`.
+## Indirect sources
+
+Some Hermes bundled skills that this library replaces were themselves adapted:
+
+- **obra/superpowers** — `systematic-debugging`, `requesting-code-review` and
+  `test-driven-development`.
+- **gsd-build/get-shit-done** — `spike`.
+- **Claude Code `/simplify`** — `simplify-code`.
+
+They are recorded because the replacement inherits the idea, not the text.
 
 ## Tooling
 
 - **vercel-labs/skills** — the open `SKILL.md` discovery contract that makes
   `npx skills add` work with this repository.
+
+## License status
+
+The `license` field in `sources.json` says `not verified` until the upstream
+LICENSE file has been read. The frontmatter scan only found no `license` field.

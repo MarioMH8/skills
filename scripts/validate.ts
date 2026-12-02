@@ -7,6 +7,12 @@ import { fileURLToPath } from "node:url";
 type Category = "flow" | "stack" | "meta";
 type Status = "planned" | "active" | "deprecated";
 
+interface AdaptedFrom {
+  source: string;
+  skills: string[];
+  via?: string;
+}
+
 interface Entry {
   category: Category;
   core: boolean;
@@ -15,6 +21,19 @@ interface Entry {
   replaces?: string[];
   replacedBy?: string;
   transition?: string;
+  adaptedFrom?: AdaptedFrom[];
+}
+
+interface SourceEntry {
+  license: string;
+  adaptedSkills: string[];
+  originals: string[];
+  via?: string;
+}
+
+interface SourcesFile {
+  version: number;
+  sources: Record<string, SourceEntry>;
 }
 
 interface Manifest {
@@ -163,10 +182,62 @@ const manifest = await readManifest().catch((error: Error) => {
   process.exit(1);
 });
 
+const sourcesPath = path.join(ROOT, "sources.json");
+
+async function readSources(): Promise<SourcesFile> {
+  if (!existsSync(sourcesPath)) throw new Error("sources.json not found");
+  try {
+    return JSON.parse(await readFile(sourcesPath, "utf8")) as SourcesFile;
+  } catch (error) {
+    throw new Error(`sources.json is not valid JSON: ${(error as Error).message}`);
+  }
+}
+
+const sources = await readSources().catch((error: Error) => {
+  console.error(error.message);
+  process.exit(1);
+});
+
 const entries = manifest.skills ?? {};
 const declared = Object.keys(entries);
 
 if (manifest.version !== 1) warn("manifest.version is not 1");
+if (sources.version !== 1) warn("sources.version is not 1");
+
+for (const [name, entry] of Object.entries(entries)) {
+  const adapted = entry.adaptedFrom;
+  if (adapted === undefined) continue;
+  if (!Array.isArray(adapted) || adapted.length === 0) {
+    fail(`manifest: ${name} adaptedFrom must be a non-empty array`);
+    continue;
+  }
+  for (const reference of adapted) {
+    const sourceInfo = sources.sources[reference.source];
+    if (!sourceInfo) {
+      fail(`manifest: ${name} adaptedFrom source "${reference.source}" is not in sources.json`);
+      continue;
+    }
+    if (!sourceInfo.adaptedSkills.includes(name)) {
+      fail(`sources.json: ${reference.source}.adaptedSkills does not list ${name}`);
+    }
+    if (!Array.isArray(reference.skills) || reference.skills.length === 0) {
+      fail(`manifest: ${name} adaptedFrom "${reference.source}" needs a non-empty skills array`);
+    }
+  }
+}
+
+for (const [source, info] of Object.entries(sources.sources)) {
+  for (const skill of info.adaptedSkills) {
+    const entry = entries[skill];
+    if (!entry) {
+      fail(`sources.json: ${source} lists unknown skill "${skill}"`);
+      continue;
+    }
+    if (!entry.adaptedFrom?.some((reference) => reference.source === source)) {
+      fail(`sources.json: ${source} lists ${skill} but manifest adaptedFrom does not mention it`);
+    }
+  }
+}
 
 for (const [name, entry] of Object.entries(entries)) {
   if (!/^[a-z][a-z0-9-]{1,62}$/.test(name)) {
