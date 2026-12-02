@@ -547,6 +547,21 @@
           ]
         }
       ]
+    },
+    "handoff": {
+      "category": "meta",
+      "core": false,
+      "status": "active",
+      "description": "Write a short handoff so another session or agent can continue unfinished work.",
+      "replaces": [],
+      "adaptedFrom": [
+        {
+          "source": "mattpocock/skills",
+          "skills": [
+            "handoff"
+          ]
+        }
+      ]
     }
   }
 }

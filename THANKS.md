@@ -28,6 +28,7 @@ someone else's work, the table below records the source and the original skill.
 | `research` | `mattpocock/skills` | `research` |
 | `codebase-design` | `mattpocock/skills` | `codebase-design` |
 | `retro` | `mattpocock/skills` | `retro` |
+| `handoff` | `mattpocock/skills` | `handoff` |
 | `simplify` | `anthropics/claude-code` (via Hermes) | `simplify` |
 | `humanizer` | `blader/humanizer`; `op7418/humanizer-zh` | `humanizer`; `humanizer-zh` |
 
