@@ -63,15 +63,65 @@ works on its own.
 - **The agent asks before deciding.** `grill` and `spec` exist for that.
 - **The skills are portable.** They describe intent, not one vendor's commands.
 
-## Install
+## Install and update
+
+The CLI is `skills`. Run it with Bun, npm or pnpm:
+
+| Runner | Command |
+| --- | --- |
+| Bun | `bunx skills@1.9.1 ...` |
+| npm | `npx skills@1.9.1 ...` |
+| pnpm | `pnpm dlx skills@1.9.1 ...` |
+
+`pnpx` was the old pnpm alias; pnpm 12 ships `pnpm dlx`.
+
+### Pick an agent
+
+| Agent | `--agent` | Project path | Global path |
+| --- | --- | --- | --- |
+| Hermes | `hermes-agent` | `.hermes/skills/` | `~/.hermes/skills/` |
+| OpenCode | `opencode` | `.agents/skills/` | `~/.config/opencode/skills/` |
+| Claude Code | `claude-code` | `.claude/skills/` | `~/.claude/skills/` |
+| Cursor | `cursor` | `.agents/skills/` | `~/.cursor/skills/` |
+| Codex | `codex` | `.agents/skills/` | `~/.agents/skills/` |
+| GitHub Copilot | `github-copilot` | `.agents/skills/` | `~/.copilot/skills/` |
+
+Use the agent ID, not the display name. `--all` installs to every detected
+agent; for one agent, pass `--agent <id>`.
+
+### Install
 
 ```bash
-npx skills add MarioMH8/skills --list
-npx skills add MarioMH8/skills --skill route --skill implement --skill review
-npx skills add MarioMH8/skills -g --all
+# Project: OpenCode, all skills
+bunx skills@1.9.1 add MarioMH8/skills --agent opencode --skill '*' -y
+
+# Global: Claude Code, all skills
+bunx skills@1.9.1 add MarioMH8/skills -g --agent claude-code --skill '*' -y
+
+# Global: Hermes, all skills
+bunx skills@1.9.1 add MarioMH8/skills -g --agent hermes-agent --skill '*' -y
+
+# A subset, project scope: Cursor
+bunx skills@1.9.1 add MarioMH8/skills --agent cursor --skill route --skill review
 ```
 
-Details: [install](docs/install.md).
+Omit `--agent` and `--skill` to choose interactively. `--list` shows the
+catalogue without installing.
+
+### Update
+
+```bash
+# Project install: run in the project root
+bunx skills@1.9.1 update -p -y
+
+# Global install
+bunx skills@1.9.1 update -g -y
+```
+
+Project installs write `skills-lock.json`; commit it. `bunx skills@1.9.1 list`
+shows what is installed.
+
+Details and scope rules: [install](docs/install.md).
 
 ## Learn more
 
