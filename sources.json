@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "note": "Provenance of adapted skills. Not an integrity lock: editing a skill never invalidates an entry. 'adaptedSkills' lists the skills in this repository that took an idea from the source; 'originals' lists the upstream skill names. License values are 'not verified' until the upstream LICENSE file has been read; the frontmatter scan only found no license field.",
+  "note": "Provenance of adapted skills. Not an integrity lock: editing a skill never invalidates an entry. 'adaptedSkills' lists the skills in this repository that took an idea from the source; 'originals' lists the upstream skill names. A license value is 'not verified' until the upstream LICENSE file has been read; Matt Pocock's skills are MIT and their notice is in LICENSES/mattpocock-skills-MIT.txt.",
   "sources": {
     "mattpocock/skills": {
-      "license": "not verified",
+      "license": "MIT",
       "adaptedSkills": [
         "route",
         "grill",

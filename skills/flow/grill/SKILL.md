@@ -1,105 +1,82 @@
 ---
 name: grill
 description: >
-  Sharpen an idea, a plan or a design with a relentless interview before anyone
-  writes a spec or code. Use when the request is vague, when the scope is
-  unclear, when a decision is hard to reverse, or when the user asks to be
-  challenged before building.
+  Grill the user relentlessly about a plan, decision or idea until every branch
+  of the design tree is resolved. Use when the user wants to stress-test their
+  thinking, asks to be grilled, or arrives with an idea that is still vague.
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.0"
+  version: "2.0"
   category: flow
 ---
 
 # Grill
 
-Facts are the agent's job. Decisions are the user's job. The interview exists
-to separate the two before a plan is written.
+Interview the user relentlessly until you reach a shared understanding. Map this
+as a **design tree**: every decision branches into the decisions that hang off
+it.
 
-## When to use
+Work the tree in **rounds**. The **frontier** is every decision whose
+prerequisites are already settled: the questions you can ask _now_ without
+guessing at answers you haven't heard yet. Ask the whole frontier in one round:
+number each question and give your recommended answer. Then wait for the user's
+answers before the next round.
 
-- The idea is still a sentence.
-- Two designs are plausible and nobody has chosen.
-- The work touches a contract, data or a public API.
-- The user says "grill me", "challenge this" or "what am I missing?".
+Format a round like so:
 
-Do not grill a bug with a known trigger (`diagnose`) or a ticket that is already
-approved (`implement`).
+```
+❓ **Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
 
-## Rules
+➡️ <your recommended answer>
 
-1. **One round at a time.** Ask at most three or four questions, then wait.
-2. **Never ask what the code can answer.** Read the repository first.
-3. **No solution before the problem is clear.** Resist proposing an
-   implementation in round one.
-4. **Use the project's words.** If `CONTEXT.md` exists, use its terms and flag
-   the ones that conflict.
-5. **Decisions are explicit.** End each round by restating what was decided and
-   what is still open.
+---
 
-## Rounds
+❓ **Q2** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
 
-### Round 1 — problem and outcome
+➡️ <your recommended answer>
+```
 
-- Who has the problem, and what changes for them?
-- How will we know it worked?
-- What happens if we do nothing?
+Word each question so "yes" accepts your recommended answer.
 
-### Round 2 — constraints
+Each round the user answers reshapes the tree: settled decisions push the
+frontier outward and unblock questions that depended on them. Recompute the
+frontier and ask the next round. A question whose answer depends on another
+question still open in this round belongs to a _later_ round, not this one.
 
-- What is explicitly out of scope?
-- Which compatibility promises are real: API, data, URLs, saved state?
-- Is the decision easy or expensive to reverse?
+Finding _facts_ is your job, never the user's. When a frontier question needs a
+fact from the environment (filesystem, tools, etc.), delegate to a background
+agent with a fresh context if the harness supports it; otherwise inspect the
+fact yourself. Don't ask the user for anything you could look up yourself. Don't
+block on it: a running exploration is an unsettled prerequisite, so only the
+questions downstream of it wait for the agent to report; ask the rest of the
+frontier now. The _decisions_ are the user's: put each to them and wait.
 
-### Round 3 — evidence
-
-- What exists today: code, docs, tickets, prior attempts?
-- What has already failed, and why?
-- Which parts are assumptions that nobody has tested?
-
-### Round 4 — decisions
-
-Only the forks that change the design. For each one, state the options, the
-trade-off and a recommendation. The user picks.
+The session is done when the frontier is empty: every branch of the design tree
+visited, nothing left silently assumed. Do not act on it until the user confirms
+you have reached a shared understanding.
 
 ## Record as you go
 
-If the repository has the files, write while the answers are fresh:
+When the repository has the files, record decisions while they are fresh:
 
-- `CONTEXT.md` — when a term is resolved, add it as
-  `**Term**: definition` with an `_Avoid_:` line for the synonyms the project
-  rejects.
+- `CONTEXT.md` — when a term is resolved, add `**Term**: definition` with an
+  `_Avoid_:` line for the synonyms the project rejects.
 - `docs/adr/NNNN-*.md` — when the decision is hard to reverse: context,
   decision, consequences, alternatives.
-- No files? Keep the brief in the conversation. Do not create documentation the
-  repository does not use.
 
-## Exit criteria
-
-The interview ends when every question that changes the design is either
-answered or explicitly deferred. Then produce a brief:
-
-```
-Problem:
-Outcome:
-Constraints:
-Out of scope:
-Decisions:
-Open questions:
-Recommended speed: fast | standard | epic
-```
+No files? Keep the brief in the conversation. Do not create documentation the
+repository does not use.
 
 ## Handoff
 
-- Standard feature → `spec`.
+- A settled idea → `spec`.
 - Scope still unknown → `chart`.
 - The answer needs running code → `probe`.
 - The answer is small and clear → `fix` or `implement` directly.
 
-## Never
+## Attribution
 
-- Ask ten questions in one message.
-- Solve the problem in the interview.
-- Pretend a decision was made when the user deferred it.
-- Write production code.
+Adapted closely from `grilling` in `mattpocock/skills`, which is MIT licensed.
+The original notice is in
+[LICENSES/mattpocock-skills-MIT.txt](../../../LICENSES/mattpocock-skills-MIT.txt).

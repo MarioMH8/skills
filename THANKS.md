@@ -1,8 +1,9 @@
 # Thanks
 
-This library is written from scratch. Where a skill takes an idea from someone
-else's work, the table below records the source and the original skill. No
-third-party text is copied verbatim.
+Most of this library is written from scratch. Where a skill takes an idea from
+someone else's work, the table below records the source and the original skill.
+`grill` is a close adaptation of MIT-licensed text; the original notice is in
+`LICENSES/mattpocock-skills-MIT.txt`.
 
 ## Adapted skills
 
@@ -27,6 +28,9 @@ third-party text is copied verbatim.
 | `simplify` | `anthropics/claude-code` (via Hermes) | `simplify` |
 | `humanizer` | `blader/humanizer`; `op7418/humanizer-zh` | `humanizer`; `humanizer-zh` |
 
+`grill` is the closest adaptation: its design-tree mechanics, round format and
+frontier rule follow `mattpocock/skills`' `grilling` almost verbatim.
+
 Everything not listed is original: `typescript`, `hexagonal`, `react`, `radix`,
 `tailwind`, `a11y`, `astro`, `linting`, `agents`, `migrate` and `fix`.
 
@@ -50,5 +54,6 @@ They are recorded because the replacement inherits the idea, not the text.
 
 ## License status
 
-The `license` field in `sources.json` says `not verified` until the upstream
-LICENSE file has been read. The frontmatter scan only found no `license` field.
+The `license` field in `sources.json` is `not verified` until the upstream
+LICENSE file has been read. `mattpocock/skills` is MIT; its notice is reproduced
+in `LICENSES/mattpocock-skills-MIT.txt`.

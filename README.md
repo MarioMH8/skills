@@ -119,5 +119,5 @@ Read [AGENTS.md](AGENTS.md) for the skill contract and
 
 ## License
 
-Apache-2.0. Inspiration and provenance live in [THANKS.md](THANKS.md) and
-[`sources.json`](sources.json); no third-party text is copied verbatim.
+Apache-2.0. Inspiration, provenance and third-party licences live in
+[THANKS.md](THANKS.md), [`sources.json`](sources.json) and [`LICENSES/`](LICENSES/).
