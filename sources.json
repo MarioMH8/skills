@@ -4,56 +4,159 @@
   "sources": {
     "mattpocock/skills": {
       "license": "not verified",
-      "adaptedSkills": ["route", "grill", "spec", "implement", "diagnose", "review", "triage", "chart", "probe", "wait-what", "context", "testing", "skills"],
-      "originals": ["ask-matt", "grilling", "grill-me", "grill-with-docs", "to-spec", "to-tickets", "implement", "diagnosing-bugs", "code-review", "triage", "wayfinder", "prototype", "wait-what", "domain-modeling", "tdd", "writing-for-agents"]
+      "adaptedSkills": [
+        "route",
+        "grill",
+        "spec",
+        "implement",
+        "diagnose",
+        "review",
+        "triage",
+        "chart",
+        "probe",
+        "wait-what",
+        "context",
+        "testing",
+        "skills"
+      ],
+      "originals": [
+        "ask-matt",
+        "grilling",
+        "grill-me",
+        "grill-with-docs",
+        "to-spec",
+        "to-tickets",
+        "implement",
+        "diagnosing-bugs",
+        "code-review",
+        "triage",
+        "wayfinder",
+        "prototype",
+        "wait-what",
+        "domain-modeling",
+        "tdd",
+        "writing-for-agents"
+      ]
     },
     "gentleman-programming/gentle-ai": {
       "license": "not verified",
-      "adaptedSkills": ["commits", "pr"],
-      "originals": ["work-unit-commits", "gentle-ai-chained-pr", "comment-writer"]
+      "adaptedSkills": [
+        "commits",
+        "pr"
+      ],
+      "originals": [
+        "work-unit-commits",
+        "gentle-ai-chained-pr",
+        "comment-writer"
+      ]
     },
     "leonxlnx/taste-skill": {
       "license": "not verified",
-      "adaptedSkills": ["design"],
-      "originals": ["design-taste-frontend", "high-end-visual-design", "redesign-existing-projects", "brandkit"]
+      "adaptedSkills": [
+        "design"
+      ],
+      "originals": [
+        "design-taste-frontend",
+        "high-end-visual-design",
+        "redesign-existing-projects",
+        "brandkit"
+      ]
     },
     "pbakaus/impeccable": {
       "license": "not verified",
-      "adaptedSkills": ["design"],
-      "originals": ["impeccable"]
+      "adaptedSkills": [
+        "design"
+      ],
+      "originals": [
+        "impeccable"
+      ]
     },
     "petergyang/no-ai-slop": {
       "license": "not verified",
-      "adaptedSkills": ["design"],
-      "originals": ["no-ai-slop"]
+      "adaptedSkills": [
+        "design"
+      ],
+      "originals": [
+        "no-ai-slop"
+      ]
     },
     "miqdadbadjuber/anti-slop": {
       "license": "not verified",
-      "adaptedSkills": ["design"],
-      "originals": ["antislop-code"]
+      "adaptedSkills": [
+        "design"
+      ],
+      "originals": [
+        "antislop-code"
+      ]
     },
     "anthropics/skills": {
       "license": "not verified",
-      "adaptedSkills": ["skills"],
-      "originals": ["skill-creator"]
+      "adaptedSkills": [
+        "skills"
+      ],
+      "originals": [
+        "skill-creator"
+      ]
     },
     "anthropics/claude-code": {
       "license": "not verified",
-      "adaptedSkills": ["simplify"],
-      "originals": ["simplify"],
+      "adaptedSkills": [
+        "simplify"
+      ],
+      "originals": [
+        "simplify"
+      ],
       "via": "Hermes bundled skill simplify-code"
     },
     "obra/superpowers": {
       "license": "not verified",
-      "adaptedSkills": ["diagnose", "review"],
-      "originals": ["systematic-debugging", "requesting-code-review"],
+      "adaptedSkills": [
+        "diagnose",
+        "review"
+      ],
+      "originals": [
+        "systematic-debugging",
+        "requesting-code-review"
+      ],
       "via": "Hermes bundled skills"
     },
     "gsd-build/get-shit-done": {
       "license": "not verified",
-      "adaptedSkills": ["probe"],
-      "originals": ["spike"],
+      "adaptedSkills": [
+        "probe"
+      ],
+      "originals": [
+        "spike"
+      ],
       "via": "Hermes bundled skill"
+    },
+    "blader/humanizer": {
+      "license": "not verified",
+      "adaptedSkills": [
+        "humanizer"
+      ],
+      "originals": [
+        "humanizer"
+      ]
+    },
+    "op7418/humanizer-zh": {
+      "license": "not verified",
+      "adaptedSkills": [
+        "humanizer"
+      ],
+      "originals": [
+        "humanizer-zh"
+      ]
+    },
+    "hardikpandya/stop-slop": {
+      "license": "not verified",
+      "adaptedSkills": [
+        "humanizer"
+      ],
+      "originals": [
+        "stop-slop"
+      ],
+      "via": "referenced by op7418/humanizer-zh"
     }
   }
 }

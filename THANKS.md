@@ -25,6 +25,7 @@ third-party text is copied verbatim.
 | `design` | `leonxlnx/taste-skill`; `pbakaus/impeccable`; `petergyang/no-ai-slop`; `miqdadbadjuber/anti-slop` | `design-taste-frontend`, `high-end-visual-design`, `redesign-existing-projects`, `brandkit`; `impeccable`; `no-ai-slop`; `antislop-code` |
 | `skills` | `anthropics/skills`; `mattpocock/skills` | `skill-creator`; `writing-for-agents` |
 | `simplify` | `anthropics/claude-code` (via Hermes) | `simplify` |
+| `humanizer` | `blader/humanizer`; `op7418/humanizer-zh` | `humanizer`; `humanizer-zh` |
 
 Everything not listed is original: `typescript`, `hexagonal`, `react`, `radix`,
 `tailwind`, `a11y`, `astro`, `linting`, `agents`, `migrate` and `fix`.
@@ -37,6 +38,8 @@ Some Hermes bundled skills that this library replaces were themselves adapted:
   `test-driven-development`.
 - **gsd-build/get-shit-done** — `spike`.
 - **Claude Code `/simplify`** — `simplify-code`.
+- **hardikpandya/stop-slop** — concision and editing checks referenced by
+  `op7418/humanizer-zh`.
 
 They are recorded because the replacement inherits the idea, not the text.
 

@@ -460,6 +460,34 @@
       "status": "active",
       "description": "Distribute a canonical skill library into agent runtimes with a pinned CLI and verified installs.",
       "replaces": []
+    },
+    "humanizer": {
+      "category": "meta",
+      "core": false,
+      "status": "active",
+      "description": "Rewrite AI-sounding prose so it reads like the author: direct, concrete and free of chatbot tells.",
+      "replaces": [],
+      "adaptedFrom": [
+        {
+          "source": "blader/humanizer",
+          "skills": [
+            "humanizer"
+          ]
+        },
+        {
+          "source": "op7418/humanizer-zh",
+          "skills": [
+            "humanizer-zh"
+          ]
+        },
+        {
+          "source": "hardikpandya/stop-slop",
+          "skills": [
+            "stop-slop"
+          ],
+          "via": "referenced by op7418/humanizer-zh"
+        }
+      ]
     }
   }
 }
