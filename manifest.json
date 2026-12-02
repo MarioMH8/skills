@@ -264,6 +264,13 @@
       "replaces": [
         "simplify-code"
       ]
+    },
+    "skill-distribution": {
+      "category": "meta",
+      "core": false,
+      "status": "active",
+      "description": "Distribute a canonical skill library into agent runtimes with a pinned CLI and verified installs.",
+      "replaces": []
     }
   }
 }

@@ -6,7 +6,7 @@
 
 [![ci](https://github.com/MarioMH8/skills/actions/workflows/ci.yml/badge.svg)](https://github.com/MarioMH8/skills/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-Apache--2.0-2f81f7.svg)](LICENSE)
-[![skills](https://img.shields.io/badge/skills-28-6e7781.svg)](manifest.json)
+[![skills](https://img.shields.io/badge/skills-29-6e7781.svg)](manifest.json)
 [![npx skills](https://img.shields.io/badge/npx-skills-8957e5.svg)](https://skills.sh)
 
 </div>
@@ -32,7 +32,7 @@ flowchart TD
 | --- | --- | --- |
 | `flow` | When, and in what order? | `route` `grill` `spec` `implement` `fix` `diagnose` `review` `triage` `chart` `probe` `simplify` |
 | `stack` | How is the code written? | `typescript` `testing` `hexagonal` `react` `radix` `tailwind` `a11y` `astro` `design` `linting` |
-| `meta` | How is the work recorded and delivered? | `agents` `context` `commits` `pr` `migrate` `skills` `wait-what` |
+| `meta` | How is the work recorded and delivered? | `agents` `context` `commits` `pr` `migrate` `skills` `wait-what` `skill-distribution` |
 
 `route` is the only router. It reads the repository first — `AGENTS.md`,
 `CONTRIBUTING.md`, labels, `CONTEXT-MAP.md`, `package.json` — and picks the
@@ -102,7 +102,7 @@ Details and scope rules: [docs/install.md](docs/install.md).
 
 ## Status
 
-All 28 skills are implemented: 11 in `flow`, 10 in `stack` and 7 in `meta`.
+All 29 skills are implemented: 11 in `flow`, 10 in `stack` and 8 in `meta`.
 
 `bun run validate` checks the contract: frontmatter, category/name match,
 references, harness-neutral vocabulary and secrets. It runs in CI.
