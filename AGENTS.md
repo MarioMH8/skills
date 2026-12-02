@@ -67,12 +67,14 @@ The repository being worked on wins over any skill here. Inside this library,
 ## Validate
 
 ```bash
-node scripts/validate.ts
+bun run validate
+bun run docs:check
 ```
 
 The validator checks the manifest, the frontmatter, the category/name match,
-broken references, banned harness vocabulary and obvious secrets. It runs in CI
-on every push and pull request.
+broken references, banned harness vocabulary and obvious secrets. The docs
+check verifies that every active skill has a page and that every relative link
+resolves. Both run in CI on every push and pull request.
 
 ## What does not belong here
 

@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "validate": "bun scripts/validate.ts",
+    "docs:check": "bun scripts/docs.ts",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {

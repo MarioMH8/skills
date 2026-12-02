@@ -1,0 +1,91 @@
+# Start with one change
+
+This tutorial installs the library, fixes a failing test and stops at a pull
+request. It assumes Bun, Git and a repository with a test suite.
+
+The example repository is `acme/notes`. Replace it with yours.
+
+## 1. Install the skills you need
+
+```bash
+npx skills add MarioMH8/skills --list
+npx skills add MarioMH8/skills --skill route --skill fix --skill review --skill commits
+```
+
+The first command lists every skill. The second installs four into the current
+project. `route` is optional, but it makes the first step smaller.
+
+## 2. Ask for the task, not the skill
+
+Open your agent and describe the problem:
+
+> The test `notes.test.ts > rejects an empty title` is failing. Fix it.
+
+`route` reads the repository first: `AGENTS.md`, `CONTRIBUTING.md`, the labels,
+the package scripts and the base branch. Then it states the path before doing
+any work:
+
+> Path: `fix` → `review` → `commits`. Issue gate: `CONTRIBUTING.md` requires a
+> `type:bug` issue, so it is opened first. Checks: `bun test`, `bun run lint`.
+
+If the repository has no issue gate, it says so and continues. If the cause is
+not obvious, it chooses `diagnose` instead of `fix`.
+
+## 3. Let `fix` reproduce before it edits
+
+`fix` does four things in order:
+
+1. Reads the repository's gate and opens or finds the issue.
+2. Reproduces the failure and captures the exact output.
+3. Writes a failing test at the reachable seam, then the minimal fix.
+4. Runs the repository checks and hands the diff to `review`.
+
+You should see a branch, a failing test, a small diff and a commit. If the
+agent edits code before reproducing, stop it: that is not the fast path.
+
+## 4. Review the review
+
+`review` receives a fixed point and two axes:
+
+- **Standards**: does the diff follow the repository's documented rules?
+- **Spec**: does it fix what the issue asked for?
+
+It reports both, side by side, and classifies findings as blocker, should-fix or
+nit. A blocker goes back to `fix`. A should-fix becomes a child issue. A nit
+does not block the merge.
+
+## 5. Open the pull request
+
+`commits` turns the work into a Conventional Commit. `pr` opens the pull request
+with:
+
+- a short visual summary;
+- before-and-after evidence;
+- merge danger: one-way or two-way door, and the blast radius;
+- the checks that ran, and the ones that did not.
+
+The PR is the end of this tutorial. Merging is a human decision.
+
+## What you should have now
+
+| Artifact | Where |
+| --- | --- |
+| Issue | `type:bug`, linked to the PR |
+| Failing test | Next to the code it covers |
+| Fix | One small commit |
+| Review | Two axes, findings classified |
+| Pull request | Summary, evidence, merge danger |
+
+## If it goes wrong
+
+- **No reproduction**: the bug needs `diagnose`, not `fix`.
+- **The fix changes a public contract**: stop and use `grill` → `spec`.
+- **No issue gate**: the repository wins; do not invent a label.
+- **The review finds a design problem**: open a child issue instead of growing
+  the fix.
+
+## Next
+
+- [Fix a bug](guides/fix-a-bug.md) for the full fast path.
+- [Ship a feature](guides/ship-a-feature.md) for the standard path.
+- [All skills](skills/index.md) to see what else is available.

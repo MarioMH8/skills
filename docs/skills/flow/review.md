@@ -1,0 +1,49 @@
+# review
+
+Reviews a diff along two axes: the repository's standards and the ticket's spec.
+
+## When to use
+
+- A branch, a pull request or work in progress needs review.
+- Before a merge decision.
+
+## When not to
+
+- There is no fixed point or no diff.
+- You want the code rewritten; review leaves findings, not a rewrite.
+
+## What it needs
+
+- A fixed point (commit, branch, tag or merge base).
+- The spec and the standards files.
+- The Fowler smell baseline.
+
+## What it produces
+
+- A `## Standards` report and a `## Spec` report, side by side.
+- Findings classified as blocker, should-fix or nit.
+- A verdict and the checks that ran.
+
+## How it works
+
+1. Pin the fixed point.
+2. Find the spec and the standards.
+3. Run both axes as parallel reviewers when possible.
+4. Aggregate without merging or reranking the axes.
+
+## Example
+
+A PR that fixes a title but adds a helper with feature envy gets a standards finding and a passing spec report.
+
+## Related skills
+
+- [`implement`](implement.md) — Implements one approved leaf ticket with TDD, a two-axis review and an implementation record.
+- [`fix`](fix.md) — Fast path for a small bug: issue, reproduction, test, minimal fix, review and commit.
+- [`pr`](../meta/pr.md) — Opens pull requests that make the decision easy: a visual summary, evidence, merge danger and the repository gates.
+- [`commits`](../meta/commits.md) — Plans commits as reviewable work units with Conventional Commits and the repository's changeset rules.
+- [`context`](../meta/context.md) — Keeps the repository's memory consistent: glossaries, ADRs and implementation records.
+- [`codebase-design`](../stack/codebase-design.md) — Gives a shared vocabulary for deep modules: a lot of behaviour behind a small interface, at a clean seam.
+
+## Source
+
+[`SKILL.md`](../../../skills/flow/review/SKILL.md)

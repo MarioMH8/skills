@@ -45,3 +45,9 @@ scans. The `SKILL.md` contract is identical either way.
 
 Keep the repository as the only source of truth: update it, then re-install or
 re-link. Do not edit an installed copy.
+
+## Next
+
+- [Start with one change](start.md) — install and fix a failing test.
+- [All skills](skills/index.md) — the catalogue, by layer and by task.
+- [Troubleshooting](reference/troubleshooting.md) — when a path does not fit.

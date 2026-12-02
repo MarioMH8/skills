@@ -1,0 +1,50 @@
+# implement
+
+Implements one approved leaf ticket with TDD, a two-axis review and an implementation record.
+
+## When to use
+
+- The ticket is approved and unblocked.
+- The user asks to build a specific leaf.
+
+## When not to
+
+- The ticket is unapproved or blocked.
+- The work is still a multi-ticket epic; use `chart` and `spec` first.
+
+## What it needs
+
+- The issue, its comments, the parent story and the epic.
+- The glossary, ADRs and `AGENTS.md`.
+- A branch from the correct base.
+
+## What it produces
+
+- Code and tests in small commits.
+- A review with no blockers.
+- `docs/content/<issue>-<slug>.md` with pasted results.
+- A commit and a pull request.
+
+## How it works
+
+1. Read the ticket and its context.
+2. Claim the ticket and create the branch.
+3. Build in vertical TDD slices, committing as you go.
+4. Run `review`, write the record and deliver through `commits` and `pr`.
+
+## Example
+
+A task to reject empty note titles gets a failing test, the validation fix, a review and a record with the `bun test` output.
+
+## Related skills
+
+- [`spec`](spec.md) — Turns a settled idea into a spec and a GitHub issue hierarchy with labels and dependencies.
+- [`testing`](../stack/testing.md) — Writes Bun tests at pre-agreed seams, with the right layout and the repository's Object Mother and mock conventions.
+- [`review`](review.md) — Reviews a diff along two axes: the repository's standards and the ticket's spec.
+- [`commits`](../meta/commits.md) — Plans commits as reviewable work units with Conventional Commits and the repository's changeset rules.
+- [`pr`](../meta/pr.md) — Opens pull requests that make the decision easy: a visual summary, evidence, merge danger and the repository gates.
+- [`context`](../meta/context.md) — Keeps the repository's memory consistent: glossaries, ADRs and implementation records.
+
+## Source
+
+[`SKILL.md`](../../../skills/flow/implement/SKILL.md)

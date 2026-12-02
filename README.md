@@ -2,122 +2,82 @@
 
 # skills
 
-**Agent skills for planning, building and shipping software.**
+**A small, portable workflow for agents that ship real code.**
 
 [![ci](https://github.com/MarioMH8/skills/actions/workflows/ci.yml/badge.svg)](https://github.com/MarioMH8/skills/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-Apache--2.0-2f81f7.svg)](LICENSE)
-[![skills](https://img.shields.io/badge/skills-34-6e7781.svg)](manifest.json)
-[![npx skills](https://img.shields.io/badge/npx-skills-8957e5.svg)](https://skills.sh)
+[![skills](https://img.shields.io/badge/skills-34-6e7781.svg)](docs/skills/index.md)
 
 </div>
 
-Three layers, one router, three speeds. Every skill is a directory with a
-`SKILL.md`; every workflow leaves a paper trail in the repository it touches.
+Most skill libraries give an agent a pile of prompts. This one gives it a path:
+pick the smallest workflow the task needs, do the work, leave a record.
+
+## Start here
+
+| I want to... | Read |
+| --- | --- |
+| Fix a bug | [Fix a bug](docs/guides/fix-a-bug.md) |
+| Ship a feature | [Ship a feature](docs/guides/ship-a-feature.md) |
+| Understand the design | [Why three layers](docs/explanation/why-three-layers.md) |
+
+New here? [Start with one change](docs/start.md) installs the library, fixes a
+failing test and stops at a pull request.
+
+## Three layers
+
+| Layer | Answers | Examples |
+| --- | --- | --- |
+| `flow` | When, and in what order? | `route`, `grill`, `spec`, `implement`, `review` |
+| `stack` | How is the code written? | `typescript`, `testing`, `react`, `tailwind` |
+| `meta` | How is work recorded and delivered? | `commits`, `pr`, `context`, `handoff` |
+
+`flow` decides the path. `stack` decides the code. `meta` decides the trail.
+The repository always wins.
+
+## Three speeds
+
+| Speed | When | Path |
+| --- | --- | --- |
+| Fast | One file, no contract change | `fix` → `review` → `commits` |
+| Standard | A feature with acceptance criteria | `grill` → `spec` → `implement` → `review` → `pr` |
+| Epic | Many sessions, packages or an open design | `chart` → `spec` → `implement` per leaf |
 
 ```mermaid
 flowchart TD
   T([task]) --> R{route}
-  R -->|"small bug"| F[fix]
-  R -->|"feature"| G[grill]
-  R -->|"multi-session"| C[chart]
-  F --> V[review]
-  G --> S[spec] --> I[implement] --> V
-  C --> S
+  R -->|"small bug"| F[fix] --> V[review]
+  R -->|"feature"| G[grill] --> S[spec] --> I[implement] --> V
+  R -->|"multi-session"| Ch[chart] --> S
   V --> M[commits] --> P[pr]
 ```
 
-## The three layers
+`route` reads the repository and picks the speed. It is optional: every skill
+works on its own.
 
-| Layer | Question | Skills |
-| --- | --- | --- |
-| `flow` | When, and in what order? | `route` `grill` `spec` `implement` `fix` `diagnose` `review` `triage` `chart` `probe` `research` `simplify` |
-| `stack` | How is the code written? | `typescript` `testing` `hexagonal` `codebase-design` `react` `radix` `tailwind` `a11y` `astro` `design` `linting` |
-| `meta` | How is the work recorded and delivered? | `agents` `commits` `context` `handoff` `humanizer` `migrate` `pr` `retro` `skill-distribution` `skills` `wait-what` |
+## What makes it different
 
-`route` is the only router. It reads the repository first — `AGENTS.md`,
-`CONTRIBUTING.md`, labels, `GLOSSARY-MAP.md`, `package.json` — and picks the
-smallest path that still satisfies that repository's gates. It is optional: any
-skill can be invoked on its own.
-
-## The three speeds
-
-| Speed | When | Path |
-| --- | --- | --- |
-| **Fast** | One production file, no contract change | `fix` → `review` → `commits` |
-| **Standard** | A feature with verifiable acceptance criteria | `grill` → `spec` → `implement` → `review` → `pr` |
-| **Epic** | Multi-session, multi-package, or an open design question | `chart` → `spec` → `implement` per leaf → `docs/content` per task |
-
-A bug always gets an issue. The fast path skips planning and the ticket
-hierarchy; it never skips the issue a repository requires. `fix` reads the
-repository's own rules first. Where no gate exists, it opens a `type:bug` issue
-before touching code.
-
-When `review` finds a real deficit, the finding becomes an issue under the
-parent ticket and the loop continues. `implement` and `fix` close through
-`commits`, so every change follows the same commit and changeset rules.
-
-## The paper trail
-
-```
-epic            kind:epic
-└── user story  kind:user-story
-    └── task    kind:task       type:* + ready-for:*
-        └── subtask  kind:subtask  type:* + ready-for:*
-```
-
-The last level that opens a pull request carries `type:*` and `ready-for:*`,
-whether that is a task or a subtask. Dependencies use GitHub's native
-`blocked_by`; where unavailable, the child body starts with `Blocked by: #N`.
-
-Standard and epic changes leave `docs/content/<issue>-<slug>.md` in the
-repository they change: scope, decisions, fixture, results, acceptance criteria
-and references. A fast-path change writes one only when it made a decision worth
-keeping.
-
-## Precedence
-
-1. The repository's `AGENTS.md`, `CONTRIBUTING.md` and `docs/agents/` win.
-2. `stack` wins on how code is written.
-3. `flow` wins on the order of work.
-4. `meta` wins on how work is documented and delivered.
+- **The repository wins.** `AGENTS.md`, `CONTRIBUTING.md` and its labels beat
+  anything here.
+- **Every change leaves a record.** Issue, implementation record, commit, PR.
+- **The agent asks before deciding.** `grill` and `spec` exist for that.
+- **The skills are portable.** They describe intent, not one vendor's commands.
 
 ## Install
 
 ```bash
-# List what this repository publishes
 npx skills add MarioMH8/skills --list
-
-# Project scope
-npx skills add MarioMH8/skills --skill route --skill grill --skill implement
-
-# Global scope
+npx skills add MarioMH8/skills --skill route --skill implement --skill review
 npx skills add MarioMH8/skills -g --all
 ```
 
-The CLI discovers every `SKILL.md` up to three levels under `skills/`, which is
-why the layer directories are part of the layout. Any agent that reads
-`SKILL.md` files can also load a skill directory directly.
+Details: [install](docs/install.md).
 
-Details and scope rules: [docs/install.md](docs/install.md).
+## Learn more
 
-## Status
-
-All 34 skills are implemented: 12 in `flow`, 11 in `stack` and 11 in `meta`.
-
-`bun run validate` checks the contract: frontmatter, category/name match,
-references, harness-neutral vocabulary and secrets. It runs in CI.
-
-## Roadmap
-
-- Replace `radix` with `base-ui` when the first repository migrates.
-- Adopt the issue hierarchy in repositories that still use flat issues.
-
-## Contributing
-
-Read [AGENTS.md](AGENTS.md) for the skill contract and
-[CONTRIBUTING.md](CONTRIBUTING.md) for the change flow.
-
-## License
-
-Apache-2.0. Inspiration, provenance and third-party licences live in
-[THANKS.md](THANKS.md), [`sources.json`](sources.json) and [`LICENSES/`](LICENSES/).
+- [All skills](docs/skills/index.md) — the catalogue, by layer and by task.
+- [Glossary](docs/reference/glossary.md) — the words this library uses.
+- [The contract](docs/reference/contract.md) — what a skill must contain.
+- [Labels](docs/reference/labels.md) — `type:*`, `status:*`, `ready-for:*`.
+- [Troubleshooting](docs/reference/troubleshooting.md).
+- [Why this exists](docs/explanation/why-three-layers.md).
