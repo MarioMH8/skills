@@ -17,8 +17,11 @@ Written against `skills` (Vercel Labs), but the shapes repeat across tools.
   That is the correct result, not a missing step.
 - **Discovery.** Every `SKILL.md` up to three levels under `skills/` is a skill,
   so `skills/<layer>/<name>/SKILL.md` installs without changes.
-- **Update.** `update -g -y` re-resolves every tracked skill. Re-running `add`
-  with the same arguments is idempotent and skips what the lock already tracks.
+- **Update.** `update -g -y` walks the lock: it refreshes what is already
+  installed and never discovers anything new. A skill added upstream arrives
+  through `add` again — re-run the installer, not the update — and `add` skips
+  whatever the lock already tracks. A skill deleted upstream stays installed
+  until it is removed by name.
 
 ## Pinning and targets
 
