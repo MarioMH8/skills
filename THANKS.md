@@ -22,9 +22,12 @@ someone else's work, the table below records the source and the original skill.
 | `context` | `mattpocock/skills` | `domain-modeling` |
 | `testing` | `mattpocock/skills` | `tdd` |
 | `commits` | `gentleman-programming/gentle-ai` | `work-unit-commits` |
-| `pr` | `gentleman-programming/gentle-ai` | `gentle-ai-chained-pr`, `comment-writer` |
+| `pr` | `gentleman-programming/gentle-ai`; `mattpocock/skills`; `humanlayer/skills` (via Matt) | `gentle-ai-chained-pr`, `comment-writer`; `pr`; `show-me` |
 | `design` | `leonxlnx/taste-skill`; `pbakaus/impeccable`; `petergyang/no-ai-slop`; `miqdadbadjuber/anti-slop` | `design-taste-frontend`, `high-end-visual-design`, `redesign-existing-projects`, `brandkit`; `impeccable`; `no-ai-slop`; `antislop-code` |
 | `skills` | `anthropics/skills`; `mattpocock/skills` | `skill-creator`; `writing-for-agents` |
+| `research` | `mattpocock/skills` | `research` |
+| `codebase-design` | `mattpocock/skills` | `codebase-design` |
+| `retro` | `mattpocock/skills` | `retro` |
 | `simplify` | `anthropics/claude-code` (via Hermes) | `simplify` |
 | `humanizer` | `blader/humanizer`; `op7418/humanizer-zh` | `humanizer`; `humanizer-zh` |
 

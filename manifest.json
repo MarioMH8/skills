@@ -329,7 +329,7 @@
       "category": "meta",
       "core": true,
       "status": "active",
-      "description": "Keep CONTEXT-MAP, CONTEXT, ADRs and implementation records consistent.",
+      "description": "Keep GLOSSARY-MAP, glossaries, ADRs and implementation records consistent.",
       "replaces": [
         "domain-modeling"
       ],
@@ -363,7 +363,7 @@
       "category": "meta",
       "core": true,
       "status": "active",
-      "description": "Open pull requests that match the repository gates, labels and review rules.",
+      "description": "Open pull requests with a visual summary, evidence, merge danger and the repository gates.",
       "replaces": [
         "gentle-ai-chained-pr",
         "comment-writer"
@@ -375,6 +375,20 @@
             "gentle-ai-chained-pr",
             "comment-writer"
           ]
+        },
+        {
+          "source": "mattpocock/skills",
+          "skills": [
+            "pr"
+          ],
+          "via": "credits show-me by Dex Horthy at Humanlayer"
+        },
+        {
+          "source": "humanlayer/skills",
+          "skills": [
+            "show-me"
+          ],
+          "via": "credited by mattpocock/skills pr"
         }
       ]
     },
@@ -486,6 +500,51 @@
             "stop-slop"
           ],
           "via": "referenced by op7418/humanizer-zh"
+        }
+      ]
+    },
+    "research": {
+      "category": "flow",
+      "core": false,
+      "status": "active",
+      "description": "Investigate a question against primary sources and capture a cited note.",
+      "replaces": [],
+      "adaptedFrom": [
+        {
+          "source": "mattpocock/skills",
+          "skills": [
+            "research"
+          ]
+        }
+      ]
+    },
+    "codebase-design": {
+      "category": "stack",
+      "core": false,
+      "status": "active",
+      "description": "Shared vocabulary for designing deep modules, seams and testable interfaces.",
+      "replaces": [],
+      "adaptedFrom": [
+        {
+          "source": "mattpocock/skills",
+          "skills": [
+            "codebase-design"
+          ]
+        }
+      ]
+    },
+    "retro": {
+      "category": "meta",
+      "core": false,
+      "status": "active",
+      "description": "Retrospect a session and propose improvements to the agent's environment.",
+      "replaces": [],
+      "adaptedFrom": [
+        {
+          "source": "mattpocock/skills",
+          "skills": [
+            "retro"
+          ]
         }
       ]
     }

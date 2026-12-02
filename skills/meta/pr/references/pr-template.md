@@ -1,15 +1,30 @@
 # Pull request template
 
 ```markdown
-## What
+## Summary
 
-<One paragraph: the behaviour that changed.>
+<The smallest visual that makes the change clear.>
+
+<One paragraph: the behaviour that changed, in the user's words.>
 
 ## Why
 
 Closes #<issue>
 
 <The problem, in one or two sentences.>
+
+## Evidence
+
+- **Before:** <screenshot, output or failing test run>
+  **After:** <screenshot, output or passing test run>
+
+## Merge danger
+
+**Door:** one-way | two-way
+
+**Blast radius:** <local | package | app | consumers>
+
+<What could break, and how to roll back.>
 
 ## How
 
@@ -27,10 +42,6 @@ Closes #<issue>
 
 - <Check that could not run, and why>
 - <Manual step that needs a human>
-
-## Screenshots
-
-<Only for a visual change; before and after.>
 
 ## Open questions
 

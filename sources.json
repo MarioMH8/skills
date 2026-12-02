@@ -17,7 +17,11 @@
         "wait-what",
         "context",
         "testing",
-        "skills"
+        "skills",
+        "research",
+        "codebase-design",
+        "retro",
+        "pr"
       ],
       "originals": [
         "ask-matt",
@@ -35,7 +39,11 @@
         "wait-what",
         "domain-modeling",
         "tdd",
-        "writing-for-agents"
+        "writing-for-agents",
+        "research",
+        "codebase-design",
+        "retro",
+        "pr"
       ]
     },
     "gentleman-programming/gentle-ai": {
@@ -157,6 +165,16 @@
         "stop-slop"
       ],
       "via": "referenced by op7418/humanizer-zh"
+    },
+    "humanlayer/skills": {
+      "license": "not verified",
+      "adaptedSkills": [
+        "pr"
+      ],
+      "originals": [
+        "show-me"
+      ],
+      "via": "credited by mattpocock/skills pr"
     }
   }
 }

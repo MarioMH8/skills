@@ -51,8 +51,8 @@ behaviour without reaching inside.
   that cannot reproduce the chain that triggered the bug gives false confidence.
 
 When the shape of the interface is itself in question, settle it first with
-`hexagonal` or `chart`; the test should not be the place where the seam is
-discovered.
+`codebase-design`, `hexagonal` or `chart`; the test should not be the place where
+the seam is discovered.
 
 ## File layout
 

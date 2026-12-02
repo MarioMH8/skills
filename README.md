@@ -6,7 +6,7 @@
 
 [![ci](https://github.com/MarioMH8/skills/actions/workflows/ci.yml/badge.svg)](https://github.com/MarioMH8/skills/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-Apache--2.0-2f81f7.svg)](LICENSE)
-[![skills](https://img.shields.io/badge/skills-30-6e7781.svg)](manifest.json)
+[![skills](https://img.shields.io/badge/skills-33-6e7781.svg)](manifest.json)
 [![npx skills](https://img.shields.io/badge/npx-skills-8957e5.svg)](https://skills.sh)
 
 </div>
@@ -30,12 +30,12 @@ flowchart TD
 
 | Layer | Question | Skills |
 | --- | --- | --- |
-| `flow` | When, and in what order? | `route` `grill` `spec` `implement` `fix` `diagnose` `review` `triage` `chart` `probe` `simplify` |
-| `stack` | How is the code written? | `typescript` `testing` `hexagonal` `react` `radix` `tailwind` `a11y` `astro` `design` `linting` |
-| `meta` | How is the work recorded and delivered? | `agents` `commits` `context` `humanizer` `migrate` `pr` `skill-distribution` `skills` `wait-what` |
+| `flow` | When, and in what order? | `route` `grill` `spec` `implement` `fix` `diagnose` `review` `triage` `chart` `probe` `research` `simplify` |
+| `stack` | How is the code written? | `typescript` `testing` `hexagonal` `codebase-design` `react` `radix` `tailwind` `a11y` `astro` `design` `linting` |
+| `meta` | How is the work recorded and delivered? | `agents` `commits` `context` `humanizer` `migrate` `pr` `retro` `skill-distribution` `skills` `wait-what` |
 
 `route` is the only router. It reads the repository first — `AGENTS.md`,
-`CONTRIBUTING.md`, labels, `CONTEXT-MAP.md`, `package.json` — and picks the
+`CONTRIBUTING.md`, labels, `GLOSSARY-MAP.md`, `package.json` — and picks the
 smallest path that still satisfies that repository's gates. It is optional: any
 skill can be invoked on its own.
 
@@ -102,7 +102,7 @@ Details and scope rules: [docs/install.md](docs/install.md).
 
 ## Status
 
-All 30 skills are implemented: 11 in `flow`, 10 in `stack` and 9 in `meta`.
+All 33 skills are implemented: 12 in `flow`, 11 in `stack` and 10 in `meta`.
 
 `bun run validate` checks the contract: frontmatter, category/name match,
 references, harness-neutral vocabulary and secrets. It runs in CI.
