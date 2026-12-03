@@ -7,7 +7,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.0"
+  version: "1.1"
   category: stack
 ---
 
@@ -41,6 +41,7 @@ bun run lint:ci     # eslint --cache --cache-strategy content
 - **`astro/prefer-object-class-list`**: `class:list={{ ... }}` instead of ternary
   strings; object keys stay sorted.
 - **No floating promises** and no unused imports or variables.
+- **`typescript/noStandaloneFunctions`** (opt-in): when the TypeScript config enables it, `no-restricted-syntax` flags top-level functions and module-level function/arrow bindings. Class methods pass; add overrides for React components/hooks, scripts, tests and framework handlers. See `typescript`.
 
 ## Fixing a failure
 
