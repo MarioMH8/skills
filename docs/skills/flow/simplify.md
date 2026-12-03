@@ -6,6 +6,7 @@ Removes unnecessary complexity from a recent diff without changing behaviour.
 
 - The code works but the diff is noisy.
 - Before `review`, after an implementation or a fix.
+- A fix left dead code, a duplicated branch or a comment that restates the code; see [typescript](../stack/typescript.md) for the comment policy.
 
 ## When not to
 
@@ -25,7 +26,7 @@ Removes unnecessary complexity from a recent diff without changing behaviour.
 ## How it works
 
 1. Read the diff through the complexity lenses.
-2. Classify each finding as dead, duplicated, speculative or noisy.
+2. Classify each finding as dead, duplicated, speculative or noisy; a comment that restates the code is removed or the name is fixed.
 3. Apply only the safe removals.
 4. Re-run the tests and hand off to `review`.
 
@@ -39,6 +40,7 @@ A fix adds a helper that wraps one call; `simplify` inlines it and removes the u
 - [`implement`](implement.md) — Implements one approved leaf ticket with TDD, a two-axis review and an implementation record.
 - [`fix`](fix.md) — Fast path for a small bug: issue, reproduction, test, minimal fix, review and commit.
 - [`codebase-design`](../stack/codebase-design.md) — Gives a shared vocabulary for deep modules: a lot of behaviour behind a small interface, at a clean seam.
+- [`typescript`](../stack/typescript.md) — Writes TypeScript that survives the strictest preset and owns the comment and class rules.
 
 ## Source
 

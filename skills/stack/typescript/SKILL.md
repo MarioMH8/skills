@@ -8,7 +8,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.0"
+  version: "1.1"
   category: stack
 ---
 
@@ -54,8 +54,12 @@ Never write the union by hand next to the object. They drift.
 `any` disables the compiler for everything it touches. Use `unknown` and narrow:
 
 ```ts
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null;
+export class RecordGuard {
+  private constructor() {}
+
+  static isRecord(value: unknown): value is Record<string, unknown> {
+    return typeof value === 'object' && value !== null;
+  }
 }
 ```
 
@@ -87,6 +91,73 @@ different input.
 - Barrel files (`index.ts`) are the public surface of a folder; import from the
   barrel, not from a deep file, when the barrel exists.
 
+## Code shape
+
+Code explains itself. Names, types, small methods and tests are the
+documentation; a comment is the last resort.
+
+### Comments
+
+Write a comment only when it explains **why**, never **what**.
+
+Allowed:
+
+- A non-obvious constraint or invariant.
+- A workaround with a link to the issue or the upstream bug.
+- A performance or security reason the code cannot express.
+- An ordering requirement that the types cannot enforce.
+- A public API contract that the types cannot express.
+
+Forbidden:
+
+- A comment that restates the next line or the method name.
+- A docblock that repeats the signature.
+- Commented-out code; git keeps it.
+- Section banners, `Note:`, `This function...`, `Here we...`, `We need to...`.
+- A `TODO` without an issue.
+
+If a comment is needed to explain a name, rename the symbol. If it is needed to
+explain a block, extract a method. Keep the comment next to the reason, one short
+paragraph at most, and link the source.
+
+### Functions and classes
+
+A function belongs to a class. The class names the concept; the function is a
+method. If it has no state, it is a `static` method. Do not declare or export a
+standalone function.
+
+```ts
+// Do not
+export function isRecord(value: unknown): value is Record<string, unknown> { ... }
+
+// Do
+export class RecordGuard {
+  private constructor() {}
+
+  static isRecord(value: unknown): value is Record<string, unknown> { ... }
+}
+```
+
+- Do not use `Utils`, `Helpers`, `Common` or an object literal as a substitute. A
+  grab bag is a loose function with extra steps. The class must name a domain
+  concept.
+- Do not export the function; export the class and call `Class.method`.
+- Inline callbacks (`.map((item) => ...)`) are allowed; they are expressions, not
+  module-level API.
+- Type guards and predicates are static methods on the class they describe:
+  `Note.isValid(value)`.
+- Test helpers are methods on the Mother, Builder or Mock class, not top-level
+  functions.
+- Exceptions: React components and hooks (`react`), scripts and one-shot
+  entrypoints (`scripts/**`, `bin/**`), framework-required function exports
+  (Next.js handlers, Astro actions, middleware), and test callbacks (`describe`,
+  `it`). Name the exception in the PR or the record.
+- Apply this to new code and to code you touch. Do not refactor unrelated files
+  to satisfy it.
+
+Other skills use functions to show module shape; this rule applies to the
+TypeScript application and library code you write.
+
 ## Errors
 
 Domain and application code return `Either` instead of throwing. Exceptions are
@@ -112,3 +183,6 @@ owns the details; do not argue with it by hand.
 - A nested object literal inside an interface.
 - A `!` on an index access.
 - A type that only exists to satisfy a test.
+- A comment that restates the code.
+- A top-level `function` or `export function` in application or library code.
+- A `Utils`, `Helpers` or `Common` class.

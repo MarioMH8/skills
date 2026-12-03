@@ -7,7 +7,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.0"
+  version: "1.1"
   category: flow
 ---
 
@@ -20,7 +20,8 @@ does not need.
 
 - A working diff is larger than the problem it solves.
 - The implementation introduced an abstraction with one caller.
-- A fix left dead code, a duplicated branch or a comment that restates the code.
+- A fix left dead code, a duplicated branch or a comment that restates the code;
+  the comment policy is in `typescript`.
 - Before `review`, so the reviewer reads the change, not the noise.
 
 Do not use it to change behaviour, to refactor a module the ticket did not
@@ -43,7 +44,7 @@ with `path:line` and a one-line reason.
 | Duplication | The same logic twice, or a copy with one line changed |
 | Dead weight | Unused code, unreachable branches, flags that are always true |
 | Speculation | Abstractions with one caller, config nobody sets, options nobody passes |
-| Naming and structure | A name that lies, a file in the wrong layer, a comment restating the code |
+| Naming and structure | A name that lies, a file in the wrong layer, a comment restating the code; see `typescript` |
 
 ## Classify
 
