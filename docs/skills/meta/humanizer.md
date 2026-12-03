@@ -11,6 +11,7 @@ Rewrites AI-sounding prose so it reads like the author, without changing what it
 
 - You want to judge who wrote a text.
 - You need new facts or a different opinion.
+- Code comments; use [typescript](../stack/typescript.md) for the comment policy.
 
 ## What it needs
 
@@ -36,6 +37,7 @@ Rewrites AI-sounding prose so it reads like the author, without changing what it
 
 - [`skills`](skills.md) — Creates, edits and audits agent skills that stay small, portable and easy to route.
 - [`pr`](pr.md) — Opens pull requests that make the decision easy: a visual summary, evidence, merge danger and the repository gates.
+- [`typescript`](../stack/typescript.md) — Writes TypeScript and owns the comment and class rules.
 
 ## Source
 

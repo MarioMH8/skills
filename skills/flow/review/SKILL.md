@@ -9,7 +9,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "2.0"
+  version: "2.1"
   category: flow
 ---
 
@@ -75,6 +75,19 @@ files and the smell baseline. Brief:
 
 If there is no spec, skip the Spec reviewer and say so in the final report.
 
+## Code shape
+
+When the diff is TypeScript application or library code, `typescript` owns two
+rules:
+
+- A comment explains **why**, never **what**. A comment that restates the code
+  is a should-fix; if it hides a misleading name, the name is the blocker.
+- A function belongs to a class. A top-level `function` or `export function` is
+  a finding; the exception must be named: React component or hook, script or
+  entrypoint, framework handler or test callback.
+
+Report the file and line. Do not rewrite the branch; leave the finding.
+
 ## 5. Aggregate
 
 Present `## Standards` and `## Spec` side by side. Do not merge or rerank the
@@ -125,7 +138,7 @@ review.
 
 ## Never
 
-- Approve without reading the spec, or invent one when it is missing.
+- Approve a comment that narrates the code or a standalone function without naming the exception.
 - Rerank findings across axes.
 - Nitpick what the linter already owns.
 - Rewrite the branch yourself instead of leaving a finding.

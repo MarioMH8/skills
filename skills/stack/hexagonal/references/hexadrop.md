@@ -8,9 +8,11 @@
 ```ts
 import { Either } from '@hexadrop/either';
 
-function parse(value: string): Either<DomainError, Money> {
-  if (!value) return Either.left(new InvalidArgumentError('value'));
-  return Either.right(Money.from(value));
+export class Money {
+  static parse(value: string): Either<DomainError, Money> {
+    if (!value) return Either.left(new InvalidArgumentError('value'));
+    return Either.right(Money.from(value));
+  }
 }
 ```
 

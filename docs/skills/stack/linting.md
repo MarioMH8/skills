@@ -19,6 +19,7 @@ Keeps `@hexadrop/eslint-config` green without fighting it.
 
 - A green lint run.
 - Fixes that follow the config instead of disabling it.
+- The opt-in `typescript/noStandaloneFunctions` selectors when the repository enables them.
 
 ## How it works
 

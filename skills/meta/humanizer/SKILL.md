@@ -8,7 +8,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.0"
+  version: "1.1"
   category: meta
 ---
 
@@ -26,7 +26,7 @@ the padding.
 - You are about to publish a post, README, release note, issue or email.
 
 Do not use it to judge who wrote a text, to evade an AI detector, or to rewrite
-facts. It is an editing skill.
+facts. It is an editing skill. For code comments, use `typescript`.
 
 ## Hard rules
 

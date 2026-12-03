@@ -23,17 +23,19 @@ Reviews a diff along two axes: the repository's standards and the ticket's spec.
 - A `## Standards` report and a `## Spec` report, side by side.
 - Findings classified as blocker, should-fix or nit.
 - A verdict and the checks that ran.
+- Findings for narrating comments and standalone functions, with the exception named.
 
 ## How it works
 
 1. Pin the fixed point.
 2. Find the spec and the standards.
 3. Run both axes as parallel reviewers when possible.
-4. Aggregate without merging or reranking the axes.
+4. Apply the code-shape rules: comments only for why; functions belong to a class.
+5. Aggregate without merging or reranking the axes.
 
 ## Example
 
-A PR that fixes a title but adds a helper with feature envy gets a standards finding and a passing spec report.
+A PR that fixes a title but adds a helper with feature envy gets a standards finding and a passing spec report; a comment that narrates the helper is a code-shape finding.
 
 ## Related skills
 

@@ -1,11 +1,12 @@
 # typescript
 
-Writes TypeScript that survives the strictest preset: const types, flat interfaces, explicit imports and no `any`.
+Writes TypeScript that survives the strictest preset: const types, flat interfaces, explicit imports, no `any` and no standalone functions. Code explains itself; comments only for why and functions live on a class.
 
 ## When to use
 
 - Adding types, interfaces, generics or modules.
 - A type error needs a real fix, not a cast.
+- A comment or a standalone function needs a rule.
 
 ## When not to
 
@@ -21,17 +22,19 @@ Writes TypeScript that survives the strictest preset: const types, flat interfac
 
 - Types that narrow without assertions.
 - Imports that resolve under the repository's module settings.
+- Code that explains itself: names, types and class methods; comments only for why.
 
 ## How it works
 
 1. Start from the baseline.
 2. Prefer const type parameters and flat interfaces.
-3. Handle index access and errors explicitly.
-4. Run `tsc --noEmit`.
+3. Place behaviour: a class, static if stateless; a comment only for the reason.
+4. Handle index access and errors explicitly.
+5. Run `tsc --noEmit`.
 
 ## Example
 
-A generic repository returns `T | undefined`; the code narrows with a guard instead of `as T`.
+A generic repository returns `T | undefined`; `RecordGuard.isRecord` narrows with a guard instead of `as T`. A comment explains why the fallback exists, not what the guard does.
 
 ## Related skills
 
