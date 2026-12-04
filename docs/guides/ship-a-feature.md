@@ -63,8 +63,9 @@ parent. A nit does not grow the diff.
 
 ## 5. Open the PR
 
-`pr` writes the summary, evidence and merge danger. The PR links the leaf and
-states which checks ran.
+`pr` writes Summary, Scope, Work units, Verification, the repository checklist
+and Out of scope, plus evidence and merge danger when needed. The PR links the
+leaf and states which checks ran.
 
 ## The issue hierarchy
 
@@ -93,4 +94,4 @@ The last level that opens a pull request carries `type:*` and `ready-for:*`.
 - [ ] The review has no blockers.
 - [ ] The implementation record exists and its results are pasted.
 - [ ] The commit follows the convention.
-- [ ] The PR links the leaf and states the merge danger.
+- [ ] The PR links the leaf, lists the work units and verification, and states the merge danger.
