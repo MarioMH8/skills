@@ -42,7 +42,7 @@ A task to reject empty note titles gets a failing test, the validation fix, a re
 
 ## Related skills
 
-- [`spec`](spec.md) — Turns a settled idea into a spec and a GitHub issue hierarchy with labels and dependencies.
+- [`spec`](spec.md) — Turns a settled idea into a spec and a top-level issue.
 - [`deliver`](deliver.md) — Implements one user story as a dependency-ordered stack; stops each leaf before `pr`.
 - [`testing`](../stack/testing.md) — Writes Bun tests at pre-agreed seams, with the right layout and the repository's Object Mother and mock conventions.
 - [`review`](review.md) — Reviews a diff along two axes: the repository's standards and the ticket's spec.

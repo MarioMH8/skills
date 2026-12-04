@@ -12,8 +12,8 @@ person choosing the skill.
 | Skill | One line |
 | --- | --- |
 | [`grill`](flow/grill.md) | Interviews you until the decision tree is resolved. |
-| [`spec`](flow/spec.md) | Turns a settled idea into a spec and an issue hierarchy. |
-| [`breakdown`](flow/breakdown.md) | Cuts an approved epic into user stories, tasks and leaves. |
+| [`spec`](flow/spec.md) | Turns a settled idea into a spec and a top-level issue. |
+| [`breakdown`](flow/breakdown.md) | Cuts an approved epic or user story into executable issues. |
 | [`deliver`](flow/deliver.md) | Implements one user story as a dependency-ordered stack. |
 | [`implement`](flow/implement.md) | Implements one approved leaf ticket with TDD and a record. |
 | [`fix`](flow/fix.md) | Fast path for a small bug with a known trigger. |
@@ -64,7 +64,7 @@ person choosing the skill.
 | Fix a bug with a known trigger | `fix` → `review` → `commits` |
 | Investigate a bug with no clear cause | `diagnose` → `fix` → `review` |
 | Turn an idea into a plan | `research` → `grill` → `spec` |
-| Cut an approved epic into executable issues | `breakdown` |
+| Cut an approved epic or standalone user story into executable issues | `breakdown` |
 | Deliver one user story as a stack | `deliver` → `review` → `pr` |
 | Map work that is too big for one session | `chart` → `spec` |
 | Implement an approved ticket | `implement` → `review` → `pr` |

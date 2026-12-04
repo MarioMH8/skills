@@ -28,23 +28,25 @@ hidden constraints appear.
 
 - the problem and the outcome;
 - acceptance criteria that can be verified;
-- the issue hierarchy: epic, user story, task, subtask;
+- one top-level issue: a task, user story or epic;
 - dependencies with `blocked_by`;
-- labels on the leaf that will open the PR.
+- `type:*` and `ready-for:*` only when that root is a task (a leaf).
 
 The spec is a comment or an issue body, not a separate document nobody reads.
+`spec` creates the root only; `breakdown` creates its children.
 
-## 3. Cut the spec with `breakdown`
+## 3. Cut the root with `breakdown`
 
-`breakdown` turns the approved epic into user stories, tasks and leaves:
+`breakdown` turns an approved root into work:
 
-1. it accepts one US, a phase, N user stories or the whole epic;
+1. it accepts an epic, a standalone US, a US inside an epic, a phase, N user stories or the whole epic;
 2. it creates the sub-issues with full US and leaf bodies;
 3. it applies `kind`, `type`, `status:approved`, `ready-for:agent` and `priority:*`;
 4. it links the `blocked_by` edges.
 
 The US is the delivery unit; the leaves are the PRs. It is additive: a second run
-creates only what is missing.
+creates only what is missing. A root task skips `breakdown` and goes to
+`implement`; a root US or epic is a container and needs `breakdown`.
 
 ## 4. Deliver one US with `deliver`
 
@@ -76,8 +78,11 @@ epic            kind:epic
         └── subtask  kind:subtask  type:* + ready-for:*
 ```
 
-The **leaf** (the issue with no children) carries `type:*` and `ready-for:*`.
-A task with subtasks is a container.
+The **leaf** is a task or subtask with no children; it carries `type:*` and
+`ready-for:*`. Epics and user stories are containers even before they have
+children; a task with subtasks is a container.
+A standalone user story or task can be the root; `breakdown` adds children to a
+container.
 
 ## When it goes wrong
 
@@ -85,6 +90,7 @@ A task with subtasks is a container.
 | --- | --- |
 | The idea has an unresolved fork | Back to `grill` |
 | The spec has no verifiable criterion | Back to `grill` then `spec` |
+| The root has no children | `breakdown`; a root US or epic is not deliverable yet |
 | The ticket is too large | Split it, or go back to `chart` |
 | The review finds a design problem | Open a child issue; do not grow the PR |
 | The implementation changes the contract | Stop, update the spec and the ADR |

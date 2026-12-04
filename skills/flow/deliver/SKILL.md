@@ -2,12 +2,12 @@
 name: deliver
 description: >
   Implement one user story as a dependency-ordered stack of leaf pull requests.
-  Use when the story and its leaves are approved; not for a single leaf, a bug
-  or an epic.
+  Use when the story and its leaves are approved; not for a single leaf, a bug,
+  an uncut user story or an epic.
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.0"
+  version: "1.1"
   category: flow
 ---
 
@@ -17,17 +17,19 @@ One user story per run. The story is the scope; each leaf is one pull request.
 
 ## When to use
 
-- A `kind:user-story` is approved and has leaves with `ready-for:agent`.
+- A `kind:user-story` is approved and has at least one leaf with
+  `ready-for:agent`.
 - The leaves and their dependencies are already defined.
 - The story fits one delivery run; parallel stories get separate runs.
 
-Not for a single leaf (`implement`), a standalone bug (`fix`) or an epic
-(`breakdown`).
+Not for a single leaf (`implement`), a standalone bug (`fix`), an uncut user
+story (`breakdown`) or an epic (`breakdown`).
 
 ## Preconditions
 
 - Read the [repository preflight](../../meta/context/references/repository-preflight.md).
 - The story and every leaf are approved; no open design decision remains.
+- The story has at least one leaf. If it has none, stop and run `breakdown`.
 - Every leaf has acceptance criteria and a test plan.
 - The dependency graph is acyclic. A cycle is a breakdown bug; stop and report.
 

@@ -27,7 +27,7 @@
       "category": "flow",
       "core": true,
       "status": "active",
-      "description": "Turn a conversation into a spec and a GitHub issue hierarchy with dependencies.",
+      "description": "Turn a settled idea into a spec and a top-level task, user story or epic.",
       "replaces": [
         "to-spec",
         "to-tickets"
@@ -46,7 +46,7 @@
       "category": "flow",
       "core": true,
       "status": "active",
-      "description": "Split an approved epic into user stories, tasks and leaves with labels, dependencies and agent-ready bodies.",
+      "description": "Split an approved epic or user story into user stories, tasks and leaves with labels, dependencies and agent-ready bodies.",
       "replaces": []
     },
     "implement": {

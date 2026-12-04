@@ -11,12 +11,12 @@ hard-to-reverse decision, its consequences and the alternatives. See
 triage conversation: problem, expected behaviour, acceptance criteria, pointers,
 out of scope, test plan and verification.
 
-**Breakdown**: The skill that cuts an approved epic into user stories, tasks and leaves with labels, dependencies and agent-ready bodies.
+**Breakdown**: The skill that cuts an approved epic or standalone user story into user stories, tasks and leaves with labels, dependencies and agent-ready bodies.
 
 **Epic path**: The delivery workflow for an approved epic: `breakdown` → `deliver` per US. See [the three layers](../explanation/why-three-layers.md).
 
 **Fast path**: The smallest workflow, for a bug with a known trigger:
-`fix` → `review` → `commits`.
+`fix` → `review` → `commits` → `pr`.
 
 **Flow**: The layer that decides **when** and **in what order**. The work item's
 `kind` and `type` choose the entry point.
@@ -30,8 +30,9 @@ typecheck, test, filesystem check or CI job.
 session or agent can continue. It lives in `docs/handoff/` and closes with the
 task.
 
-**Leaf**: The issue in the hierarchy with no children; a task without subtasks
-or a subtask. It carries `type:*` and `ready-for:*`.
+**Leaf**: A task or subtask with no children; it carries `type:*` and
+`ready-for:*`. Epics and user stories are containers even before they have
+children.
 
 **Mechanical mistake**: A fixed pattern a check can catch: syntax, a banned API,
 an import shape, a file location. The fix is a check, not a standard.
@@ -51,11 +52,14 @@ sensible defaults and accepts overrides.
 **Retro**: A retrospective on the agent's environment, not the code. It turns
 mistakes into checks or standards.
 
+**Root**: The issue `spec` creates: a task, user story or epic. Children come
+from `breakdown`; a root task is already a leaf.
+
 **Seam**: The public boundary where tests observe behaviour without reaching
 inside the implementation.
 
 **Spec**: The written outcome of a settled decision: problem, acceptance
-criteria, issue hierarchy and dependencies.
+criteria, one root issue and dependencies.
 
 **Stack**: The layer that decides **how the code is written**, following the
 repository's conventions.

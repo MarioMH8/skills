@@ -39,22 +39,25 @@ The repository always wins.
 
 | Item | Path |
 | --- | --- |
+| New idea | `grill` → `spec` |
+| New root issue | `spec`: task, user story or epic |
 | Epic | `breakdown` → `deliver` per US |
-| User story | `deliver`; use `breakdown` first if it is not cut yet |
+| User story, standalone or under an epic | `breakdown` if it has no children, then `deliver` |
 | Task or subtask | `implement` → `review` → `pr` |
 | Bug | `fix`, or a `type:bug` leaf inside a US |
 
 ```mermaid
 flowchart TD
-  E([epic]) --> B[breakdown] --> D[deliver per US]
-  U([user story]) --> D
-  T([task or subtask]) --> I[implement] --> V[review] --> P[pr]
-  G([bug]) --> F[fix] --> V
-  D --> V --> P
+  N([new idea]) --> G[grill] --> S[spec] --> R([task, US or epic])
+  R -->|task| I[implement] --> V[review] --> P[pr]
+  R -->|US or epic| B[breakdown] --> D[deliver per US] --> V
+  Q([bug]) --> F[fix] --> V
 ```
 
-The issue's `kind` and `type` choose the path. Every skill runs the repository
-preflight; the repository's rules always win.
+`spec` creates the root only; `breakdown` creates its children. A root task is a
+leaf; a root US or epic is a container and is not deliverable until it has
+children. The issue's `kind` and `type` choose the path. Every skill runs the
+repository preflight; the repository's rules always win.
 
 ## What makes it different
 

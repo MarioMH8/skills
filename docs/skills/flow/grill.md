@@ -37,7 +37,7 @@ An offline mode becomes questions about scope, sync conflicts, local storage and
 
 ## Related skills
 
-- [`spec`](spec.md) — Turns a settled idea into a spec and a GitHub issue hierarchy with labels and dependencies.
+- [`spec`](spec.md) — Turns a settled idea into a spec and a top-level issue.
 - [`research`](research.md) — Investigates a question against primary sources and captures the findings in a cited Markdown note.
 - [`chart`](chart.md) — Maps a large, foggy effort as decision tickets before committing to a build.
 - [`context`](../meta/context.md) — Keeps the repository's memory consistent: glossaries, ADRs and implementation records.

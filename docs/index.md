@@ -12,7 +12,10 @@ New here? [Install](install.md) first, then follow the tutorial.
 | --- | --- |
 | A bug with a known trigger | [Fix a bug](guides/fix-a-bug.md) |
 | An idea that needs shape | [Ship a feature](guides/ship-a-feature.md) |
-| An approved epic that needs cutting | [breakdown](skills/flow/breakdown.md) |
+| A new root issue to write | [spec](skills/flow/spec.md) |
+| An approved epic or standalone user story that needs cutting | [breakdown](skills/flow/breakdown.md) |
+| A user story with leaves | [deliver](skills/flow/deliver.md) |
+| A task or subtask to implement | [implement](skills/flow/implement.md) |
 | A decision that is not settled | [Explore a decision](guides/explore-a-decision.md) |
 | An issue or PR you did not create | [Triage an issue](guides/triage-an-issue.md) |
 | Work that will outlive this session | [Hand off work](guides/hand-off-work.md) |
@@ -33,8 +36,10 @@ The workflow follows the work item:
 
 | Item | Path |
 | --- | --- |
+| New idea | `grill` → `spec` |
+| New root issue | `spec`: task, user story or epic |
 | Epic | `breakdown` → `deliver` per US |
-| User story | `deliver`; use `breakdown` first if it is not cut yet |
+| User story, standalone or under an epic | `breakdown` if it has no children, then `deliver` |
 | Task or subtask | `implement` → `review` → `pr` |
 | Bug | `fix`, or a `type:bug` leaf inside a US |
 

@@ -5,7 +5,7 @@ next agent, knows what happened without reading the whole conversation.
 
 | Artifact | Written by | Lives in | Lifetime |
 | --- | --- | --- | --- |
-| Issue | `fix`, `spec`, `triage` | GitHub | Until closed |
+| Issue | `fix`, `spec`, `breakdown`, `triage` | GitHub | Until closed |
 | Spec | `spec` | Issue body or `docs/` | With the ticket |
 | Implementation record | `implement` | `docs/content/<issue>-<slug>.md` | Permanent |
 | ADR | `grill`, `context` | `docs/adr/NNNN-*.md` | Permanent |
@@ -23,8 +23,11 @@ epic            kind:epic
         └── subtask  kind:subtask  type:* + ready-for:*
 ```
 
-The **leaf** (the issue with no children) carries `type:*` and `ready-for:*`.
-A task with subtasks is a container.
+The **leaf** is a task or subtask with no children; it carries `type:*` and
+`ready-for:*`. Epics and user stories are containers even before they have
+children; a task with subtasks is a container.
+A standalone user story or task can be the root; `breakdown` adds children to a
+container.
 Dependencies use `blocked_by` when available; otherwise the child body starts
 with `Blocked by: #N`.
 

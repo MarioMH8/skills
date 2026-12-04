@@ -4,7 +4,7 @@ Implements one user story as a dependency-ordered stack of leaf pull requests.
 
 ## When to use
 
-- A user story is approved and its leaves are `ready-for:agent`.
+- A user story is approved and has at least one leaf that is `ready-for:agent`.
 - The dependencies between the leaves are defined.
 - The story fits one delivery run.
 
@@ -12,6 +12,7 @@ Implements one user story as a dependency-ordered stack of leaf pull requests.
 
 - The item is a single leaf; use `implement`.
 - The item is a standalone bug; use `fix`.
+- The user story has no leaves yet; use `breakdown`.
 - The item is still an epic; use `breakdown`.
 
 ## What it needs
@@ -45,7 +46,7 @@ A story with three dependent leaves gets three branches and three PRs. The first
 
 ## Related skills
 
-- [`breakdown`](breakdown.md) — Cuts the epic into the US and its leaves.
+- [`breakdown`](breakdown.md) — Cuts an approved epic or user story into leaves.
 - [`implement`](implement.md) — Implements each leaf; stops before the PR when coordinated.
 - [`review`](review.md) — Reviews each leaf and the final stack.
 - [`commits`](../meta/commits.md) — Keeps each leaf's work units reviewable.

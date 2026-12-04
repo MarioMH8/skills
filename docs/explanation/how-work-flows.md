@@ -7,13 +7,15 @@ point, and every skill runs the shared repository preflight.
 
 | Work item | Path |
 | --- | --- |
+| New root (task, US or epic) | `spec` |
 | `kind:epic` | `breakdown` → `deliver` per US |
-| `kind:user-story` | `deliver`; run `breakdown` first if it is not cut yet |
+| `kind:user-story` | `breakdown` if it has no children, then `deliver` |
 | `kind:task` / `kind:subtask` | `implement` → `review` → `pr` |
 | Bug | `fix`, or a `type:bug` leaf inside a US |
 
 A container (an epic, a user story or a task with children) is not a leaf. A
-leaf is the issue with no children; it is the only one that opens a PR.
+leaf is a task or subtask with no children; it is the only one that opens a PR.
+Epics and user stories are containers even before they have children.
 
 ## The three layers
 
@@ -27,12 +29,16 @@ the skills follow the repository and say so.
 ## Handoffs
 
 - New idea → `grill` → `spec`.
+- New root issue → `spec` creates a task, user story or epic.
 - Fog → `chart`.
-- Approved epic → `breakdown`.
-- One user story → `deliver`.
+- Approved epic or uncut user story → `breakdown`.
+- One user story with leaves → `deliver`.
 - One leaf → `implement`.
 - Standalone bug → `fix`.
 - Incoming issue or PR → `triage`.
+
+A user story under an existing epic, a task under a US and a subtask are all
+created by `breakdown`, never by `spec`.
 
 The preflight lives in
 [`context/references/repository-preflight.md`](../../skills/meta/context/references/repository-preflight.md).
