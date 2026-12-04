@@ -2,14 +2,14 @@
 name: pr
 description: >
   Open pull requests that satisfy the repository gates and make the decision
-  easy: a visual summary, before-and-after evidence, merge danger, linked
-  approved issue, real checks and the right merge method. Use when opening a PR,
-  turning a branch into a review, or splitting a large change into chained pull
-  requests.
+  easy: a visual summary, scope, work units, verification, the repository
+  checklist, out-of-scope items, evidence and merge danger. Use when opening a
+  PR, turning a branch into a review, or splitting a large change into chained
+  pull requests.
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "2.0"
+  version: "2.1"
   category: meta
 ---
 
@@ -46,33 +46,53 @@ fix(cli): handle a missing HOME variable
 
 <one paragraph in the user's words>
 
+## Scope
+
+- **Includes:** <the behaviour this PR delivers>
+- **Excludes:** <what deliberately stays out>
+
 ## Why
 
-Closes #42
+Closes #<issue>
 
-## Evidence
+<the problem in one or two sentences>
 
-- **Before:** <screenshot, output or failing test run>
-  **After:** <screenshot, output or passing test run>
+## Stack
 
-## Merge danger
+<Only when chained:>
+Part <n> of <total> of #<epic>. Depends on #<previous>.
 
-**Door:** one-way | two-way
+## Work units
 
-**Blast radius:** <one word: local, package, app, consumers>
+- `<type(scope): summary>` (`<sha>`)
+- ...
 
-<what could break, and how to roll back>
-
-## How
-
-- <decision worth reviewing>
-- <trade-off>
-
-## Checks
+## Verification
 
 | Command | Result |
 | --- | --- |
 | `<command>` | <pass / fail / counts> |
+
+## PR checklist
+
+- [ ] Linked approved issue (`Closes #<issue>`)
+- [ ] Commits organized by deliverable work unit
+- [ ] Conventional Commits format used
+- [ ] Changeset added when package behaviour changed
+- [ ] Code self-reviewed
+
+## Out of scope
+
+- <work deliberately left for another issue>
+
+## Evidence
+
+<Only when the change is visual or behavioural: the before and the after.>
+
+## Merge danger
+
+<Required when the door is one-way or the blast radius is not local: door,
+blast radius and rollback.>
 
 ## Not verified
 
@@ -83,8 +103,9 @@ Closes #42
 - <what the reviewer must decide>
 ```
 
-State what did not run. A PR that hides a missing check is worse than one that
-admits it.
+Adapt the checklist to the repository; use its checklist when it has one.
+Omit empty optional sections. State what did not run. A PR that hides a
+missing check is worse than one that admits it.
 
 ## Summary visuals
 
@@ -162,6 +183,8 @@ the source is a long-lived branch.
 - Write "it works" without evidence.
 - Hide a one-way door in a wall of text.
 - Open a PR without the issue the repository requires.
+- Skip Work units, Verification or the repository checklist when the body has
+  them.
 - Force-push a branch under review without saying so.
 
 ## Attribution

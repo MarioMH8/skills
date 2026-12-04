@@ -1,6 +1,6 @@
 # pr
 
-Opens pull requests that make the decision easy: a visual summary, evidence, merge danger and the repository gates.
+Opens pull requests that make the decision easy: Summary, Scope, Work units, Verification, the repository checklist, out of scope, evidence and merge danger.
 
 ## When to use
 
@@ -17,13 +17,14 @@ Opens pull requests that make the decision easy: a visual summary, evidence, mer
 
 ## What it produces
 
-- A PR with a summary, before-and-after evidence and merge danger.
+- A PR with Summary, Scope, Work units, Verification, the repository checklist and Out of scope; Stack when the PR is chained.
+- Evidence and merge danger when the change needs them.
 - The checks that ran and the ones that did not.
 
 ## How it works
 
 1. Read the repository's PR rules.
-2. Write the title and the body.
+2. Write the title and the body, including the work units and the repository checklist.
 3. Add the smallest visual and the evidence.
 4. State the door, the blast radius and the rollback.
 

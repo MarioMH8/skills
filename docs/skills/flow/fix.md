@@ -41,7 +41,7 @@ A note with an empty title is accepted; `fix` reproduces it, adds the test, trim
 - [`testing`](../stack/testing.md) — Writes Bun tests at pre-agreed seams, with the right layout and the repository's Object Mother and mock conventions.
 - [`review`](review.md) — Reviews a diff along two axes: the repository's standards and the ticket's spec.
 - [`commits`](../meta/commits.md) — Plans commits as reviewable work units with Conventional Commits and the repository's changeset rules.
-- [`pr`](../meta/pr.md) — Opens pull requests that make the decision easy: a visual summary, evidence, merge danger and the repository gates.
+- [`pr`](../meta/pr.md) — Opens pull requests with Summary, Scope, Work units, Verification, the repository checklist, out of scope, evidence and merge danger.
 
 ## Source
 

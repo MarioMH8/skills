@@ -47,7 +47,7 @@ person choosing the skill.
 | [`agents`](meta/agents.md) | Progressive-disclosure `AGENTS.md` guides. |
 | [`context`](meta/context.md) | Glossaries, ADRs and implementation records. |
 | [`commits`](meta/commits.md) | Reviewable work units and Conventional Commits. |
-| [`pr`](meta/pr.md) | Pull requests with evidence and merge danger. |
+| [`pr`](meta/pr.md) | Pull requests with a work-unit body, verification and merge danger. |
 | [`handoff`](meta/handoff.md) | A one-page baton for the next session or agent. |
 | [`retro`](meta/retro.md) | Improves the agent's environment after a session. |
 | [`humanizer`](meta/humanizer.md) | Removes AI-sounding prose without changing meaning. |
