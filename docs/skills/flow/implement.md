@@ -22,21 +22,25 @@ Implements one approved leaf ticket with TDD, a two-axis review and an implement
 ## What it produces
 
 - A work-unit plan with code, tests, docs, changeset and revert boundary.
-- Code and tests in small commits.
+- Code and tests in small commits, one commit per work unit; a leaf may need
+  several commits.
 - A review of the committed diff with no blockers; review fixes are new units.
 - `docs/content/<issue>-<slug>.md` with pasted results.
-- A commit and a pull request when run alone; a commit and no PR when `deliver` coordinates.
+- One or more work-unit commits and a pull request when run alone; commits and no PR when `deliver` coordinates.
 
 ## How it works
 
 1. Read the ticket and its context.
 2. Claim the ticket and create the branch. When `deliver` coordinates, use the
    base branch it passes for the stacked leaf.
-3. List the work units and forecast the diff size.
-4. Build in vertical TDD slices, committing as you go.
+3. List the work units and forecast the diff size. Name every unit; a single
+   commit is only correct when there is one.
+4. Build in vertical TDD slices, committing one unit at a time. A leaf is one
+   PR, not one commit.
 5. Review the committed work units, write the record and deliver through `pr`;
-   when `deliver` coordinates, return after the record. Review fixes are new
-   commits, not amendments.
+   when `deliver` coordinates, return after the record. Before the PR, verify
+   each planned unit has its own commit; review fixes are new commits, not
+   amendments.
 
 ## Example
 

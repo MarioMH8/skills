@@ -8,7 +8,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.2"
+  version: "1.3"
   category: meta
 ---
 
@@ -36,6 +36,9 @@ documentation that explain it.
 Do not use a `docs(...)` commit to compensate for a code commit that mixes
 several behaviours. Split the code, not the paperwork.
 
+A PR can contain several commits. "One commit per PR" is not a work-unit rule;
+it usually means the leaf was not split.
+
 ## Before review
 
 Review starts from committed work units. Commit the units before running
@@ -53,6 +56,9 @@ Answer these before `git add`:
    commit.
 3. Does it approach ~400 changed lines? Split the PR before staging.
 4. Is the changeset with the behaviour, not in a separate docs commit?
+
+If the plan has more than one unit, a single commit for the whole diff fails the
+audit. Stage and commit unit by unit; do not `git add .` and call the leaf done.
 
 ## Conventional Commits
 
@@ -124,6 +130,7 @@ hook is broken and you say why.
 
 - [ ] One behaviour per commit.
 - [ ] Work-unit plan exists and this commit matches one unit.
+- [ ] One PR may contain several commits; a leaf is a PR, not a commit.
 - [ ] Work units committed before review; review fixes are new units.
 - [ ] Conventional message, correct type and scope.
 - [ ] Test and docs in the same unit as the code.

@@ -44,8 +44,9 @@ The spec is a comment or an issue body, not a separate document nobody reads.
 3. it applies `kind`, `type`, `status:approved`, `ready-for:agent` and `priority:*`;
 4. it links the `blocked_by` edges.
 
-The US is the delivery unit; the leaves are the PRs. It is additive: a second run
-creates only what is missing. A root task skips `breakdown` and goes to
+The US is the delivery unit; the leaves are the PRs, and a leaf may contain
+several work-unit commits. It is additive: a second run creates only what is
+missing. A root task skips `breakdown` and goes to
 `implement`; a root US or epic is a container and needs `breakdown`.
 
 ## 4. Deliver one US with `deliver`

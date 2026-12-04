@@ -7,13 +7,14 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.3"
+  version: "1.4"
   category: flow
 ---
 
 # Implement
 
-One ticket, one branch, one review, one record. An epic is not a ticket.
+One ticket, one branch, one review, one record. An epic is not a ticket. A leaf
+is one PR, not one commit: a PR may contain several work-unit commits.
 
 ## Preconditions
 
@@ -59,12 +60,15 @@ Work unit: <behaviour>
   child issues or chained PRs; decide before the diff mixes them.
 - If the forecast approaches ~400 changed lines, stop and split now.
 - Write the plan in the issue or the implementation record; keep it visible.
+- Name every unit before code. A single commit is correct only when the plan has
+  one unit; "one commit per leaf" is not a default.
 
 ## Step 4 — build
 
 - Use `testing` for the red-green loop: one failing test at a time.
-- Follow the plan; commit each unit with `commits`: code, test and record
-  together.
+- Follow the plan; commit one unit at a time with `commits`: code, test and
+  record together. Do not `git add .` and call the leaf done when the plan has
+  several units.
 - Run the narrowest check after each slice; run the full suite once at the end.
 - Keep the diff inside the ticket. When scope grows, stop and open a child
   issue instead of absorbing it silently.
@@ -73,6 +77,8 @@ Work unit: <behaviour>
 
 - Run `review` against the committed work units, the ticket's acceptance
   criteria and the repository standards.
+- If the commit history does not match the plan, fix it before review. Review
+  does not repair a mixed commit.
 - If the review finds a real deficit, fix it and commit the follow-up as a new
   work unit; do not amend a commit that has already been reviewed. Then review
   the new diff.
@@ -94,6 +100,10 @@ A fast-path change records only a decision worth preserving.
 - If review changed the diff, commit those review fixes as new work units.
 - Add a changeset when the repository uses changesets and package behavior
   changed.
+- Before opening the PR, list the commits from the leaf base (`git log
+  --oneline`). Every planned unit must have its own commit; review fixes may add
+  commits, but a commit that covers several planned units is not ready. Stop and
+  rewrite the history with `commits` before opening.
 - Open the pull request with the plan's Work units, Verification and the checks
   actually run.
 - Never merge, publish or deploy.
@@ -113,6 +123,8 @@ Stop and report instead of guessing when:
 - Two tickets need the same file and one is not merged.
 - The ticket contains more than one independently reviewable behaviour; split
   it before staging.
+- The history does not map each planned work unit to its own commit; rewrite it
+  before opening the PR.
 - The fix grows beyond the ticket by more than a small fraction.
 
 Stopping is a valid outcome. A wrong implementation is not.

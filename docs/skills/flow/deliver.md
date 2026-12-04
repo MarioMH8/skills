@@ -24,6 +24,7 @@ Implements one user story as a dependency-ordered stack of leaf pull requests.
 ## What it produces
 
 - One branch per leaf, implemented with `implement` in coordinated mode.
+- One commit per work unit inside the leaf; a leaf is a PR, not a commit.
 - A review per leaf and a final review of the stack.
 - One PR per leaf, opened at the end in topological order.
 - Native stacks per dependent chain, created with the Stacks API.
@@ -32,9 +33,9 @@ Implements one user story as a dependency-ordered stack of leaf pull requests.
 ## How it works
 
 1. Build the dependency graph, split it into connected components and order each chain.
-2. Implement each leaf with `implement`, without opening its PR.
+2. Implement each leaf with `implement`, committing one unit at a time and without opening its PR.
 3. Review each leaf before shipping it.
-4. Open all PRs at the end, with chained bases and a `Stack` section.
+4. Open all PRs at the end, with chained bases and a `Stack` section. Before opening, verify each planned unit has its own commit.
 5. Create one native stack per dependent chain, bottom to top.
 6. Post the delivery comment and leave the US open.
 
