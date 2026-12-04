@@ -7,7 +7,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.1"
+  version: "1.2"
   category: flow
 ---
 
@@ -57,7 +57,8 @@ For each leaf in order, load `implement` in coordinated mode and pass its planne
 base branch:
 
 - Plan the work units and run the red-green loop.
-- Commit the work units.
+- Commit one unit at a time. A leaf is one PR, not one commit; do not let a
+  multi-unit leaf come back as a single commit.
 - Run `review` on the leaf before opening its PR.
 - Write the implementation record.
 
@@ -80,6 +81,10 @@ A should-fix becomes a child issue unless it is part of the same deliverable.
 
 After every leaf in a chain is implemented and reviewed, open the PRs from the
 bottom of the stack upward:
+
+- Check every leaf's commit range from its base. Each planned work unit must
+  have its own commit; a commit that covers several planned units is not ready.
+  Send it back to `implement` and `commits` before opening the PR.
 
 ```bash
 gh pr create --base "$BASE" --head "$LEAF_BRANCH" \
@@ -119,6 +124,7 @@ duplicate a branch or PR. Report the state.
 
 - Merge, publish or deploy.
 - Open a PR for a leaf that has not passed review.
+- Open a PR whose commits do not match the leaf's work-unit plan.
 - Put a status label on a PR.
 - Force a stack for independent leaves.
 - Implement a second user story in the same run.

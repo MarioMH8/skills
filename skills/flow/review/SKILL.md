@@ -9,7 +9,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "2.2"
+  version: "2.3"
   category: flow
 ---
 
@@ -25,6 +25,10 @@ The work units must be committed first. Uncommitted changes are not a review
 surface; commit them with `commits` before review. If the review requires
 changes, commit them as follow-up work units and review again. Do not amend a
 commit that has already been reviewed.
+
+The commit history must map each planned work unit to its own commit. A commit
+that covers several units is a blocker; send it back to `commits` before
+reviewing the diff.
 
 ## 1. Pin the fixed point
 
@@ -150,4 +154,5 @@ review.
 - Nitpick what the linter already owns.
 - Rewrite the branch yourself instead of leaving a finding.
 - Review uncommitted work; commit the work units first.
+- Review a commit that mixes independent work units as if it were one.
 - Call it reviewed when the tests never ran.

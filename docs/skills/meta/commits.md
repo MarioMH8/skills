@@ -19,6 +19,7 @@ Plans commits as reviewable work units with Conventional Commits and the reposit
 ## What it produces
 
 - One commit per work unit.
+- A PR may contain several commits; one commit per PR is not a rule.
 - A pre-staging audit that keeps one unit per commit.
 - A Conventional Commit message.
 - A changeset when package behaviour changed.
@@ -34,7 +35,7 @@ Plans commits as reviewable work units with Conventional Commits and the reposit
 
 ## Example
 
-A feature and a dependency bump become two commits, not one `feat: update stuff`.
+A `feat` and a dependency bump become two commits, not one `feat: update stuff`. A PR can contain both commits; it does not need to collapse them into one.
 
 ## Related skills
 

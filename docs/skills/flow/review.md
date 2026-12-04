@@ -18,7 +18,7 @@ Reviews a diff along two axes: the repository's standards and the ticket's spec.
 - A fixed point (commit, branch, tag or merge base).
 - The spec and the standards files.
 - The Fowler smell baseline.
-- The committed work units; uncommitted changes are not a review surface.
+- The committed work units, with each planned unit in its own commit.
 
 ## What it produces
 
@@ -36,7 +36,9 @@ Reviews a diff along two axes: the repository's standards and the ticket's spec.
 5. Aggregate without merging or reranking the axes.
 
 If the review requires changes, commit them as follow-up work units and review
-the new diff; do not amend a commit that has already been reviewed.
+the new diff; do not amend a commit that has already been reviewed. A commit
+that covers several planned units is a blocker; send it back to `commits` before
+reviewing the diff.
 
 ## Example
 
