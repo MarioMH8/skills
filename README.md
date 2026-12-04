@@ -43,21 +43,63 @@ The repository always wins.
 | New root issue | `spec`: task, user story or epic |
 | Epic | `breakdown` → `deliver` per US |
 | User story, standalone or under an epic | `breakdown` if it has no children, then `deliver` |
-| Task or subtask | `implement` → `review` → `pr` |
+| Task or subtask | `implement` → `commits` → `review` → `pr` |
 | Bug | `fix`, or a `type:bug` leaf inside a US |
 
 ```mermaid
 flowchart TD
   N([new idea]) --> G[grill] --> S[spec] --> R([task, US or epic])
-  R -->|task| I[implement] --> V[review] --> P[pr]
+  R -->|task| I[implement] --> C[commits] --> V[review] --> P[pr]
   R -->|US or epic| B[breakdown] --> D[deliver per US] --> V
-  Q([bug]) --> F[fix] --> V
+  Q([bug]) --> F[fix] --> C
 ```
 
 `spec` creates the root only; `breakdown` creates its children. A root task is a
 leaf; a root US or epic is a container and is not deliverable until it has
 children. The issue's `kind` and `type` choose the path. Every skill runs the
 repository preflight; the repository's rules always win.
+
+## What it looks like in practice
+
+The products are invented; the decisions are the point.
+
+### A bug with one trigger
+
+The nightly invoice export sometimes sends the same row twice when a customer
+changes plan mid-run. The cause is clear and the fix is small. Open one
+`type:bug` issue, reproduce it in a test, commit the fix, review the commit, and
+open one PR. If review asks for a change, make another commit. There is no epic
+and no stack. There is still an issue.
+
+### A story that deserves a stack
+
+Support wants to export the filtered customer list as CSV. That is one
+user-facing outcome, so it is one `kind:user-story`, not an epic. `spec` writes
+the story, then `breakdown` cuts it into three tasks: query the filtered
+customers, serialize the CSV, return the download. Each task waits on the one
+before it. `deliver` implements them in order and opens three PRs as a single
+stack. The story stays open until review.
+
+If the tasks were independent, `deliver` would open separate PRs. A stack is for
+dependency, not decoration.
+
+### An epic that is really several outcomes
+
+Dates in the admin console ignore the viewer's workspace time zone. The rule is
+the same, but the surfaces are different: the customer list, the invoice detail
+and the audit log. That is an epic: one rule, three user stories. `spec` writes
+the epic, `breakdown` creates the stories, and `deliver` takes one story at a
+time. Three deliveries, each with its own review and PRs. No giant PR that
+changes every screen at once.
+
+### A technical task that stays a task
+
+A package still uses a deprecated HTTP client. There is no user-facing outcome
+and no story to tell: it is one `kind:task`. If the issue does not exist yet,
+`spec` creates it. Then `implement` writes the TDD loop, `commits` saves the work
+unit, `review` checks the committed diff, and `pr` opens it. One leaf, one PR.
+
+Choose the smallest shape that still makes each outcome reviewable.
 
 ## What makes it different
 
