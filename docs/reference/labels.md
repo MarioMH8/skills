@@ -21,8 +21,17 @@ Exactly one category label per ticket.
 | `kind:task` | One implementable unit. |
 | `kind:subtask` | A smaller unit under a task. |
 
-The **last level that opens a pull request** carries `type:*` and
-`ready-for:*`, whether that is a task or a subtask.
+The **leaf** (the issue with no children) carries `type:*` and `ready-for:*`.
+A task with subtasks is a container; only its subtasks are leaves.
+
+## Priority
+
+| Label | Meaning |
+| --- | --- |
+| `priority:critical` | Blocking; security or data loss. |
+| `priority:high` | Important; affects many users. |
+| `priority:medium` | Normal. |
+| `priority:low` | Nice to have. |
 
 ## Status: where it is
 
@@ -31,12 +40,14 @@ The **last level that opens a pull request** carries `type:*` and
 | no label | Never triaged. |
 | `status:needs-info` | Waiting on the reporter. |
 | `status:approved` | Specified and ready. |
+| `status:in-progress` | Being worked on. |
+| `status:needs-review` | Waiting on review. |
 | `status:blocked` | Waiting on another issue, named in the body. |
 | `status:wont-fix` | Will not be actioned; the reason is written down. |
 
 A ticket has exactly one status. `triage` moves external items through these
-states. `spec` creates tickets already approved for a leaf that an agent can
-take.
+states. `spec` and `breakdown` create tickets already approved for a leaf that an
+agent can take.
 
 ## Ready for: who can take it
 
@@ -61,11 +72,12 @@ Blocked by: #42
 ```text
 #123  kind:epic
 └── #124  kind:user-story
-    └── #125  kind:task        type:feature  status:approved  ready-for:agent
+    └── #125  kind:task        status:approved
         └── #126  kind:subtask type:feature  status:approved  ready-for:agent
 ```
 
-`#125` and `#126` can open pull requests. `#123` and `#124` cannot.
+`#126` is the leaf and can open a pull request. `#123`, `#124` and `#125` are
+containers.
 
 ## When the repository has no labels
 
@@ -76,5 +88,5 @@ Do not invent a vocabulary it does not have.
 - No `status:*`: use the repository's own gate, or none.
 - No `ready-for:*`: do not add it.
 
-`route` reads the labels before choosing a path. If the labels do not exist, the
-path degrades; it does not pretend.
+`breakdown` and `deliver` read the labels before creating or moving work. If the
+labels do not exist, the workflow degrades; it does not pretend.

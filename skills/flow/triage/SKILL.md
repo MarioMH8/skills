@@ -8,15 +8,15 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "2.0"
+  version: "2.1"
   category: flow
 ---
 
 # Triage
 
-Move raw issues through a small state machine. Tickets produced by `spec` are
-already agent-ready; do not send them through triage again. A pull request in
-scope is an issue with attached code: same states, same machine.
+Move raw issues through a small state machine. Tickets produced by `spec` or
+`breakdown` are already agent-ready; do not send them through triage again. A
+pull request in scope is an issue with attached code: same states, same machine.
 
 Every comment you post during triage starts with:
 
@@ -59,7 +59,7 @@ Present three buckets, oldest first:
 1. **Unlabelled**: never triaged.
 2. **`status:needs-info` with activity since the last triage note**: needs
    re-evaluation.
-3. **`status:approved` without `ready-for:*`**: ready but not routed.
+3. **`status:approved` without `ready-for:*`**: ready but unassigned.
 
 Include external PRs where the repository treats them as a request surface, and
 tag each line `[PR]` or `[issue]`. Discovery is for external items; an explicitly

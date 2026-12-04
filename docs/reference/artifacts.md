@@ -19,11 +19,12 @@ next agent, knows what happened without reading the whole conversation.
 ```text
 epic            kind:epic
 └── user story  kind:user-story
-    └── task    kind:task       type:* + ready-for:*
+    └── task    kind:task       status:approved
         └── subtask  kind:subtask  type:* + ready-for:*
 ```
 
-The last level that opens a pull request carries `type:*` and `ready-for:*`.
+The **leaf** (the issue with no children) carries `type:*` and `ready-for:*`.
+A task with subtasks is a container.
 Dependencies use `blocked_by` when available; otherwise the child body starts
 with `Blocked by: #N`.
 

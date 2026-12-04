@@ -11,6 +11,7 @@ Implements one approved leaf ticket with TDD, a two-axis review and an implement
 
 - The ticket is unapproved or blocked.
 - The work is still a multi-ticket epic; use `chart` and `spec` first.
+- The item is a user story; use `deliver`.
 
 ## What it needs
 
@@ -24,15 +25,16 @@ Implements one approved leaf ticket with TDD, a two-axis review and an implement
 - Code and tests in small commits.
 - A review with no blockers.
 - `docs/content/<issue>-<slug>.md` with pasted results.
-- A commit and a pull request.
+- A commit and a pull request when run alone; a commit and no PR when `deliver` coordinates.
 
 ## How it works
 
 1. Read the ticket and its context.
-2. Claim the ticket and create the branch.
+2. Claim the ticket and create the branch. When `deliver` coordinates, use the
+   base branch it passes for the stacked leaf.
 3. List the work units and forecast the diff size.
 4. Build in vertical TDD slices, committing as you go.
-5. Run `review`, write the record and deliver through `commits` and `pr`.
+5. Run `review`, write the record and deliver through `commits` and `pr`; when `deliver` coordinates, return after the record.
 
 ## Example
 
@@ -41,6 +43,7 @@ A task to reject empty note titles gets a failing test, the validation fix, a re
 ## Related skills
 
 - [`spec`](spec.md) — Turns a settled idea into a spec and a GitHub issue hierarchy with labels and dependencies.
+- [`deliver`](deliver.md) — Implements one user story as a dependency-ordered stack; stops each leaf before `pr`.
 - [`testing`](../stack/testing.md) — Writes Bun tests at pre-agreed seams, with the right layout and the repository's Object Mother and mock conventions.
 - [`review`](review.md) — Reviews a diff along two axes: the repository's standards and the ticket's spec.
 - [`commits`](../meta/commits.md) — Plans commits as reviewable work units with Conventional Commits and the repository's changeset rules.

@@ -12,6 +12,7 @@ New here? [Install](install.md) first, then follow the tutorial.
 | --- | --- |
 | A bug with a known trigger | [Fix a bug](guides/fix-a-bug.md) |
 | An idea that needs shape | [Ship a feature](guides/ship-a-feature.md) |
+| An approved epic that needs cutting | [breakdown](skills/flow/breakdown.md) |
 | A decision that is not settled | [Explore a decision](guides/explore-a-decision.md) |
 | An issue or PR you did not create | [Triage an issue](guides/triage-an-issue.md) |
 | Work that will outlive this session | [Hand off work](guides/hand-off-work.md) |
@@ -21,22 +22,23 @@ New here? [Install](install.md) first, then follow the tutorial.
 
 The library has three layers:
 
-- `flow` decides **when** and **in what order**. It starts with `route`.
+- `flow` decides **when** and **in what order**. The work item's `kind` and
+  `type` choose the entry point.
 - `stack` decides **how the code is written**. It starts with the repository's
   own conventions.
 - `meta` decides **how the work is recorded and shipped**. It ends with a
   commit, a pull request and a record.
 
-The workflow has three speeds:
+The workflow follows the work item:
 
-| Speed | Use it when | Path |
-| --- | --- | --- |
-| Fast | One file, no public contract change | `fix` → `review` → `commits` |
-| Standard | A feature with acceptance criteria | `grill` → `spec` → `implement` → `review` → `pr` |
-| Epic | Many sessions, packages or an open design | `chart` → `spec` → `implement` per leaf |
+| Item | Path |
+| --- | --- |
+| Epic | `breakdown` → `deliver` per US |
+| User story | `deliver`; use `breakdown` first if it is not cut yet |
+| Task or subtask | `implement` → `review` → `pr` |
+| Bug | `fix`, or a `type:bug` leaf inside a US |
 
-`route` reads the repository and chooses the speed. It is optional: every skill
-works on its own, and the repository's rules always win.
+Every skill runs the repository preflight. The repository's rules always win.
 
 ## Reference
 
@@ -50,5 +52,5 @@ works on its own, and the repository's rules always win.
 ## Why it is designed this way
 
 - [Why three layers](explanation/why-three-layers.md).
-- [How `route` decides](explanation/how-route-decides.md).
+- [How work flows](explanation/how-work-flows.md).
 - [The paper trail](explanation/the-paper-trail.md).

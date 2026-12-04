@@ -9,7 +9,6 @@ someone else's work, the table below records the source and the original skill.
 
 | Skill | Source | Original |
 | --- | --- | --- |
-| `route` | `mattpocock/skills` | `ask-matt` |
 | `grill` | `mattpocock/skills` | `grilling`, `grill-me`, `grill-with-docs` |
 | `spec` | `mattpocock/skills` | `to-spec`, `to-tickets` |
 | `implement` | `mattpocock/skills` | `implement` |

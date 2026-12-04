@@ -6,21 +6,24 @@ Check that it is installed where the agent scans:
 
 ```bash
 npx skills add MarioMH8/skills --list
-npx skills add MarioMH8/skills --skill route --skill review
+npx skills add MarioMH8/skills --skill breakdown --skill review
 ```
 
 If it is installed, the description may not match the task. Load the skill
-explicitly by name, or start with `route`.
+explicitly by name, or start with `breakdown` for an approved epic and `fix` for
+a known bug.
 
-## `route` picked the wrong path
+## The work item type is unclear
 
-`route` reads the repository before it classifies. If it chose `fix` for a
-contract change, the repository's `CONTRIBUTING.md` or the task description was
-ambiguous. Say the path you want:
+The workflow follows the issue's `kind` and `type`. If the item is still fog, use
+`chart`; if it is a new idea, use `grill` and then `spec`. Do not invent a router
+or a fifth category.
 
-> Use `diagnose`, not `fix`. The trigger is unknown.
+## `deliver` stopped in the middle
 
-The router is a suggestion, not a gate.
+Read the delivery comment. A blocked chain stops without stopping independent
+chains. Fix the blocker or remove the dependency; then rerun `deliver`, which
+resumes from the existing branches and PRs.
 
 ## The repository has no issue gate
 

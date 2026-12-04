@@ -6,7 +6,7 @@
 
 [![ci](https://github.com/MarioMH8/skills/actions/workflows/ci.yml/badge.svg)](https://github.com/MarioMH8/skills/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-Apache--2.0-2f81f7.svg)](LICENSE)
-[![skills](https://img.shields.io/badge/skills-34-6e7781.svg)](docs/skills/index.md)
+[![skills](https://img.shields.io/badge/skills-35-6e7781.svg)](docs/skills/index.md)
 
 </div>
 
@@ -28,32 +28,33 @@ failing test and stops at a pull request.
 
 | Layer | Answers | Examples |
 | --- | --- | --- |
-| `flow` | When, and in what order? | `route`, `grill`, `spec`, `implement`, `review` |
+| `flow` | When, and in what order? | `breakdown`, `deliver`, `spec`, `implement`, `review` |
 | `stack` | How is the code written? | `typescript`, `testing`, `react`, `tailwind` |
 | `meta` | How is work recorded and delivered? | `commits`, `pr`, `context`, `handoff` |
 
 `flow` decides the path. `stack` decides the code. `meta` decides the trail.
 The repository always wins.
 
-## Three speeds
+## Work item flow
 
-| Speed | When | Path |
-| --- | --- | --- |
-| Fast | One file, no contract change | `fix` → `review` → `commits` |
-| Standard | A feature with acceptance criteria | `grill` → `spec` → `implement` → `review` → `pr` |
-| Epic | Many sessions, packages or an open design | `chart` → `spec` → `implement` per leaf |
+| Item | Path |
+| --- | --- |
+| Epic | `breakdown` → `deliver` per US |
+| User story | `deliver`; use `breakdown` first if it is not cut yet |
+| Task or subtask | `implement` → `review` → `pr` |
+| Bug | `fix`, or a `type:bug` leaf inside a US |
 
 ```mermaid
 flowchart TD
-  T([task]) --> R{route}
-  R -->|"small bug"| F[fix] --> V[review]
-  R -->|"feature"| G[grill] --> S[spec] --> I[implement] --> V
-  R -->|"multi-session"| Ch[chart] --> S
-  V --> M[commits] --> P[pr]
+  E([epic]) --> B[breakdown] --> D[deliver per US]
+  U([user story]) --> D
+  T([task or subtask]) --> I[implement] --> V[review] --> P[pr]
+  G([bug]) --> F[fix] --> V
+  D --> V --> P
 ```
 
-`route` reads the repository and picks the speed. It is optional: every skill
-works on its own.
+The issue's `kind` and `type` choose the path. Every skill runs the repository
+preflight; the repository's rules always win.
 
 ## What makes it different
 
@@ -102,7 +103,7 @@ bunx skills@1.9.1 add MarioMH8/skills -g --agent claude-code --skill '*' -y
 bunx skills@1.9.1 add MarioMH8/skills -g --agent hermes-agent --skill '*' -y
 
 # A subset, project scope: Cursor
-bunx skills@1.9.1 add MarioMH8/skills --agent cursor --skill route --skill review
+bunx skills@1.9.1 add MarioMH8/skills --agent cursor --skill breakdown --skill review
 ```
 
 Omit `--agent` and `--skill` to choose interactively. `--list` shows the

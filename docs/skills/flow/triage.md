@@ -9,12 +9,13 @@ Moves incoming issues and pull requests through a small state machine and publis
 
 ## When not to
 
-- The ticket was produced by `spec`; it is already agent-ready.
+- The ticket was produced by `spec` or `breakdown`; it is already agent-ready.
 - You are implementing, not deciding what the item is.
 
 ## What it needs
 
 - The issue or PR, its comments and its diff.
+- The repository preflight.
 - The labels, the glossary and `docs/out-of-scope/`.
 
 ## What it produces
@@ -25,7 +26,7 @@ Moves incoming issues and pull requests through a small state machine and publis
 
 ## How it works
 
-1. Show the unlabelled, needs-info and unrouted buckets.
+1. Show the unlabelled, needs-info and unassigned buckets.
 2. Gather context and check for duplicates or prior rejections.
 3. Recommend a category and state, then verify the claim.
 4. Grill if needed and apply the outcome.
@@ -38,8 +39,9 @@ A vague feature request becomes a needs-info note with two concrete questions; a
 
 - [`grill`](grill.md) — Interviews you until every branch of the decision tree is resolved.
 - [`spec`](spec.md) — Turns a settled idea into a spec and a GitHub issue hierarchy with labels and dependencies.
+- [`breakdown`](breakdown.md) — Cuts an approved epic into user stories, tasks and leaves.
+- [`deliver`](deliver.md) — Implements one user story as a dependency-ordered stack.
 - [`implement`](implement.md) — Implements one approved leaf ticket with TDD, a two-axis review and an implementation record.
-- [`route`](route.md) — Reads the repository and picks the smallest workflow that still satisfies its gates.
 - [`context`](../meta/context.md) — Keeps the repository's memory consistent: glossaries, ADRs and implementation records.
 
 ## Source

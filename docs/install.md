@@ -60,7 +60,7 @@ bunx skills@1.9.1 add MarioMH8/skills -g --agent codex --skill '*' -y
 
 ```bash
 bunx skills@1.9.1 add MarioMH8/skills --agent cursor \
-  --skill route --skill review --skill implement
+  --skill breakdown --skill review --skill deliver
 ```
 
 ### List without installing
@@ -90,10 +90,10 @@ lock so another checkout can restore the same versions.
 bunx skills@1.9.1 list
 
 # Remove one project skill
-bunx skills@1.9.1 remove route
+bunx skills@1.9.1 remove breakdown
 
 # Remove one global skill
-bunx skills@1.9.1 remove route -g
+bunx skills@1.9.1 remove breakdown -g
 ```
 
 ## Hermes profiles

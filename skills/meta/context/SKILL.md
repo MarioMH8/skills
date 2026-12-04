@@ -8,7 +8,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "2.0"
+  version: "2.1"
   category: meta
 ---
 
@@ -119,6 +119,13 @@ Before exploring code:
 
 If a file does not exist, continue silently. Create it lazily, when there is a
 term or a decision to record.
+
+## Repository preflight
+
+Before planning, implementing or opening a pull request, read the
+[repository preflight](references/repository-preflight.md). It names the gate,
+base branch, checks, record location and hierarchy. `breakdown`, `implement`,
+`fix` and `pr` link here instead of repeating the same reads.
 
 ## Checklist
 

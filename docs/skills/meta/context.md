@@ -22,6 +22,7 @@ Keeps the repository's memory consistent: glossaries, ADRs and implementation re
 - `GLOSSARY-MAP.md` and per-context `GLOSSARY.md`.
 - `docs/adr/NNNN-*.md` for hard decisions.
 - Implementation records in `docs/content/`.
+- The shared repository preflight.
 
 ## How it works
 
@@ -29,6 +30,7 @@ Keeps the repository's memory consistent: glossaries, ADRs and implementation re
 2. Add a term only when it is resolved.
 3. Write an ADR only for a hard-to-reverse decision.
 4. Link the record to its issue hierarchy.
+5. Run the [repository preflight](../../../skills/meta/context/references/repository-preflight.md) before planning or implementing.
 
 ## Example
 

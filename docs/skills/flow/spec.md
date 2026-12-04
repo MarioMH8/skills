@@ -11,11 +11,13 @@ Turns a settled idea into a spec and a GitHub issue hierarchy with labels and de
 ## When not to
 
 - The idea is still open; go back to `grill`.
+- The epic is approved and only needs cutting; use `breakdown`.
 - The change is a one-file bug; use `fix`.
 
 ## What it needs
 
 - The settled decisions.
+- The repository preflight.
 - The repository's issue templates, labels and glossary.
 
 ## What it produces
@@ -38,8 +40,9 @@ Offline mode becomes an epic, two user stories, one task per surface and a subta
 ## Related skills
 
 - [`grill`](grill.md) — Interviews you until every branch of the decision tree is resolved.
+- [`breakdown`](breakdown.md) — Cuts an approved epic into user stories, tasks and leaves.
+- [`deliver`](deliver.md) — Implements one user story as a dependency-ordered stack.
 - [`implement`](implement.md) — Implements one approved leaf ticket with TDD, a two-axis review and an implementation record.
-- [`route`](route.md) — Reads the repository and picks the smallest workflow that still satisfies its gates.
 - [`triage`](triage.md) — Moves incoming issues and pull requests through a small state machine and publishes an agent-ready brief.
 - [`context`](../meta/context.md) — Keeps the repository's memory consistent: glossaries, ADRs and implementation records.
 

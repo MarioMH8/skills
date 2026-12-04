@@ -2,14 +2,12 @@
 name: pr
 description: >
   Open pull requests that satisfy the repository gates and make the decision
-  easy: a visual summary, scope, work units, verification, the repository
-  checklist, out-of-scope items, evidence and merge danger. Use when opening a
-  PR, turning a branch into a review, or splitting a large change into chained
-  pull requests.
+  easy: summary, scope, work units, verification, checklist, out-of-scope,
+  evidence and merge danger. Use when opening or reviewing a PR.
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "2.2"
+  version: "2.3"
   category: meta
 ---
 
@@ -20,8 +18,8 @@ decision easy: show the change, prove it works, say how dangerous the merge is.
 
 ## Before opening
 
-- Read `CONTRIBUTING.md`, `docs/agents/pull-requests.md` and the workflow
-  files.
+- Read `CONTRIBUTING.md`, `docs/agents/pull-requests.md`, the workflow files
+  and the [repository preflight](../context/references/repository-preflight.md).
 - The issue gate is satisfied: `status:approved`, or the repository's
   equivalent.
 - The branch is rebased on the base branch.
@@ -153,6 +151,9 @@ when the repository defines them; see [labels.md](references/labels.md).
 - A draft PR is for work in progress, not for avoiding the checklist.
 
 ## Chained PRs
+
+When `deliver` coordinates, it owns the stack; `pr` writes each body, labels and
+`Stack` section, not the topology.
 
 When the change approaches 400 lines:
 

@@ -19,4 +19,5 @@ skills/
 - `node scripts/validate.ts` enforces all of the above.
 
 Categories keep `npx skills` discovery working: the CLI walks up to three
-levels under `skills/`, so `skills/flow/route/SKILL.md` is found as `route`.
+levels under `skills/`, so `skills/flow/breakdown/SKILL.md` is found as
+`breakdown`.

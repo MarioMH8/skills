@@ -7,7 +7,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.1"
+  version: "1.2"
   category: flow
 ---
 
@@ -26,6 +26,9 @@ Do not use it for a one-file bug (`fix`) or for an effort whose approach is
 still fog (`chart`).
 
 ## Step 1 — write the spec
+
+Run the [repository preflight](../../meta/context/references/repository-preflight.md)
+first: it names the gate, the base branch, the labels and where the record goes.
 
 Keep it short enough to read in one sitting:
 
@@ -50,9 +53,9 @@ or move it to open questions.
 | One user-facing outcome | `kind:user-story` + `kind:task` children |
 | Several sessions or packages | `kind:epic` + `kind:user-story` + `kind:task` + `kind:subtask` |
 
-The last level that will open a pull request carries `type:*` and
-`ready-for:*`. Epics and user stories carry `kind:*`, `status:*` and
-`priority:*` only. Do not create an epic for a one-file change.
+The leaf (the issue with no children) carries `type:*` and `ready-for:*`. Epics,
+user stories and tasks with subtasks are containers and carry `kind:*`,
+`status:*` and `priority:*` only. Do not create an epic for a one-file change.
 
 ## Multi-finding tickets
 
@@ -104,7 +107,10 @@ No labels: use the repository's own vocabulary; do not invent a parallel one.
 
 ## Handoff
 
-Pick the first unblocked leaf and continue with `implement`.
+An approved epic that needs executable work uses `breakdown`; `spec` is for
+shaping a new idea. After breakdown, continue with `deliver` one user story at a
+time. For a new promise, pick the first unblocked leaf and continue with
+`implement`.
 
 ## Never
 

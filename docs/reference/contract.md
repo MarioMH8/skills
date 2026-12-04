@@ -68,7 +68,7 @@ Examples use placeholders such as `${REPOSITORY}` or `owner/repo`.
 
 | Category | Answers | Examples |
 | --- | --- | --- |
-| `flow` | When, and in what order | `route`, `grill`, `spec`, `implement`, `review` |
+| `flow` | When, and in what order | `breakdown`, `deliver`, `grill`, `spec`, `implement`, `review` |
 | `stack` | How code is written | `typescript`, `testing`, `hexagonal`, `react` |
 | `meta` | How work is documented and delivered | `agents`, `context`, `commits`, `pr` |
 
