@@ -43,15 +43,15 @@ The repository always wins.
 | New root issue | `spec`: task, user story or epic |
 | Epic | `breakdown` → `deliver` per US |
 | User story, standalone or under an epic | `breakdown` if it has no children, then `deliver` |
-| Task or subtask | `implement` → `review` → `pr` |
+| Task or subtask | `implement` → `commits` → `review` → `pr` |
 | Bug | `fix`, or a `type:bug` leaf inside a US |
 
 ```mermaid
 flowchart TD
   N([new idea]) --> G[grill] --> S[spec] --> R([task, US or epic])
-  R -->|task| I[implement] --> V[review] --> P[pr]
+  R -->|task| I[implement] --> C[commits] --> V[review] --> P[pr]
   R -->|US or epic| B[breakdown] --> D[deliver per US] --> V
-  Q([bug]) --> F[fix] --> V
+  Q([bug]) --> F[fix] --> C
 ```
 
 `spec` creates the root only; `breakdown` creates its children. A root task is a
@@ -61,14 +61,19 @@ repository preflight; the repository's rules always win.
 
 ## Examples
 
-The products below are fictional; the shapes are what matter.
+The products below are fictional; the shapes are what matter. Every path starts
+from an issue: the bug example has one, it just has no hierarchy.
 
 | Situation | Smallest path | What it leaves behind |
 | --- | --- | --- |
-| A nightly invoice export duplicates rows when a customer changes plan mid-run | `fix` → `review` → `commits` → `pr` | One failing test, one fix, one PR. No issue tree. |
+| A nightly invoice export duplicates rows when a customer changes plan mid-run | `fix` → `commits` → `review` → `pr` | One bug issue, one failing test, one fix (and any review fix), one PR. No issue tree. |
 | Support needs a CSV export of the filtered customer list | `spec` creates a user story; `breakdown` cuts three dependent tasks; `deliver` | US + three tasks; a three-PR stack; the US stays open for review. |
 | Every date in an admin console must follow the viewer's workspace time zone | `grill` → `spec` creates an epic; `breakdown` cuts one US per surface; `deliver` per US | Epic + three US; three delivery runs, not one giant PR. |
-| A package still uses a deprecated HTTP client | `spec` creates a task; `implement` → `review` → `pr` | One leaf, one PR; no epic and no stack. |
+| A package still uses a deprecated HTTP client | `spec` creates a task; `implement` → `commits` → `review` → `pr` | One leaf, one PR; no epic and no stack. |
+
+The work units are committed before the review. If the review finds something,
+the fix is another commit; review the new diff rather than folding it into the
+reviewed commit.
 
 The CSV export is one US because it is one user-facing outcome. Its leaves are
 the query, the serializer and the download response, in that order:
