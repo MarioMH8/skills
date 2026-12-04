@@ -11,8 +11,15 @@ prompt libraries turn into a pile of contradictory instructions.
 
 ## flow: the path
 
-`flow` starts with `route`, which reads the repository and chooses one of three
-speeds. The skills are small because each one makes a single decision:
+`flow` starts from the work item, not from a router. The issue's `kind` and
+`type` choose the entry point:
+
+- an epic uses `breakdown`, then `deliver` per US;
+- a user story uses `deliver`, or `breakdown` first if it is not cut yet;
+- a task or subtask uses `implement`;
+- a bug uses `fix`, or a `type:bug` leaf inside a US.
+
+The skills are small because each one makes a single decision:
 
 - Is this a bug or a feature?
 - Is the idea settled?
@@ -37,14 +44,15 @@ spaces, the repository is right.
 records, ADRs, glossaries and handoffs. It is the layer most libraries skip, and
 the one that decides whether a change can be reconstructed six months later.
 
-## Why a router
+## Why no router
 
-`route` exists because the first decision is usually "which process applies?",
-not "do the process". It reads the repository before it recommends anything, and
-it is optional: every skill can be loaded directly.
+A separate router duplicates the classification and is easy to skip. The issue's
+`kind` and `type` already name the entry point, and every skill runs the shared
+repository preflight before touching the work. There is no fourth process to
+choose.
 
-A router that duplicates the skills is worse than no router. This one only
-classifies and states the path.
+The repository wins over the classification. If its labels or hierarchy differ,
+the skill follows the repository and says so.
 
 ## Why the skills are small
 

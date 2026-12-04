@@ -9,11 +9,11 @@ The example repository is `acme/notes`. Replace it with yours.
 
 ```bash
 npx skills add MarioMH8/skills --list
-npx skills add MarioMH8/skills --skill route --skill fix --skill review --skill commits
+npx skills add MarioMH8/skills --skill fix --skill review --skill commits --skill pr
 ```
 
-The first command lists every skill. The second installs four into the current
-project. `route` is optional, but it makes the first step smaller.
+The first command lists every skill. The second installs the fast path into the
+current project.
 
 ## 2. Ask for the task, not the skill
 
@@ -21,12 +21,13 @@ Open your agent and describe the problem:
 
 > The test `notes.test.ts > rejects an empty title` is failing. Fix it.
 
-`route` reads the repository first: `AGENTS.md`, `CONTRIBUTING.md`, the labels,
-the package scripts and the base branch. Then it states the path before doing
+`fix` reads the repository first: `AGENTS.md`, `CONTRIBUTING.md`, the labels,
+the package scripts and the base branch. Then it states the gate before doing
 any work:
 
-> Path: `fix` → `review` → `commits`. Issue gate: `CONTRIBUTING.md` requires a
-> `type:bug` issue, so it is opened first. Checks: `bun test`, `bun run lint`.
+> Path: `fix` → `review` → `commits` → `pr`. Issue gate: `CONTRIBUTING.md`
+> requires a `type:bug` issue, so it is opened first. Checks: `bun test`,
+> `bun run lint`.
 
 If the repository has no issue gate, it says so and continues. If the cause is
 not obvious, it chooses `diagnose` instead of `fix`.
@@ -88,4 +89,5 @@ The PR is the end of this tutorial. Merging is a human decision.
 
 - [Fix a bug](guides/fix-a-bug.md) for the full fast path.
 - [Ship a feature](guides/ship-a-feature.md) for the standard path.
+- [breakdown](skills/flow/breakdown.md) when an approved epic needs cutting.
 - [All skills](skills/index.md) to see what else is available.

@@ -5,7 +5,6 @@
     "mattpocock/skills": {
       "license": "MIT",
       "adaptedSkills": [
-        "route",
         "grill",
         "spec",
         "implement",

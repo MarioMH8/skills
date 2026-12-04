@@ -7,10 +7,7 @@ when a change needs acceptance criteria before code.
 
 ```mermaid
 flowchart LR
-  A[grill] --> B[spec]
-  B --> C[implement]
-  C --> D[review]
-  D --> E[pr]
+  A[grill] --> B[spec] --> C[breakdown] --> D[deliver] --> E[review] --> F[pr]
 ```
 
 If the idea is not settled, add `research` before `grill`. If the effort spans
@@ -31,52 +28,61 @@ hidden constraints appear.
 
 - the problem and the outcome;
 - acceptance criteria that can be verified;
-- the issue hierarchy: epic, user story, task, subtask;
+- one top-level issue: a task, user story or epic;
 - dependencies with `blocked_by`;
-- labels on the leaf that will open the PR.
+- `type:*` and `ready-for:*` only when that root is a task (a leaf).
 
 The spec is a comment or an issue body, not a separate document nobody reads.
+`spec` creates the root only; `breakdown` creates its children.
 
-## 3. Implement one leaf with `implement`
+## 3. Cut the root with `breakdown`
 
-`implement` takes one approved, unblocked leaf ticket. It:
+`breakdown` turns an approved root into work:
 
-1. reads the issue, the parent story and the epic;
-2. claims the ticket and creates the branch;
-3. builds in TDD slices;
-4. runs `review`;
-5. writes `docs/content/<issue>-<slug>.md`;
-6. hands off to `commits` and `pr`.
+1. it accepts an epic, a standalone US, a US inside an epic, a phase, N user stories or the whole epic;
+2. it creates the sub-issues with full US and leaf bodies;
+3. it applies `kind`, `type`, `status:approved`, `ready-for:agent` and `priority:*`;
+4. it links the `blocked_by` edges.
 
-If a leaf is blocked, work on the blocker or pick another leaf. Do not remove
-the dependency.
+The US is the delivery unit; the leaves are the PRs. It is additive: a second run
+creates only what is missing. A root task skips `breakdown` and goes to
+`implement`; a root US or epic is a container and needs `breakdown`.
 
-## 4. Review before the PR
+## 4. Deliver one US with `deliver`
 
-`review` has two axes:
+`deliver` takes one approved US and its leaves:
 
-- **Standards**: the repository's rules and the Fowler smell baseline.
-- **Spec**: the acceptance criteria.
+1. builds the dependency graph and splits it into chains;
+2. implements each leaf with `implement`, without opening a PR;
+3. reviews each leaf before shipping it;
+4. opens all PRs at the end, with chained bases and a `Stack` section;
+5. creates one native stack per dependent chain.
 
-A blocker goes back to `implement`. A should-fix becomes a child issue under the
-parent. A nit does not grow the diff.
+A blocked chain stops without stopping independent chains. A bug found on the
+way becomes a `type:bug` leaf and is inserted into the chain.
 
-## 5. Open the PR
+## 5. Review and open the stack
 
-`pr` writes Summary, Scope, Work units, Verification, the repository checklist
-and Out of scope, plus evidence and merge danger when needed. The PR links the
-leaf and states which checks ran.
+`review` runs per leaf and once over the final stack. `pr` writes each PR body,
+labels and `Stack` section; `deliver` owns the topology.
+
+The story stays open after the delivery comment. A person or a repository
+automation closes it when every leaf is closed.
 
 ## The issue hierarchy
 
 ```text
 epic            kind:epic
 └── user story  kind:user-story
-    └── task    kind:task       type:* + ready-for:*
+    └── task    kind:task       status:approved
         └── subtask  kind:subtask  type:* + ready-for:*
 ```
 
-The last level that opens a pull request carries `type:*` and `ready-for:*`.
+The **leaf** is a task or subtask with no children; it carries `type:*` and
+`ready-for:*`. Epics and user stories are containers even before they have
+children; a task with subtasks is a container.
+A standalone user story or task can be the root; `breakdown` adds children to a
+container.
 
 ## When it goes wrong
 
@@ -84,6 +90,7 @@ The last level that opens a pull request carries `type:*` and `ready-for:*`.
 | --- | --- |
 | The idea has an unresolved fork | Back to `grill` |
 | The spec has no verifiable criterion | Back to `grill` then `spec` |
+| The root has no children | `breakdown`; a root US or epic is not deliverable yet |
 | The ticket is too large | Split it, or go back to `chart` |
 | The review finds a design problem | Open a child issue; do not grow the PR |
 | The implementation changes the contract | Stop, update the spec and the ADR |
@@ -94,4 +101,4 @@ The last level that opens a pull request carries `type:*` and `ready-for:*`.
 - [ ] The review has no blockers.
 - [ ] The implementation record exists and its results are pasted.
 - [ ] The commit follows the convention.
-- [ ] The PR links the leaf, lists the work units and verification, and states the merge danger.
+- [ ] The stack is linked, each PR links its leaf and the delivery comment is on the US.

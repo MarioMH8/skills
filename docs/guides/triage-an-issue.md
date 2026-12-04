@@ -38,7 +38,7 @@ Three buckets, oldest first:
 
 1. **Unlabelled**: never triaged.
 2. **`status:needs-info` with activity**: the reporter replied.
-3. **`status:approved` without `ready-for:*`**: ready but not routed.
+3. **`status:approved` without `ready-for:*`**: ready but unassigned.
 
 Include external PRs where the repository treats them as a request surface, and
 tag each line `[PR]` or `[issue]`.

@@ -1,6 +1,6 @@
 # All skills
 
-Thirty-four skills, three layers. Each page follows the same shape: what it
+Thirty-five skills, three layers. Each page follows the same shape: what it
 promises, when to use it, what it needs, what it leaves behind and one example.
 The `SKILL.md` remains the operational instruction; these pages are for the
 person choosing the skill.
@@ -11,9 +11,10 @@ person choosing the skill.
 
 | Skill | One line |
 | --- | --- |
-| [`route`](flow/route.md) | Reads the repository and picks the smallest workflow. |
 | [`grill`](flow/grill.md) | Interviews you until the decision tree is resolved. |
-| [`spec`](flow/spec.md) | Turns a settled idea into a spec and an issue hierarchy. |
+| [`spec`](flow/spec.md) | Turns a settled idea into a spec and a top-level issue. |
+| [`breakdown`](flow/breakdown.md) | Cuts an approved epic or user story into executable issues. |
+| [`deliver`](flow/deliver.md) | Implements one user story as a dependency-ordered stack. |
 | [`implement`](flow/implement.md) | Implements one approved leaf ticket with TDD and a record. |
 | [`fix`](flow/fix.md) | Fast path for a small bug with a known trigger. |
 | [`diagnose`](flow/diagnose.md) | Finds the root cause from a tight feedback loop. |
@@ -63,10 +64,12 @@ person choosing the skill.
 | Fix a bug with a known trigger | `fix` → `review` → `commits` |
 | Investigate a bug with no clear cause | `diagnose` → `fix` → `review` |
 | Turn an idea into a plan | `research` → `grill` → `spec` |
+| Cut an approved epic or standalone user story into executable issues | `breakdown` |
+| Deliver one user story as a stack | `deliver` → `review` → `pr` |
 | Map work that is too big for one session | `chart` → `spec` |
 | Implement an approved ticket | `implement` → `review` → `pr` |
 | Triage an issue or PR I did not create | `triage` |
-| Choose a workflow | `route` |
+| Choose a workflow | the issue's `kind` and `type` |
 | Decide where a seam goes | `codebase-design` → `testing` |
 | Write a test | `testing` |
 | Open a pull request | `commits` → `pr` |

@@ -8,11 +8,15 @@ see what changed, why, what was verified and what is still open.
 ```text
 epic            kind:epic
 └── user story  kind:user-story
-    └── task    kind:task       type:* + ready-for:*
+    └── task    kind:task       status:approved
         └── subtask  kind:subtask  type:* + ready-for:*
 ```
 
-The last level that opens a pull request carries `type:*` and `ready-for:*`.
+The **leaf** is a task or subtask with no children; it carries `type:*` and
+`ready-for:*`. Epics and user stories are containers even before they have
+children; a task with subtasks is a container.
+A standalone user story or task can be the root; `breakdown` adds children to a
+container.
 Dependencies use `blocked_by` when available; otherwise the child body starts
 with `Blocked by: #N`.
 

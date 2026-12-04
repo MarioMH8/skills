@@ -7,7 +7,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.1"
+  version: "1.2"
   category: flow
 ---
 
@@ -29,6 +29,7 @@ a vague ticket and discover the scope in the diff.
 
 - The issue and all its comments.
 - The parent story and the epic, for context.
+- The [repository preflight](../../meta/context/references/repository-preflight.md).
 - `GLOSSARY.md` (or legacy `CONTEXT.md`), `GLOSSARY-MAP.md` (or legacy
   `CONTEXT-MAP.md`) and the ADRs that touch the area.
 - `AGENTS.md`, `CONTRIBUTING.md`, `docs/agents/*`.
@@ -36,8 +37,8 @@ a vague ticket and discover the scope in the diff.
 ## Step 2 — claim and branch
 
 - Assign the issue to yourself and move it to `status:in-progress`.
-- Branch from the repository's base branch with a conventional name, for example
-  `feat/42-ticket-slug`.
+- Branch from the repository's base branch, or from the base `deliver` passes for
+  a stacked leaf, with a conventional name such as `feat/42-ticket-slug`.
 - Comment on the issue only if the repository expects it.
 
 ## Step 3 — plan the work units
@@ -85,12 +86,19 @@ A fast-path change records only a decision worth preserving.
 
 ## Step 7 — deliver
 
+- If `deliver` coordinates the US, stop before this step.
 - Follow the work-unit plan; commit each unit with `commits`.
 - Add a changeset when the repository uses changesets and package behavior
   changed.
 - Open the pull request with the plan's Work units, Verification and the checks
   actually run.
 - Never merge, publish or deploy.
+
+## Coordinated delivery
+
+When `deliver` owns the user story, stop after the record. Do not open the pull
+request; `deliver` opens the stack at the end and uses `pr` for each PR. The leaf
+keeps its branch, work units, review and record.
 
 ## Stop conditions
 

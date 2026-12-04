@@ -37,7 +37,7 @@ A billing rewrite becomes tickets for the pricing model, the invoice state machi
 ## Related skills
 
 - [`grill`](grill.md) — Interviews you until every branch of the decision tree is resolved.
-- [`spec`](spec.md) — Turns a settled idea into a spec and a GitHub issue hierarchy with labels and dependencies.
+- [`spec`](spec.md) — Turns a settled idea into a spec and a top-level issue.
 - [`probe`](probe.md) — Answers one design question with throwaway code, then keeps the answer and drops the code.
 - [`research`](research.md) — Investigates a question against primary sources and captures the findings in a cited Markdown note.
 

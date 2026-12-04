@@ -8,7 +8,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.0"
+  version: "1.1"
   category: flow
 ---
 
@@ -65,7 +65,8 @@ edges.
 
 When the way is clear, `spec` collapses the map into a buildable plan. Do not
 implement from the map directly: the map holds linked decisions, the spec holds
-the promise.
+the promise. If the effort is already an approved epic, `breakdown` cuts it into
+executable issues instead.
 
 ## Rules
 

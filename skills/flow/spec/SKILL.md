@@ -1,31 +1,35 @@
 ---
 name: spec
 description: >
-  Turn a settled idea into a spec and a GitHub issue hierarchy with labels and
-  dependencies. Use after a grill, when a feature needs acceptance criteria and
-  tickets, or when an epic must be split into work a single agent can pick up.
+  Turn a settled idea into a spec and a top-level issue: a task, a user story
+  or an epic. Use after a grill, when a feature needs acceptance criteria, or
+  when an effort needs a root issue for breakdown to cut.
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.1"
+  version: "1.3"
   category: flow
 ---
 
 # Spec
 
-A spec is a promise about what will be true when the work is done. The issue
-hierarchy is how that promise reaches an agent one leaf at a time.
+A spec is a promise about what will be true when the work is done. The top-level
+issue carries that promise; when it is a container, `breakdown` turns it into
+leaves.
 
 ## When to use
 
 - A `grill` produced a brief with decisions and open questions.
-- A feature has more than one deliverable.
-- An epic needs stories, tasks and dependencies.
+- A new root issue is needed: a `kind:task`, `kind:user-story` or `kind:epic`.
+- A feature needs verifiable acceptance criteria.
 
-Do not use it for a one-file bug (`fix`) or for an effort whose approach is
-still fog (`chart`).
+Do not use it for an existing root that needs children (`breakdown`), a one-file
+bug (`fix`) or an effort whose approach is still fog (`chart`).
 
 ## Step 1 — write the spec
+
+Run the [repository preflight](../../meta/context/references/repository-preflight.md)
+first: it names the gate, the base branch, the labels and where the record goes.
 
 Keep it short enough to read in one sitting:
 
@@ -42,17 +46,21 @@ Risks:          what could make this fail
 An acceptance criterion that cannot be verified is not a criterion. Rewrite it
 or move it to open questions.
 
-## Step 2 — choose the hierarchy
+## Step 2 — choose the top-level shape
 
-| Size | Shape |
-| --- | --- |
-| One deliverable | A single `kind:task` |
-| One user-facing outcome | `kind:user-story` + `kind:task` children |
-| Several sessions or packages | `kind:epic` + `kind:user-story` + `kind:task` + `kind:subtask` |
+| Size | Shape | Children |
+| --- | --- | --- |
+| One deliverable | `kind:task` | None; it is a leaf. |
+| One user-facing outcome | `kind:user-story` | Tasks, via `breakdown`. |
+| Several sessions or packages | `kind:epic` | US and tasks, via `breakdown`. |
 
-The last level that will open a pull request carries `type:*` and
-`ready-for:*`. Epics and user stories carry `kind:*`, `status:*` and
-`priority:*` only. Do not create an epic for a one-file change.
+`spec` creates roots. A US under an existing epic, a task under a US and a
+subtask are created by `breakdown`.
+
+The root is a **leaf** only when it is a `kind:task`; that task carries
+`type:*` and `ready-for:*`. Epics and user stories are containers even before
+they have children; a task with subtasks is a container. Do not create an epic
+for a one-file change.
 
 ## Multi-finding tickets
 
@@ -61,9 +69,9 @@ only when a finding is independently reviewable and revertible: it has its own
 behaviour, tests and reason to fail. Four rules for the same validation boundary
 are one deliverable; four independent behaviours are four.
 
-If the findings can be delivered independently, create child issues or chained
-PRs. If they share a boundary and a test, keep one ticket and list the units in
-the implementation plan.
+If the findings can be delivered independently, choose a user story or epic root
+and let `breakdown` cut it; do not create children in `spec`. If they share a
+boundary and a test, keep one task and list the units in the implementation plan.
 
 ## Step 3 — search before creating
 
@@ -74,42 +82,51 @@ gh issue list --state open --search "<terms>" --json number,title,labels
 Update an existing issue instead of opening a near-duplicate. One issue per
 decision; one ticket per deliverable.
 
-## Step 4 — create parent and children
+## Step 4 — create the root issue
 
-Create the parent first, then the children, then link them. Labels:
+Create one issue, not a tree. Labels:
 
 | Label | Where |
 | --- | --- |
-| `kind:epic` / `kind:user-story` / `kind:task` / `kind:subtask` | Every issue |
-| `type:bug` / `type:feature` / `type:refactor` / `type:chore` / `type:docs` | The leaf that opens a PR |
-| `priority:critical` / `high` / `medium` / `low` | Every issue |
-| `status:approved` | Only after the brief passes review |
-| `ready-for:agent` / `ready-for:human` | The leaf that opens a PR |
+| `kind:epic` / `kind:user-story` / `kind:task` / `kind:subtask` | The root |
+| `type:bug` / `type:feature` / `type:refactor` / `type:chore` / `type:docs` | The root `kind:task` (a leaf) |
+| `priority:critical` / `high` / `medium` / `low` | The root |
+| `status:approved` | The root, after the brief passes review |
+| `ready-for:agent` / `ready-for:human` | The root `kind:task` (a leaf) |
 
-Dependencies use GitHub's native `blocked_by`. The exact commands, including the
-database-id lookup, are in [issue-commands.md](references/issue-commands.md).
+Do not create children; `breakdown` does that. Dependencies use GitHub's native
+`blocked_by`. The exact commands, including the database-id lookup, are in
+[issue-commands.md](references/issue-commands.md).
 
 ## Step 5 — publish
 
-- The issue body contains the spec, with acceptance criteria as checkboxes.
-- The parent body lists its children.
-- Every child starts with `Part of #<parent>`.
+- The root body contains the spec, with acceptance criteria as checkboxes.
+- A root `kind:task` is the leaf: apply `type:*` and `ready-for:*`.
+- A root user story or epic is the promise: `breakdown` adds its children. Do
+  not add child placeholders.
 - Promoted issues are already approved: do not send them through triage again.
 
 ## Degradation
 
-No sub-issues: put a task list in the parent body and `Part of #N` in each
-child. No native dependencies: start each child body with `Blocked by: #N`.
 No labels: use the repository's own vocabulary; do not invent a parallel one.
+Sub-issues and dependencies are `breakdown`'s problem; `spec` only needs the
+root labels.
 
 ## Handoff
 
-Pick the first unblocked leaf and continue with `implement`.
+- A root `kind:task` → `implement`.
+- A root `kind:user-story` → `breakdown` (tasks) → `deliver`.
+- A root `kind:epic` → `breakdown` (US and tasks) → `deliver` per US.
+- A US under an existing epic → `breakdown`; do not use `spec` for children.
+
+A root US without children is a container, not a leaf; `breakdown` cuts it.
 
 ## Never
 
+- Create children; `breakdown` does that.
+- Put `type:*` or `ready-for:*` on a container.
 - Create an issue without acceptance criteria.
-- Put `type:*` on an epic or a user story.
 - Open a duplicate because searching was slower than creating.
-- Hide several independent deliverables in one ticket.
+- Hide several independent deliverables in one root: choose a US or epic and let
+  `breakdown` cut it.
 - Implement during `spec`.

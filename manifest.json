@@ -2,23 +2,6 @@
   "version": 1,
   "note": "Source of truth for the published skill catalog. status: planned (declared, not written yet), active (directory exists), deprecated (kept for history, replacedBy points to the successor).",
   "skills": {
-    "route": {
-      "category": "flow",
-      "core": true,
-      "status": "active",
-      "description": "Decide which workflow and which skills fit the task at hand.",
-      "replaces": [
-        "ask-matt"
-      ],
-      "adaptedFrom": [
-        {
-          "source": "mattpocock/skills",
-          "skills": [
-            "ask-matt"
-          ]
-        }
-      ]
-    },
     "grill": {
       "category": "flow",
       "core": true,
@@ -44,7 +27,7 @@
       "category": "flow",
       "core": true,
       "status": "active",
-      "description": "Turn a conversation into a spec and a GitHub issue hierarchy with dependencies.",
+      "description": "Turn a settled idea into a spec and a top-level task, user story or epic.",
       "replaces": [
         "to-spec",
         "to-tickets"
@@ -58,6 +41,13 @@
           ]
         }
       ]
+    },
+    "breakdown": {
+      "category": "flow",
+      "core": true,
+      "status": "active",
+      "description": "Split an approved epic or user story into user stories, tasks and leaves with labels, dependencies and agent-ready bodies.",
+      "replaces": []
     },
     "implement": {
       "category": "flow",
@@ -75,6 +65,13 @@
           ]
         }
       ]
+    },
+    "deliver": {
+      "category": "flow",
+      "core": true,
+      "status": "active",
+      "description": "Implement one user story as a dependency-ordered stack of leaf pull requests.",
+      "replaces": []
     },
     "fix": {
       "category": "flow",
