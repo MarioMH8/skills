@@ -7,7 +7,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.0"
+  version: "1.1"
   category: flow
 ---
 
@@ -53,6 +53,17 @@ or move it to open questions.
 The last level that will open a pull request carries `type:*` and
 `ready-for:*`. Epics and user stories carry `kind:*`, `status:*` and
 `priority:*` only. Do not create an epic for a one-file change.
+
+## Multi-finding tickets
+
+A ticket with several findings is not automatically several work units. Split
+only when a finding is independently reviewable and revertible: it has its own
+behaviour, tests and reason to fail. Four rules for the same validation boundary
+are one deliverable; four independent behaviours are four.
+
+If the findings can be delivered independently, create child issues or chained
+PRs. If they share a boundary and a test, keep one ticket and list the units in
+the implementation plan.
 
 ## Step 3 — search before creating
 
@@ -100,4 +111,5 @@ Pick the first unblocked leaf and continue with `implement`.
 - Create an issue without acceptance criteria.
 - Put `type:*` on an epic or a user story.
 - Open a duplicate because searching was slower than creating.
+- Hide several independent deliverables in one ticket.
 - Implement during `spec`.

@@ -7,46 +7,66 @@
 
 <One paragraph: the behaviour that changed, in the user's words.>
 
+## Scope
+
+- **Includes:** <The behaviour this PR delivers.>
+- **Excludes:** <What deliberately stays out.>
+
 ## Why
 
 Closes #<issue>
 
 <The problem, in one or two sentences.>
 
-## Evidence
+## Stack
 
-- **Before:** <screenshot, output or failing test run>
-  **After:** <screenshot, output or passing test run>
+<Only when chained. Remove this section otherwise.>
+Part <n> of <total> of #<epic>. Depends on #<previous>.
 
-## Merge danger
+## Work units
 
-**Door:** one-way | two-way
+- `<type(scope): summary>` (`<sha>`)
+- ...
 
-**Blast radius:** <local | package | app | consumers>
-
-<What could break, and how to roll back.>
-
-## How
-
-- <Decision worth reviewing>
-- <Trade-off>
-- <Anything a reviewer would otherwise ask>
-
-## Checks
+## Verification
 
 | Command | Result |
 | --- | --- |
 | `<command>` | <pass / fail / counts> |
 
+## PR checklist
+
+- [ ] Linked approved issue (`Closes #<issue>`)
+- [ ] Commits organized by deliverable work unit
+- [ ] Conventional Commits format used
+- [ ] Changeset added when package behaviour changed
+- [ ] Code self-reviewed
+
+## Out of scope
+
+- <Work deliberately left for another issue.>
+
+## Evidence
+
+<Only when the change is visual or behavioural: the before and the after.>
+
+## Merge danger
+
+<Required when the door is one-way or the blast radius is not local: door,
+blast radius and rollback.>
+
 ## Not verified
 
-- <Check that could not run, and why>
-- <Manual step that needs a human>
+- <Check that could not run, and why.>
+- <Manual step that needs a human.>
 
 ## Open questions
 
-- <What the reviewer must decide>
+- <What the reviewer must decide.>
 ```
+
+Adapt the checklist to the repository; use its checklist when it has one.
+Omit empty optional sections.
 
 ## Chained PR
 

@@ -8,7 +8,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.0"
+  version: "1.1"
   category: meta
 ---
 
@@ -27,6 +27,25 @@ documentation that explain it.
 - Reverting one commit must not remove unrelated work.
 - A refactor and a behaviour change go in separate commits, even in the same PR.
 - A formatting-only change is its own commit and says so.
+- A fixture belongs to the first unit whose behaviour needs it; do not stage a
+  fixture with an earlier unit.
+- Behaviour docs belong with the behaviour. A `docs(...)` commit is for
+  independent documentation or the issue record, not for describing a code
+  commit that is already too large.
+
+Do not use a `docs(...)` commit to compensate for a code commit that mixes
+several behaviours. Split the code, not the paperwork.
+
+## Before staging
+
+Answer these before `git add`:
+
+1. How many work units are in this diff? More than one means split.
+2. Does this commit contain code, tests, behaviour docs and the changeset for
+   one unit? Mark missing pieces as N/A; do not defer them to a follow-up
+   commit.
+3. Does it approach ~400 changed lines? Split the PR before staging.
+4. Is the changeset with the behaviour, not in a separate docs commit?
 
 ## Conventional Commits
 
@@ -97,8 +116,10 @@ hook is broken and you say why.
 ## Checklist
 
 - [ ] One behaviour per commit.
+- [ ] Work-unit plan exists and this commit matches one unit.
 - [ ] Conventional message, correct type and scope.
 - [ ] Test and docs in the same unit as the code.
-- [ ] Changeset when package behaviour changed.
+- [ ] Fixtures travel with the unit that needs them.
+- [ ] Changeset when package behaviour changed, in the behaviour commit.
 - [ ] No unrelated formatting or dependency bump.
 - [ ] `git diff --staged` reviewed before commit.

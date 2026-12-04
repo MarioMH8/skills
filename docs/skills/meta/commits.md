@@ -19,15 +19,16 @@ Plans commits as reviewable work units with Conventional Commits and the reposit
 ## What it produces
 
 - One commit per work unit.
+- A pre-staging audit that keeps one unit per commit.
 - A Conventional Commit message.
 - A changeset when package behaviour changed.
 
 ## How it works
 
-1. Group the diff by reason to review, not by file type.
+1. Check the work-unit plan and group the diff by reason to review, not by file type.
 2. Write the type and scope.
 3. Add the body only when it explains why.
-4. Stage and commit one unit at a time.
+4. Run the pre-staging audit, then stage and commit one unit at a time.
 
 ## Example
 
@@ -37,7 +38,7 @@ A feature and a dependency bump become two commits, not one `feat: update stuff`
 
 - [`implement`](../flow/implement.md) — Implements one approved leaf ticket with TDD, a two-axis review and an implementation record.
 - [`fix`](../flow/fix.md) — Fast path for a small bug: issue, reproduction, test, minimal fix, review and commit.
-- [`pr`](pr.md) — Opens pull requests that make the decision easy: a visual summary, evidence, merge danger and the repository gates.
+- [`pr`](pr.md) — Opens pull requests with Summary, Scope, Work units, Verification, the repository checklist, out of scope, evidence and merge danger.
 - [`review`](../flow/review.md) — Reviews a diff along two axes: the repository's standards and the ticket's spec.
 
 ## Source

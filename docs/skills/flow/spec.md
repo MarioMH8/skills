@@ -27,7 +27,7 @@ Turns a settled idea into a spec and a GitHub issue hierarchy with labels and de
 ## How it works
 
 1. Write the problem, the outcome and the acceptance criteria.
-2. Choose the smallest hierarchy that fits.
+2. Choose the smallest hierarchy that fits. Split only by independent deliverable, not by finding count.
 3. Search for duplicates before creating anything.
 4. Create the parent and children, link them and label the leaf.
 

@@ -7,7 +7,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.0"
+  version: "1.1"
   category: flow
 ---
 
@@ -40,15 +40,35 @@ a vague ticket and discover the scope in the diff.
   `feat/42-ticket-slug`.
 - Comment on the issue only if the repository expects it.
 
-## Step 3 — build
+## Step 3 — plan the work units
+
+Before writing code, list the units this ticket contains. A unit is one
+behaviour or deliverable that can be reviewed and reverted on its own.
+
+```text
+Work unit: <behaviour>
+  code:
+  tests:
+  docs:        <behaviour docs> | N/A
+  changeset:   <...> | N/A
+  revert:      <what can be removed alone>
+```
+
+- One behaviour is one unit. Several independent behaviours are several units,
+  child issues or chained PRs; decide before the diff mixes them.
+- If the forecast approaches ~400 changed lines, stop and split now.
+- Write the plan in the issue or the implementation record; keep it visible.
+
+## Step 4 — build
 
 - Use `testing` for the red-green loop: one failing test at a time.
-- Use `commits` for work units: code, test and record together.
+- Follow the plan; commit each unit with `commits`: code, test and record
+  together.
 - Run the narrowest check after each slice; run the full suite once at the end.
 - Keep the diff inside the ticket. When scope grows, stop and open a child
   issue instead of absorbing it silently.
 
-## Step 4 — review
+## Step 5 — review
 
 - Run `review` against the ticket's acceptance criteria and the repository
   standards.
@@ -57,18 +77,19 @@ a vague ticket and discover the scope in the diff.
   level and iterate. Do not hide the deficit in the pull request description.
 - A nit is not a deficit. Do not turn taste into scope.
 
-## Step 5 — record
+## Step 6 — record
 
 Write `docs/content/<issue>-<slug>.md` when the repository uses that folder and
 the change is standard or epic. Use [record-template.md](references/record-template.md).
 A fast-path change records only a decision worth preserving.
 
-## Step 6 — deliver
+## Step 7 — deliver
 
-- Commit in work units.
+- Follow the work-unit plan; commit each unit with `commits`.
 - Add a changeset when the repository uses changesets and package behavior
   changed.
-- Open the pull request with `Closes #<issue>` and the checks actually run.
+- Open the pull request with the plan's Work units, Verification and the checks
+  actually run.
 - Never merge, publish or deploy.
 
 ## Stop conditions
@@ -78,6 +99,8 @@ Stop and report instead of guessing when:
 - An acceptance criterion cannot be verified.
 - The change requires a contract decision nobody made.
 - Two tickets need the same file and one is not merged.
+- The ticket contains more than one independently reviewable behaviour; split
+  it before staging.
 - The fix grows beyond the ticket by more than a small fraction.
 
 Stopping is a valid outcome. A wrong implementation is not.

@@ -59,10 +59,10 @@ does not block the merge.
 `commits` turns the work into a Conventional Commit. `pr` opens the pull request
 with:
 
-- a short visual summary;
-- before-and-after evidence;
-- merge danger: one-way or two-way door, and the blast radius;
-- the checks that ran, and the ones that did not.
+- a short visual summary, scope and work units;
+- verification: the checks that ran, and the ones that did not;
+- the repository checklist and out-of-scope items;
+- evidence and merge danger when the change needs them.
 
 The PR is the end of this tutorial. Merging is a human decision.
 
@@ -74,7 +74,7 @@ The PR is the end of this tutorial. Merging is a human decision.
 | Failing test | Next to the code it covers |
 | Fix | One small commit |
 | Review | Two axes, findings classified |
-| Pull request | Summary, evidence, merge danger |
+| Pull request | Summary, work units, verification and checklist |
 
 ## If it goes wrong
 

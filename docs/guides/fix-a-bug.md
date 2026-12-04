@@ -56,10 +56,10 @@ to review.
 
 `pr` writes the body:
 
-- what changed, in one paragraph;
-- before-and-after evidence;
-- merge danger: one-way or two-way door, and the blast radius;
-- the checks that ran, and the ones that did not.
+- what changed, in one paragraph, with scope and work units;
+- verification: the checks that ran, and the ones that did not;
+- the repository checklist and out-of-scope items;
+- evidence and merge danger when the change needs them.
 
 ## When to escalate
 

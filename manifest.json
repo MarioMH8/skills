@@ -363,7 +363,7 @@
       "category": "meta",
       "core": true,
       "status": "active",
-      "description": "Open pull requests with a visual summary, evidence, merge danger and the repository gates.",
+      "description": "Open pull requests with Summary, Scope, Work units, Verification, the repository checklist, out of scope, evidence and merge danger.",
       "replaces": [
         "gentle-ai-chained-pr",
         "comment-writer"

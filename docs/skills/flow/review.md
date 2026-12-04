@@ -41,7 +41,7 @@ A PR that fixes a title but adds a helper with feature envy gets a standards fin
 
 - [`implement`](implement.md) — Implements one approved leaf ticket with TDD, a two-axis review and an implementation record.
 - [`fix`](fix.md) — Fast path for a small bug: issue, reproduction, test, minimal fix, review and commit.
-- [`pr`](../meta/pr.md) — Opens pull requests that make the decision easy: a visual summary, evidence, merge danger and the repository gates.
+- [`pr`](../meta/pr.md) — Opens pull requests with Summary, Scope, Work units, Verification, the repository checklist, out of scope, evidence and merge danger.
 - [`commits`](../meta/commits.md) — Plans commits as reviewable work units with Conventional Commits and the repository's changeset rules.
 - [`context`](../meta/context.md) — Keeps the repository's memory consistent: glossaries, ADRs and implementation records.
 - [`codebase-design`](../stack/codebase-design.md) — Gives a shared vocabulary for deep modules: a lot of behaviour behind a small interface, at a clean seam.

@@ -36,7 +36,7 @@ Rewrites AI-sounding prose so it reads like the author, without changing what it
 ## Related skills
 
 - [`skills`](skills.md) — Creates, edits and audits agent skills that stay small, portable and easy to route.
-- [`pr`](pr.md) — Opens pull requests that make the decision easy: a visual summary, evidence, merge danger and the repository gates.
+- [`pr`](pr.md) — Opens pull requests with Summary, Scope, Work units, Verification, the repository checklist, out of scope, evidence and merge danger.
 - [`typescript`](../stack/typescript.md) — Writes TypeScript and owns the comment and class rules.
 
 ## Source

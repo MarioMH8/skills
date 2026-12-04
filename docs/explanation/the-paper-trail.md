@@ -42,10 +42,10 @@ messages and a changeset when package behaviour changed.
 
 `pr` opens the pull request with:
 
-- a visual summary;
-- before-and-after evidence;
-- merge danger: one-way or two-way door, and the blast radius;
-- the checks that ran, and the ones that did not.
+- a visual summary, scope and work units;
+- verification: the checks that ran, and the ones that did not;
+- the repository checklist and out-of-scope items;
+- evidence and merge danger when the change needs them.
 
 The PR is a request for a decision. Merging is a human decision.
 
