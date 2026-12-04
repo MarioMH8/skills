@@ -1,6 +1,6 @@
 # fix
 
-Fast path for a small bug: issue, reproduction, test, minimal fix, review and commit.
+Fast path for a small bug: issue, reproduction, test, minimal fix, commit and review.
 
 ## When to use
 
@@ -22,14 +22,15 @@ Fast path for a small bug: issue, reproduction, test, minimal fix, review and co
 
 - A `type:bug` issue when the repository requires one.
 - A failing test and a minimal fix.
-- A review, a commit and a pull request.
+- A commit, a review and a pull request.
 
 ## How it works
 
 1. Read the gate.
 2. Reproduce the bug and capture the output.
 3. Write the failing test, then the minimal fix.
-4. Review, commit and open the PR.
+4. Commit the work unit.
+5. Review the committed diff and open the PR.
 
 ## Example
 

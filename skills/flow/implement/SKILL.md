@@ -7,7 +7,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.2"
+  version: "1.3"
   category: flow
 ---
 
@@ -71,11 +71,15 @@ Work unit: <behaviour>
 
 ## Step 5 — review
 
-- Run `review` against the ticket's acceptance criteria and the repository
-  standards.
-- If the review finds a real deficit, open a child issue under the parent (or
-  under this ticket when there is no parent), label it with the same `kind:*`
-  level and iterate. Do not hide the deficit in the pull request description.
+- Run `review` against the committed work units, the ticket's acceptance
+  criteria and the repository standards.
+- If the review finds a real deficit, fix it and commit the follow-up as a new
+  work unit; do not amend a commit that has already been reviewed. Then review
+  the new diff.
+- If the deficit belongs to another deliverable, open a child issue under the
+  parent (or under this ticket when there is no parent), label it with the same
+  `kind:*` level and iterate. Do not hide the deficit in the pull request
+  description.
 - A nit is not a deficit. Do not turn taste into scope.
 
 ## Step 6 — record
@@ -87,7 +91,7 @@ A fast-path change records only a decision worth preserving.
 ## Step 7 — deliver
 
 - If `deliver` coordinates the US, stop before this step.
-- Follow the work-unit plan; commit each unit with `commits`.
+- If review changed the diff, commit those review fixes as new work units.
 - Add a changeset when the repository uses changesets and package behavior
   changed.
 - Open the pull request with the plan's Work units, Verification and the checks

@@ -23,7 +23,7 @@ Implements one approved leaf ticket with TDD, a two-axis review and an implement
 
 - A work-unit plan with code, tests, docs, changeset and revert boundary.
 - Code and tests in small commits.
-- A review with no blockers.
+- A review of the committed diff with no blockers; review fixes are new units.
 - `docs/content/<issue>-<slug>.md` with pasted results.
 - A commit and a pull request when run alone; a commit and no PR when `deliver` coordinates.
 
@@ -34,7 +34,9 @@ Implements one approved leaf ticket with TDD, a two-axis review and an implement
    base branch it passes for the stacked leaf.
 3. List the work units and forecast the diff size.
 4. Build in vertical TDD slices, committing as you go.
-5. Run `review`, write the record and deliver through `commits` and `pr`; when `deliver` coordinates, return after the record.
+5. Review the committed work units, write the record and deliver through `pr`;
+   when `deliver` coordinates, return after the record. Review fixes are new
+   commits, not amendments.
 
 ## Example
 

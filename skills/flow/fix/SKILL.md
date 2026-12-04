@@ -1,13 +1,13 @@
 ---
 name: fix
 description: >
-  Fast path for a small bug: issue, reproduction, test, minimal fix, review and
-  commit. Use when the bug has a known trigger, the change is small, and the
+  Fast path for a small bug: issue, reproduction, test, minimal fix, commit and
+  review. Use when the bug has a known trigger, the change is small, and the
   repository's issue gate can be satisfied without a spec.
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.1"
+  version: "1.2"
   category: flow
 ---
 
@@ -50,13 +50,19 @@ The repository's gate wins over this skill. Where no gate exists, open a
 - No drive-by cleanups, no renamed files, no dependency bumps.
 - Run the narrow suite, then the repository's required checks.
 
-## Step 4 — review and commit
+## Step 4 — commit the work unit
 
-- Run `review` on the diff.
 - Use `commits` for the work unit: test, fix and record together.
 - Add a changeset only when package behavior changed.
 
-## Step 5 — pull request
+## Step 5 — review
+
+- Run `review` after the commit. The review surface is the committed diff.
+- If review finds a blocker, fix it and commit the follow-up as a new work
+  unit; do not amend a commit that has already been reviewed.
+- Re-run the checks that the change invalidates.
+
+## Step 6 — pull request
 
 - Body: what broke, the reproduction, the fix, the checks run.
 - Link the issue with `Closes #<n>`.
@@ -66,5 +72,7 @@ The repository's gate wins over this skill. Where no gate exists, open a
 
 - Fix without a reproduction.
 - Skip the issue the repository requires.
+- Review uncommitted work; commit the work unit first.
+- Fold review fixes into the reviewed commit.
 - Bundle a refactor or a style sweep.
 - Claim a check passed when it could not run.

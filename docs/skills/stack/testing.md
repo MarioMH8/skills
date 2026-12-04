@@ -36,7 +36,7 @@ A handler test uses `EntityMother` and `MockRepository`, asserts the result and 
 ## Related skills
 
 - [`implement`](../flow/implement.md) — Implements one approved leaf ticket with TDD, a two-axis review and an implementation record.
-- [`fix`](../flow/fix.md) — Fast path for a small bug: issue, reproduction, test, minimal fix, review and commit.
+- [`fix`](../flow/fix.md) — Fast path for a small bug: issue, reproduction, test, minimal fix, commit and review.
 - [`codebase-design`](codebase-design.md) — Gives a shared vocabulary for deep modules: a lot of behaviour behind a small interface, at a clean seam.
 - [`hexagonal`](hexagonal.md) — Structures TypeScript in domain, application and infrastructure layers with explicit ports and `Either`-based errors.
 

@@ -16,7 +16,7 @@ out of scope, test plan and verification.
 **Epic path**: The delivery workflow for an approved epic: `breakdown` → `deliver` per US. See [the three layers](../explanation/why-three-layers.md).
 
 **Fast path**: The smallest workflow, for a bug with a known trigger:
-`fix` → `review` → `commits` → `pr`.
+`fix` → `commits` → `review` → `pr`.
 
 **Flow**: The layer that decides **when** and **in what order**. The work item's
 `kind` and `type` choose the entry point.

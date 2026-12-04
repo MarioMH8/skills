@@ -9,7 +9,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "2.1"
+  version: "2.2"
   category: flow
 ---
 
@@ -18,6 +18,13 @@ metadata:
 Two axes, one evidence trail. The standards axis asks whether the code belongs
 in this repository; the spec axis asks whether it does what the ticket promised.
 Report them separately: one axis must not mask the other.
+
+## Before review
+
+The work units must be committed first. Uncommitted changes are not a review
+surface; commit them with `commits` before review. If the review requires
+changes, commit them as follow-up work units and review again. Do not amend a
+commit that has already been reviewed.
 
 ## 1. Pin the fixed point
 
@@ -142,4 +149,5 @@ review.
 - Rerank findings across axes.
 - Nitpick what the linter already owns.
 - Rewrite the branch yourself instead of leaving a finding.
+- Review uncommitted work; commit the work units first.
 - Call it reviewed when the tests never ran.

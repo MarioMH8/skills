@@ -10,7 +10,7 @@ point, and every skill runs the shared repository preflight.
 | New root (task, US or epic) | `spec` |
 | `kind:epic` | `breakdown` → `deliver` per US |
 | `kind:user-story` | `breakdown` if it has no children, then `deliver` |
-| `kind:task` / `kind:subtask` | `implement` → `review` → `pr` |
+| `kind:task` / `kind:subtask` | `implement` → `commits` → `review` → `pr` |
 | Bug | `fix`, or a `type:bug` leaf inside a US |
 
 A container (an epic, a user story or a task with children) is not a leaf. A
