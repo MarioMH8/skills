@@ -9,7 +9,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "2.1"
+  version: "2.2"
   category: meta
 ---
 
@@ -76,6 +76,7 @@ Part <n> of <total> of #<epic>. Depends on #<previous>.
 ## PR checklist
 
 - [ ] Linked approved issue (`Closes #<issue>`)
+- [ ] Exactly one `type:*` label applied, when the repository defines them
 - [ ] Commits organized by deliverable work unit
 - [ ] Conventional Commits format used
 - [ ] Changeset added when package behaviour changed
@@ -143,8 +144,11 @@ not obvious, write the steps.
 
 ## Labels and reviewers
 
-- Exactly one `type:*` label.
-- `ready-for:agent` or `ready-for:human` on the leaf that opens the PR.
+`gh pr create` does not add labels. Apply exactly one `type:*` after opening,
+when the repository defines them; see [labels.md](references/labels.md).
+
+- `ready-for:*` belongs on the leaf issue, not on the PR.
+- If the repository has no `type:*` labels, skip this and say so.
 - Request the reviewer who owns the area; do not broadcast.
 - A draft PR is for work in progress, not for avoiding the checklist.
 
@@ -183,6 +187,7 @@ the source is a long-lived branch.
 - Write "it works" without evidence.
 - Hide a one-way door in a wall of text.
 - Open a PR without the issue the repository requires.
+- Open a PR without the `type:*` label the repository requires.
 - Skip Work units, Verification or the repository checklist when the body has
   them.
 - Force-push a branch under review without saying so.

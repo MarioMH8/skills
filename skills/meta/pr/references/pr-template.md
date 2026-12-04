@@ -37,6 +37,7 @@ Part <n> of <total> of #<epic>. Depends on #<previous>.
 ## PR checklist
 
 - [ ] Linked approved issue (`Closes #<issue>`)
+- [ ] Exactly one `type:*` label applied, when the repository defines them
 - [ ] Commits organized by deliverable work unit
 - [ ] Conventional Commits format used
 - [ ] Changeset added when package behaviour changed
