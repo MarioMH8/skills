@@ -59,40 +59,47 @@ leaf; a root US or epic is a container and is not deliverable until it has
 children. The issue's `kind` and `type` choose the path. Every skill runs the
 repository preflight; the repository's rules always win.
 
-## Examples
+## What it looks like in practice
 
-The products below are fictional; the shapes are what matter. Every path starts
-from an issue: the bug example has one, it just has no hierarchy.
+The products are invented; the decisions are the point.
 
-| Situation | Smallest path | What it leaves behind |
-| --- | --- | --- |
-| A nightly invoice export duplicates rows when a customer changes plan mid-run | `fix` → `commits` → `review` → `pr` | One bug issue, one failing test, one fix (and any review fix), one PR. No issue tree. |
-| Support needs a CSV export of the filtered customer list | `spec` creates a user story; `breakdown` cuts three dependent tasks; `deliver` | US + three tasks; a three-PR stack; the US stays open for review. |
-| Every date in an admin console must follow the viewer's workspace time zone | `grill` → `spec` creates an epic; `breakdown` cuts one US per surface; `deliver` per US | Epic + three US; three delivery runs, not one giant PR. |
-| A package still uses a deprecated HTTP client | `spec` creates a task; `implement` → `commits` → `review` → `pr` | One leaf, one PR; no epic and no stack. |
+### A bug with one trigger
 
-The work units are committed before the review. If the review finds something,
-the fix is another commit; review the new diff rather than folding it into the
-reviewed commit.
+The nightly invoice export sometimes sends the same row twice when a customer
+changes plan mid-run. The cause is clear and the fix is small. Open one
+`type:bug` issue, reproduce it in a test, commit the fix, review the commit, and
+open one PR. If review asks for a change, make another commit. There is no epic
+and no stack. There is still an issue.
 
-The CSV export is one US because it is one user-facing outcome. Its leaves are
-the query, the serializer and the download response, in that order:
+### A story that deserves a stack
 
-```text
-US: export the filtered customer list
-├── task: query the filtered customers
-├── task: serialize the CSV (blocked by the query)
-└── task: return the download (blocked by the serializer)
-```
+Support wants to export the filtered customer list as CSV. That is one
+user-facing outcome, so it is one `kind:user-story`, not an epic. `spec` writes
+the story, then `breakdown` cuts it into three tasks: query the filtered
+customers, serialize the CSV, return the download. Each task waits on the one
+before it. `deliver` implements them in order and opens three PRs as a single
+stack. The story stays open until review.
 
-`deliver` opens the three PRs at the end and stacks them. If the tasks were
-independent, it would open separate PRs instead of forcing a stack.
+If the tasks were independent, `deliver` would open separate PRs. A stack is for
+dependency, not decoration.
 
-The time-zone work is an epic because it touches several surfaces that can be
-reviewed separately. Each US gets its own `deliver` run; they do not share a
-stack. The export bug and the HTTP client upgrade show the other end of the
-scale: a bug with one trigger goes straight to `fix`, and one technical
-deliverable is a single task that goes to `implement`.
+### An epic that is really several outcomes
+
+Dates in the admin console ignore the viewer's workspace time zone. The rule is
+the same, but the surfaces are different: the customer list, the invoice detail
+and the audit log. That is an epic: one rule, three user stories. `spec` writes
+the epic, `breakdown` creates the stories, and `deliver` takes one story at a
+time. Three deliveries, each with its own review and PRs. No giant PR that
+changes every screen at once.
+
+### A technical task that stays a task
+
+A package still uses a deprecated HTTP client. There is no user-facing outcome
+and no story to tell: it is one `kind:task`. If the issue does not exist yet,
+`spec` creates it. Then `implement` writes the TDD loop, `commits` saves the work
+unit, `review` checks the committed diff, and `pr` opens it. One leaf, one PR.
+
+Choose the smallest shape that still makes each outcome reviewable.
 
 ## What makes it different
 
