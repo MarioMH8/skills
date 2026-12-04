@@ -59,6 +59,36 @@ leaf; a root US or epic is a container and is not deliverable until it has
 children. The issue's `kind` and `type` choose the path. Every skill runs the
 repository preflight; the repository's rules always win.
 
+## Examples
+
+The products below are fictional; the shapes are what matter.
+
+| Situation | Smallest path | What it leaves behind |
+| --- | --- | --- |
+| A nightly invoice export duplicates rows when a customer changes plan mid-run | `fix` → `review` → `commits` → `pr` | One failing test, one fix, one PR. No issue tree. |
+| Support needs a CSV export of the filtered customer list | `spec` creates a user story; `breakdown` cuts three dependent tasks; `deliver` | US + three tasks; a three-PR stack; the US stays open for review. |
+| Every date in an admin console must follow the viewer's workspace time zone | `grill` → `spec` creates an epic; `breakdown` cuts one US per surface; `deliver` per US | Epic + three US; three delivery runs, not one giant PR. |
+| A package still uses a deprecated HTTP client | `spec` creates a task; `implement` → `review` → `pr` | One leaf, one PR; no epic and no stack. |
+
+The CSV export is one US because it is one user-facing outcome. Its leaves are
+the query, the serializer and the download response, in that order:
+
+```text
+US: export the filtered customer list
+├── task: query the filtered customers
+├── task: serialize the CSV (blocked by the query)
+└── task: return the download (blocked by the serializer)
+```
+
+`deliver` opens the three PRs at the end and stacks them. If the tasks were
+independent, it would open separate PRs instead of forcing a stack.
+
+The time-zone work is an epic because it touches several surfaces that can be
+reviewed separately. Each US gets its own `deliver` run; they do not share a
+stack. The export bug and the HTTP client upgrade show the other end of the
+scale: a bug with one trigger goes straight to `fix`, and one technical
+deliverable is a single task that goes to `implement`.
+
 ## What makes it different
 
 - **The repository wins.** `AGENTS.md`, `CONTRIBUTING.md` and its labels beat
