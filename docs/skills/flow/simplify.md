@@ -38,7 +38,7 @@ A fix adds a helper that wraps one call; `simplify` inlines it and removes the u
 
 - [`review`](review.md) — Reviews a diff along two axes: the repository's standards and the ticket's spec.
 - [`implement`](implement.md) — Implements one approved leaf ticket with TDD, a two-axis review and an implementation record.
-- [`fix`](fix.md) — Fast path for a small bug: issue, reproduction, test, minimal fix, review and commit.
+- [`fix`](fix.md) — Fast path for a small bug: issue, reproduction, test, minimal fix, commit and review.
 - [`codebase-design`](../stack/codebase-design.md) — Gives a shared vocabulary for deep modules: a lot of behaviour behind a small interface, at a clean seam.
 - [`typescript`](../stack/typescript.md) — Writes TypeScript that survives the strictest preset and owns the comment and class rules.
 

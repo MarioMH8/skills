@@ -6,7 +6,7 @@ repository's gate is known. If the cause is unknown, start with `diagnose`.
 ## The path
 
 ```text
-issue → reproduce → failing test → minimal fix → review → commit → PR
+issue → reproduce → failing test → minimal fix → commit → review → PR
 ```
 
 The fast path skips planning and the ticket hierarchy. It never skips the issue
@@ -44,13 +44,15 @@ At the reachable seam:
 If the fix needs a public contract change, a migration or several packages,
 stop. Keep the reproduction and move to `grill` → `spec`.
 
-## 4. Review and commit
-
-`review` receives the diff and the issue. It reports two axes: standards and
-spec. A blocker goes back to the fix. A should-fix becomes a child issue.
+## 4. Commit, then review
 
 `commits` turns the work into a Conventional Commit. One work unit, one reason
 to review.
+
+`review` receives the committed diff and the issue. It reports two axes:
+standards and spec. A blocker goes back to the fix and becomes a follow-up
+commit; a should-fix becomes a child issue. Do not amend the commit that was
+already reviewed.
 
 ## 5. Open the pull request
 
@@ -77,6 +79,7 @@ to review.
 - [ ] The repository checks ran, or the missing ones are named.
 - [ ] The review has no blockers.
 - [ ] The commit follows the repository's convention.
+- [ ] Review fixes are separate commits, not amendments.
 - [ ] The PR links the issue.
 
 ## Example
@@ -84,4 +87,5 @@ to review.
 > The test `notes.test.ts > rejects an empty title` fails. The repository
 > requires a `type:bug` issue. `fix` opens it, reproduces the failure, adds a
 > test for an empty title, trims the title before validation, runs `bun test`
-> and `bun run lint`, then hands the diff to `review`.
+> and `bun run lint`, commits the work unit and hands the committed diff to
+> `review`.

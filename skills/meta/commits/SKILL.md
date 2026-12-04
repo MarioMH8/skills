@@ -8,7 +8,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.1"
+  version: "1.2"
   category: meta
 ---
 
@@ -35,6 +35,13 @@ documentation that explain it.
 
 Do not use a `docs(...)` commit to compensate for a code commit that mixes
 several behaviours. Split the code, not the paperwork.
+
+## Before review
+
+Review starts from committed work units. Commit the units before running
+`review`; a review of uncommitted changes has no stable diff to cite. If the
+review requires changes, commit them as follow-up work units and review again.
+Do not amend a commit that has already been reviewed.
 
 ## Before staging
 
@@ -117,6 +124,7 @@ hook is broken and you say why.
 
 - [ ] One behaviour per commit.
 - [ ] Work-unit plan exists and this commit matches one unit.
+- [ ] Work units committed before review; review fixes are new units.
 - [ ] Conventional message, correct type and scope.
 - [ ] Test and docs in the same unit as the code.
 - [ ] Fixtures travel with the unit that needs them.

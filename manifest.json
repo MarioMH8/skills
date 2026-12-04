@@ -77,7 +77,7 @@
       "category": "flow",
       "core": true,
       "status": "active",
-      "description": "Fast path for a small bug: issue, reproduction, test, fix, review and commit.",
+      "description": "Fast path for a small bug: issue, reproduction, test, fix, commit and review.",
       "replaces": []
     },
     "diagnose": {

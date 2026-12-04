@@ -61,13 +61,13 @@ person choosing the skill.
 
 | I need to... | Skills |
 | --- | --- |
-| Fix a bug with a known trigger | `fix` → `review` → `commits` |
-| Investigate a bug with no clear cause | `diagnose` → `fix` → `review` |
+| Fix a bug with a known trigger | `fix` → `commits` → `review` |
+| Investigate a bug with no clear cause | `diagnose` → `fix` → `commits` → `review` |
 | Turn an idea into a plan | `research` → `grill` → `spec` |
 | Cut an approved epic or standalone user story into executable issues | `breakdown` |
 | Deliver one user story as a stack | `deliver` → `review` → `pr` |
 | Map work that is too big for one session | `chart` → `spec` |
-| Implement an approved ticket | `implement` → `review` → `pr` |
+| Implement an approved ticket | `implement` → `commits` → `review` → `pr` |
 | Triage an issue or PR I did not create | `triage` |
 | Choose a workflow | the issue's `kind` and `type` |
 | Decide where a seam goes | `codebase-design` → `testing` |

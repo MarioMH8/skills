@@ -37,7 +37,7 @@ An intermittent 500 becomes a 50% reproduction, a failing test at the HTTP seam 
 
 ## Related skills
 
-- [`fix`](fix.md) — Fast path for a small bug: issue, reproduction, test, minimal fix, review and commit.
+- [`fix`](fix.md) — Fast path for a small bug: issue, reproduction, test, minimal fix, commit and review.
 - [`testing`](../stack/testing.md) — Writes Bun tests at pre-agreed seams, with the right layout and the repository's Object Mother and mock conventions.
 - [`research`](research.md) — Investigates a question against primary sources and captures the findings in a cited Markdown note.
 - [`codebase-design`](../stack/codebase-design.md) — Gives a shared vocabulary for deep modules: a lot of behaviour behind a small interface, at a clean seam.

@@ -25,7 +25,7 @@ Open your agent and describe the problem:
 the package scripts and the base branch. Then it states the gate before doing
 any work:
 
-> Path: `fix` → `review` → `commits` → `pr`. Issue gate: `CONTRIBUTING.md`
+> Path: `fix` → `commits` → `review` → `pr`. Issue gate: `CONTRIBUTING.md`
 > requires a `type:bug` issue, so it is opened first. Checks: `bun test`,
 > `bun run lint`.
 
@@ -34,36 +34,39 @@ not obvious, it chooses `diagnose` instead of `fix`.
 
 ## 3. Let `fix` reproduce before it edits
 
-`fix` does four things in order:
+`fix` does five things in order:
 
 1. Reads the repository's gate and opens or finds the issue.
 2. Reproduces the failure and captures the exact output.
 3. Writes a failing test at the reachable seam, then the minimal fix.
-4. Runs the repository checks and hands the diff to `review`.
+4. Runs the repository checks and commits the work unit.
+5. Hands the committed diff to `review`.
 
 You should see a branch, a failing test, a small diff and a commit. If the
 agent edits code before reproducing, stop it: that is not the fast path.
 
 ## 4. Review the review
 
-`review` receives a fixed point and two axes:
+`review` receives a committed fixed point and two axes:
 
 - **Standards**: does the diff follow the repository's documented rules?
 - **Spec**: does it fix what the issue asked for?
 
 It reports both, side by side, and classifies findings as blocker, should-fix or
-nit. A blocker goes back to `fix`. A should-fix becomes a child issue. A nit
-does not block the merge.
+nit. A blocker goes back to `fix` as a follow-up commit. A should-fix becomes a
+child issue. A nit does not block the merge.
 
 ## 5. Open the pull request
 
-`commits` turns the work into a Conventional Commit. `pr` opens the pull request
-with:
+`pr` opens the pull request with:
 
 - a short visual summary, scope and work units;
 - verification: the checks that ran, and the ones that did not;
 - the repository checklist and out-of-scope items;
 - evidence and merge danger when the change needs them.
+
+If review required changes, add them as new commits before opening the PR; do
+not amend the reviewed commit.
 
 The PR is the end of this tutorial. Merging is a human decision.
 
@@ -73,7 +76,7 @@ The PR is the end of this tutorial. Merging is a human decision.
 | --- | --- |
 | Issue | `type:bug`, linked to the PR |
 | Failing test | Next to the code it covers |
-| Fix | One small commit |
+| Fix | One or more small commits, one per work unit |
 | Review | Two axes, findings classified |
 | Pull request | Summary, work units, verification and checklist |
 

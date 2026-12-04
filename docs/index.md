@@ -40,7 +40,7 @@ The workflow follows the work item:
 | New root issue | `spec`: task, user story or epic |
 | Epic | `breakdown` → `deliver` per US |
 | User story, standalone or under an epic | `breakdown` if it has no children, then `deliver` |
-| Task or subtask | `implement` → `review` → `pr` |
+| Task or subtask | `implement` → `commits` → `review` → `pr` |
 | Bug | `fix`, or a `type:bug` leaf inside a US |
 
 Every skill runs the repository preflight. The repository's rules always win.

@@ -6,6 +6,7 @@ Reviews a diff along two axes: the repository's standards and the ticket's spec.
 
 - A branch, a pull request or work in progress needs review.
 - Before a merge decision.
+- The work units are already committed.
 
 ## When not to
 
@@ -17,6 +18,7 @@ Reviews a diff along two axes: the repository's standards and the ticket's spec.
 - A fixed point (commit, branch, tag or merge base).
 - The spec and the standards files.
 - The Fowler smell baseline.
+- The committed work units; uncommitted changes are not a review surface.
 
 ## What it produces
 
@@ -33,6 +35,9 @@ Reviews a diff along two axes: the repository's standards and the ticket's spec.
 4. Apply the code-shape rules: comments only for why; functions belong to a class.
 5. Aggregate without merging or reranking the axes.
 
+If the review requires changes, commit them as follow-up work units and review
+the new diff; do not amend a commit that has already been reviewed.
+
 ## Example
 
 A PR that fixes a title but adds a helper with feature envy gets a standards finding and a passing spec report; a comment that narrates the helper is a code-shape finding.
@@ -40,7 +45,7 @@ A PR that fixes a title but adds a helper with feature envy gets a standards fin
 ## Related skills
 
 - [`implement`](implement.md) — Implements one approved leaf ticket with TDD, a two-axis review and an implementation record.
-- [`fix`](fix.md) — Fast path for a small bug: issue, reproduction, test, minimal fix, review and commit.
+- [`fix`](fix.md) — Fast path for a small bug: issue, reproduction, test, minimal fix, commit and review.
 - [`pr`](../meta/pr.md) — Opens pull requests with Summary, Scope, Work units, Verification, the repository checklist, out of scope, evidence and merge danger.
 - [`commits`](../meta/commits.md) — Plans commits as reviewable work units with Conventional Commits and the repository's changeset rules.
 - [`context`](../meta/context.md) — Keeps the repository's memory consistent: glossaries, ADRs and implementation records.
