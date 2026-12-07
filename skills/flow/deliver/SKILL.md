@@ -7,7 +7,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.2"
+  version: "1.3"
   category: flow
 ---
 
@@ -27,7 +27,8 @@ story (`breakdown`) or an epic (`breakdown`).
 
 ## Preconditions
 
-- Read the [repository preflight](../../meta/context/references/repository-preflight.md).
+- Read the repository preflight in the `context` skill
+  (`references/repository-preflight.md`).
 - The story and every leaf are approved; no open design decision remains.
 - The story has at least one leaf. If it has none, stop and run `breakdown`.
 - Every leaf has acceptance criteria and a test plan.

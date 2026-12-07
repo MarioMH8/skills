@@ -159,6 +159,12 @@ function checkReferences(skill: Skill, text: string): void {
     if (!target) continue;
     if (/^(https?:|mailto:|#)/.test(target) || target.includes("{")) continue;
     const cleanTarget = decodeURIComponent(target.split("#")[0] ?? "");
+    if (cleanTarget.startsWith("../")) {
+      fail(
+        `${skill.name}: reference ${target} escapes the skill directory; refer to other skills by name`,
+      );
+      continue;
+    }
     const resolved = path.resolve(skill.dir, cleanTarget);
     if (!existsSync(resolved)) {
       fail(`${skill.name}: broken reference ${target}`);

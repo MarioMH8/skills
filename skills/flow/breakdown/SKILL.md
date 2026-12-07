@@ -7,7 +7,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.1"
+  version: "1.2"
   category: flow
 ---
 
@@ -34,7 +34,8 @@ work another agent can pick up. It creates issues. It does not implement.
 
 - The root issue: an epic with its phase map, or a user story with its
   acceptance criteria.
-- The repository's [preflight](../../meta/context/references/repository-preflight.md).
+- The repository preflight in the `context` skill
+  (`references/repository-preflight.md`).
 - A scope selector: one US, a phase (name or number), a list of US, the whole
   epic or the standalone US. No selector means the whole root. If the scope is
   ambiguous, ask before creating anything.
@@ -87,7 +88,7 @@ Use the templates:
 
 For an epic, create the US first, then its tasks and subtasks. For a US, create
 its tasks and subtasks. Link the sub-issues and the `blocked_by` edges. Use the
-commands in [issue-commands.md](../spec/references/issue-commands.md); fall back
+commands in the `spec` skill's `references/issue-commands.md`; fall back
 to task lists and `Blocked by:` lines when the repository lacks sub-issues.
 
 Labels:

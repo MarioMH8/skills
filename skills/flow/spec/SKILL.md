@@ -7,7 +7,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.3"
+  version: "1.4"
   category: flow
 ---
 
@@ -28,8 +28,9 @@ bug (`fix`) or an effort whose approach is still fog (`chart`).
 
 ## Step 1 — write the spec
 
-Run the [repository preflight](../../meta/context/references/repository-preflight.md)
-first: it names the gate, the base branch, the labels and where the record goes.
+Run the repository preflight in the `context` skill
+(`references/repository-preflight.md`) first: it names the gate, the base branch,
+the labels and where the record goes.
 
 Keep it short enough to read in one sitting:
 
