@@ -7,7 +7,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.2"
+  version: "1.3"
   category: flow
 ---
 
@@ -30,7 +30,8 @@ smuggled into a bug fix is not a fast path.
 ## Step 1 — read the gate
 
 - `CONTRIBUTING.md`, `AGENTS.md` and `docs/agents/*`.
-- The [repository preflight](../../meta/context/references/repository-preflight.md).
+- The repository preflight in the `context` skill
+  (`references/repository-preflight.md`).
 - Does the repository require an approved issue before a pull request?
 - Which checks run on a pull request?
 

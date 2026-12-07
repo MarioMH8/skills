@@ -13,7 +13,8 @@ skills/
   skill replaces.
 - `SKILL.md` must follow the contract in [`../AGENTS.md`](../AGENTS.md).
 - Deeper material goes in `references/` inside the skill directory and is
-  linked from the body.
+  linked from the body. Refer to another skill by name, not by a relative path:
+  installation flattens categories, so `../` links break.
 - A skill that is declared but not written yet stays `status: planned` and has
   no directory.
 - `node scripts/validate.ts` enforces all of the above.

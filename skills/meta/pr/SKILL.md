@@ -7,7 +7,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "2.3"
+  version: "2.4"
   category: meta
 ---
 
@@ -19,7 +19,7 @@ decision easy: show the change, prove it works, say how dangerous the merge is.
 ## Before opening
 
 - Read `CONTRIBUTING.md`, `docs/agents/pull-requests.md`, the workflow files
-  and the [repository preflight](../context/references/repository-preflight.md).
+  and the `context` preflight (`references/repository-preflight.md`).
 - The issue gate is satisfied: `status:approved`, or the repository's
   equivalent.
 - The branch is rebased on the base branch.

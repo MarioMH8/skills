@@ -7,7 +7,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "2.0"
+  version: "2.1"
   category: flow
 ---
 
@@ -79,5 +79,5 @@ repository does not use.
 ## Attribution
 
 Adapted closely from `grilling` in `mattpocock/skills`, which is MIT licensed.
-The original notice is in
-[LICENSES/mattpocock-skills-MIT.txt](../../../LICENSES/mattpocock-skills-MIT.txt).
+The original notice is in `LICENSES/mattpocock-skills-MIT.txt` at the repository
+root.

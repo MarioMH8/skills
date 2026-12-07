@@ -7,7 +7,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.4"
+  version: "1.5"
   category: flow
 ---
 
@@ -30,7 +30,8 @@ a vague ticket and discover the scope in the diff.
 
 - The issue and all its comments.
 - The parent story and the epic, for context.
-- The [repository preflight](../../meta/context/references/repository-preflight.md).
+- The repository preflight in the `context` skill
+  (`references/repository-preflight.md`).
 - `GLOSSARY.md` (or legacy `CONTEXT.md`), `GLOSSARY-MAP.md` (or legacy
   `CONTEXT-MAP.md`) and the ADRs that touch the area.
 - `AGENTS.md`, `CONTRIBUTING.md`, `docs/agents/*`.
