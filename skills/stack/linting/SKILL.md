@@ -7,7 +7,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.1"
+  version: "1.2"
   category: stack
 ---
 
@@ -26,6 +26,12 @@ bun run lint:ci     # eslint --cache --cache-strategy content
 
 `lint:staged` runs through Husky on commit in repositories that use it. Run
 `lint:fix` before staging, not after the hook complains.
+
+When changing a staged-file hook, verify its path-to-command selection with a
+representative staged file and `bunx lint-staged --debug`; inspect the generated
+task map rather than inferring behavior from the config alone. Debug mode still
+executes the generated commands, so review them first and use an isolated
+worktree if they can make external requests or other side effects.
 
 ## Rules that bite
 
