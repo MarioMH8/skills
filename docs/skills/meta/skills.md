@@ -27,7 +27,7 @@ Creates, edits and audits agent skills that stay small, portable and easy to rou
 1. Decide whether it is a new skill or an extension.
 2. Write the description and the shape.
 3. Move detail to references.
-4. Validate and audit.
+4. Update the repository mirrors (catalog, docs, provenance, manifest), keep cross-skill references portable, validate links and audit.
 
 ## Example
 
