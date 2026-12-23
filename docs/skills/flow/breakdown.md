@@ -34,7 +34,7 @@ Splits an approved epic or user story into user stories, tasks and leaves with l
 4. Write the issues from the US and leaf templates, link them and apply the labels.
 5. Report created, existing and drifted items; hand each US to `deliver`.
 
-It is additive: never overwrites or closes an existing child. Project drafts are a repository-specific surface and stay outside this skill.
+It is additive: never overwrites or closes an existing child. Project drafts are a repository-specific surface: use them only when the repository workflow authorizes it, and never promote them without explicit permission.
 
 ## Example
 

@@ -7,7 +7,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.2"
+  version: "1.3"
   category: flow
 ---
 
@@ -41,8 +41,12 @@ work another agent can pick up. It creates issues. It does not implement.
   ambiguous, ask before creating anything.
 - Existing issues and sub-issues, to avoid duplicates.
 
-Do not read or promote project drafts. That is a repository-specific planning
-surface, not part of this portable skill.
+Check repository-specific planning instructions before deciding which planning
+surfaces are valid inputs. A repo may explicitly authorize reading project
+drafts as the source for a selected phase or story; use them as scope/context
+without treating that as approval to promote or create issues. Follow that
+repo's approval and promotion gate before materializing drafts as issues, and
+never edit or promote drafts unless explicitly authorized.
 
 ## Step 1 — read the root
 
@@ -68,16 +72,34 @@ and `priority:*`. A container carries `kind`, `status` and `priority`; no
 
 One US should be deliverable in one `deliver` run. Split it when it cannot.
 
-## Step 3 — check what exists
+## Step 3 — reconcile the plan with current state
+
+For a newly approved root, inspect its children as below. When resuming or
+revising an existing breakdown, also compare the plan with the repository and
+work delivered since it was written: read the current branch/status, recent
+relevant commits and PRs, then verify each claimed file or artifact in the
+canonical checkout and each claimed delivery against GitHub. Search the code for
+new public surfaces or architecture (for example, a CLI, API or server) before
+copying the old scope forward. Treat an issue's file link or decision-log claim
+as a lead, not proof that the artifact exists; if a cited source is missing,
+record that fact and name the actual evidence the plan will use instead.
 
 List the root's children: an epic's sub-issues or a US's tasks. Match a candidate
 by **parent relation + normalized title**. If the match is ambiguous, ask.
+Inspect native dependency edges as well as the labels and textual `Blocked by:`
+references; a ready label means the work is approved for an executor, not that
+it is unblocked. Never infer runnable issue counts from labels or prose alone.
 
 - Create only what is missing.
-- Never overwrite a body or a label on an existing child.
+- Never overwrite a body or a label on an existing child without explicit
+  authorization; for a requested plan revision, make only the authorized
+  edits and preserve unrelated decisions and issue identity.
 - Never close or delete a child that disappeared from the root.
 - Report the drift: missing children, children no longer in the root and
   title/label mismatches. A person decides what to do with them.
+- When adding a cross-cutting workstream, define its ownership, dependency
+  boundary and acceptance criteria at both parent and leaf level, then verify
+  that the parent-child links, blockers and scope counts all agree.
 
 ## Step 4 — write the issues
 
@@ -114,5 +136,6 @@ Do not implement, merge or deploy.
 - Create a leaf without acceptance criteria and a test plan.
 - Put `type:*` or `ready-for:*` on a container.
 - Create a second child because the title changed.
-- Promote or edit project drafts.
+- Treat a draft as approved work, or promote/edit it, unless the repository's
+  documented workflow or the user explicitly authorizes that state change.
 - Implement during breakdown.
