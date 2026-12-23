@@ -24,6 +24,12 @@ from the current top upward.
 gh api "repos/$REPO/stacks?pull_request=<number>"
 ```
 
+After creation, query through a member PR and verify the returned stack number,
+ordered PR numbers, and each PR's base/head refs against the planned chain. In a
+report or delivery comment, link the stack with its native URL/resource; do not
+reuse the first PR's URL as the stack link. Keep a separate list of the member
+PRs so reviewers can navigate the chain directly.
+
 ## Fallback
 
 If the Stacks API is unavailable:
