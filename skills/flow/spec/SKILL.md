@@ -7,7 +7,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.4"
+  version: "1.5"
   category: flow
 ---
 
@@ -32,6 +32,13 @@ Run the repository preflight in the `context` skill
 (`references/repository-preflight.md`) first: it names the gate, the base branch,
 the labels and where the record goes.
 
+When auditing a migration from document-driven specs to the epic/story/task
+workflow, inspect both the current spec system and the repository's actual issue
+hierarchy before proposing a mapping. Keep the audit and plan read-only until the
+user explicitly asks to materialize issues; preserve the source requirements as
+a contract, create only the near-term executable hierarchy, and do not invent
+placeholder leaves. See [planning migration](references/planning-migration.md).
+
 Keep it short enough to read in one sitting:
 
 ```
@@ -46,6 +53,12 @@ Risks:          what could make this fail
 
 An acceptance criterion that cannot be verified is not a criterion. Rewrite it
 or move it to open questions.
+
+For a reusable engine or library, define its host-independent boundary
+explicitly: inputs, outputs, allowed platform APIs, and forbidden framework or
+application dependencies. Put framework-specific integration in an outer
+adapter, and make the dependency boundary testable without naming a framework
+or application store.
 
 ## Step 2 — choose the top-level shape
 
@@ -62,6 +75,51 @@ The root is a **leaf** only when it is a `kind:task`; that task carries
 `type:*` and `ready-for:*`. Epics and user stories are containers even before
 they have children; a task with subtasks is a container. Do not create an epic
 for a one-file change.
+
+## Revalidate an existing spec after implementation changes
+
+Use this workflow when an epic or user story predates substantial work in the
+repository and the question is whether its promise still matches reality. This
+is a drift review, not permission to rewrite or expand the backlog.
+
+First classify the requested action. If the user asks only to verify that a
+file, commit or update reached a branch, perform a read-only check: fetch/read
+the named branch, verify the exact artifact and commit, and report the evidence.
+Do not turn discoveries from that check into issue edits, new tickets, commits
+or PRs unless the user separately authorized those changes. A broad earlier
+approval applies only to its agreed scope, not newly discovered follow-up work.
+
+1. Read the root issue, comments, decisions, acceptance criteria, phase map,
+   exclusions and current child/dependency state from GitHub. Follow linked
+   inventories or design records and verify that each referenced artifact
+   actually exists.
+2. Read the current repository guidance and state. Compare public exports,
+   implementation, tests and user-facing docs with the issue; use the code as
+   evidence, not the issue body or release notes alone. Check the latest relevant
+   release when compatibility or publication status matters.
+3. Build a concise delta table: still true, already delivered, superseded,
+   missing from the original scope, and unresolved. Cite the exact issue, file,
+   test or release for each consequential claim, and label inference separately
+   from verified fact.
+4. Reconcile affected children and dependencies using GitHub's parent/child
+   relations and current states; cross-check textual references when present.
+   Do not infer backlog totals from one search result or from prose mentions.
+5. Recommend the smallest update that restores a truthful promise. Keep valid
+   phases and tasks; separate unrelated repository hygiene from scope changes.
+   If adding a new cross-cutting deliverable would materially change workload,
+   present the alternatives and trade-offs before creating issues or changing
+   commitments.
+6. After the user settles any scope fork, update the root promise first, then
+   only the affected stories/tasks. Read back each changed issue and verify its
+   body, hierarchy and dependencies before reporting completion.
+
+Do not turn a review or existence-check request into remote edits. For a drift
+review, propose factual corrections and separate them from scope changes; apply
+even factual corrections only when the user authorized edits. Defer new work,
+new child issues and scope-changing commitments to the user's decision. A
+missing linked document is not an inventory: verify whether it exists on the
+named branch and decide with the user whether to create it or remove the
+reference.
 
 ## Multi-finding tickets
 
