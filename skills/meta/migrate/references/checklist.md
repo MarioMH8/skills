@@ -93,9 +93,12 @@ Minimum set:
 
 ## 10. Rulesets
 
-Compare with the reference: deletion, non-fast-forward, signed commits, PR
-required, required status checks. A first PR is needed before the checks can be
-required.
+Read the repository's current ruleset and branch protection through the forge
+UI or API. Compare effective policy with the canonical reference, but validate
+branch refs, required-check contexts, bypass actors, and enforcement for this
+repository rather than copying blindly. Establish and run required checks first;
+activate and read back the replacement ruleset before removing classic branch
+protection. Inspect open PRs for newly blocked reviews or unsigned commits.
 
 ## 11. CONTRIBUTING
 

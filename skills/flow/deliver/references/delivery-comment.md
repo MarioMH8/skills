@@ -15,14 +15,21 @@ Phase: <phase>
 
 ### Stacks
 
-| Stack | PRs | Base | Status |
+| Stack | PRs (bottom → top) | Base | Status |
 | --- | --- | --- | --- |
-| <1> | [#<n>](<url>), [#<n>](<url>) | `develop` → `<branch>` | <review / blocked> |
+| [<stack number>](<native stack URL>) | [#<n>](<PR URL>), [#<n>](<PR URL>) | `develop` → `<top branch>` | <review / blocked> |
+
+Use the native stack URL for the Stack column; never point it at a member PR.
+Populate stack membership and order from the API read-back, not from memory or
+the PR list. Keep PR links in the separate PRs column.
 
 ### Verification
 
-- `<command>` — <result>
-- `<command>` — <result>
+- `<command or CI check>` — <exact result for each leaf/PR>
+- <Confirm issue and PR labels, stack membership/order, and PR base/head state were read back live.>
+
+Do not report the story as complete while any leaf or PR remains open; state that
+the implementation is delivered for review and list the human's next action.
 
 ### Blocked or out of scope
 

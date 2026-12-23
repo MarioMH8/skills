@@ -7,7 +7,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.5"
+  version: "1.6"
   category: flow
 ---
 
@@ -24,7 +24,13 @@ is one PR, not one commit: a PR may contain several work-unit commits.
 - It is a leaf (`kind:task` or `kind:subtask`), not an epic or a user story.
 
 If any of these fails, stop and go back to `spec` or `triage`. Do not implement
-a vague ticket and discover the scope in the diff.
+a vague ticket and discover the scope in the diff. An explicit request to
+implement does not change a ticket's approval state: do not change labels or
+start implementation while its required approval gate is unmet; ask the
+maintainer to approve it first. This applies to sequential backlogs too: approval
+to continue after one PR lands is not approval for the next issue. Re-check each
+issue's live gate before claiming it; if approval is pending, stop at that issue
+without adding `status:approved` yourself.
 
 ## Step 1 — read
 
@@ -70,7 +76,7 @@ Work unit: <behaviour>
 - Follow the plan; commit one unit at a time with `commits`: code, test and
   record together. Do not `git add .` and call the leaf done when the plan has
   several units.
-- Run the narrowest check after each slice; run the full suite once at the end.
+- Run the narrowest check after each slice; run the full suite once at the end. Preserve each command's real exit status: run it directly, or use a pipeline that preserves it (for example, `pipefail` where supported), or capture the full log and inspect its exit code before narrowing the output. For a suite that calls a rate-limited live service, serialize attempts and stop when the service returns a limit response; do not retry for a green result.
 - Keep the diff inside the ticket. When scope grows, stop and open a child
   issue instead of absorbing it silently.
 
@@ -105,9 +111,37 @@ A fast-path change records only a decision worth preserving.
   --oneline`). Every planned unit must have its own commit; review fixes may add
   commits, but a commit that covers several planned units is not ready. Stop and
   rewrite the history with `commits` before opening.
-- Open the pull request with the plan's Work units, Verification and the checks
-  actually run.
-- Never merge, publish or deploy.
+- Check required issue labels and repository PR-validation workflows before
+  opening a pull request. Never add an approval label yourself; if a required
+  gate is missing, leave the work locally and ask the maintainer.
+- Do not push or publish a branch until the leaf is complete and the user's
+  request (or the coordinated delivery plan) authorizes delivery. In coordinated
+  mode, `deliver` owns the PR.
+- When all gates are met and delivery is authorized, open the pull request with
+  the plan's Work units, Verification and the checks actually run.
+- After opening, move the issue from in-progress to the repository's review
+  state when that is its workflow; read the issue labels back and report the
+  resulting state. In the final handoff, distinguish completed transitions from
+  actions still needed from the maintainer—never ask them to repeat a change
+  already made.
+- Never merge or deploy.
+
+## Delegated implementation
+
+When the harness supports delegation and the user asks for a subagent, delegate
+only the approved, bounded leaf and state its acceptance criteria, exclusive
+branch/worktree, required checks, and whether publication is authorized. Never
+let two agents share a worktree.
+
+Treat the agent's completion summary as a handoff, not verification. The parent
+must inspect the actual diff against the base, check the worktree and commit,
+independently run the relevant local checks, and read back the PR's state,
+`mergeStateStatus`, `reviewDecision`, mergeability, labels, and `gh pr checks`
+before reporting completion; green CI alone does not mean the PR is merge-ready.
+For parallel branches, compare changed paths and test each PR against its base;
+check overlapping pairs with `git merge-tree --write-tree` where available
+(Git 2.38+). Report actual output and the current PR state; do not infer success
+from the agent's claims or stale context.
 
 ## Coordinated delivery
 
