@@ -7,7 +7,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "2.4"
+  version: "2.5"
   category: meta
 ---
 
@@ -18,11 +18,10 @@ decision easy: show the change, prove it works, say how dangerous the merge is.
 
 ## Before opening
 
-- Read `CONTRIBUTING.md`, `docs/agents/pull-requests.md`, the workflow files
-  and the `context` preflight (`references/repository-preflight.md`).
-- The issue gate is satisfied: `status:approved`, or the repository's
-  equivalent.
+- Read `CONTRIBUTING.md`, `docs/agents/pull-requests.md`, the workflow files and the `context` preflight (`references/repository-preflight.md`).
+- The issue gate is satisfied: `status:approved`, or the repository's equivalent.
 - The branch is rebased on the base branch.
+- The history maps every planned work unit to its own commit; review fixes may add follow-up commits, so a literal count match is not required.
 - The required checks run locally, or you know exactly which ones cannot.
 - A changeset exists when package behaviour changed.
 
@@ -102,9 +101,7 @@ blast radius and rollback.>
 - <what the reviewer must decide>
 ```
 
-Adapt the checklist to the repository; use its checklist when it has one.
-Omit empty optional sections. State what did not run. A PR that hides a
-missing check is worse than one that admits it.
+Adapt the checklist to the repository; use its checklist when it has one. Omit empty optional sections. State what did not run. Treat observed behavior as evidence for this change, not a stable contract or library policy; do not add policy claims unless the issue or a recorded decision establishes them. A PR that hides a missing check is worse than one that admits it. Before reporting a PR or batch as ready, read back `gh pr checks` and the PR's `mergeStateStatus`, `reviewDecision` and mergeability; green CI alone does not satisfy required signatures, reviews or other ruleset gates. For parallel PRs, compare changed paths and simulate overlapping head pairs with `git merge-tree --write-tree` (Git 2.38+); if that command is unavailable, report that overlap simulation could not be run.
 
 ## Summary visuals
 
@@ -183,7 +180,7 @@ the source is a long-lived branch.
 
 ## Never
 
-- Merge, publish, deploy or trigger a release.
+- Merge, publish, deploy or trigger a release. Never use admin/bypass flags or another path to override branch protection, required checks, signatures or approval gates; report the exact blocker and leave the decision to the maintainer, even when asked to bypass it.
 - Claim CI passed without `gh pr checks`.
 - Write "it works" without evidence.
 - Hide a one-way door in a wall of text.
