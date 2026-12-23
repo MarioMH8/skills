@@ -7,7 +7,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.0"
+  version: "1.1"
   category: meta
 ---
 
@@ -68,8 +68,14 @@ Skill-specific mechanics: [skill-mechanics.md](references/skill-mechanics.md).
 
 1. Read the whole skill and its references.
 2. Check for overlap with a neighbouring skill before adding a section.
-3. Update `manifest.json` in the same change.
-4. Run the validator.
+3. Trace the repository's maintained mirrors and generated surfaces (catalog,
+   docs, provenance, manifest); update the source and every required counterpart
+   in the same change. Keep references portable across install layouts: link
+   within the same skill relatively, but refer to another skill by its name and
+   its own reference path; category directories may be flattened on install.
+   Ensure validation catches relative links that escape a skill directory.
+4. Run the repository's own schema, docs/link and type/build checks that apply;
+   a single skill validator does not prove its published docs are consistent.
 5. Keep the diff honest: a rename updates every pointer.
 
 ## Auditing
