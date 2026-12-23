@@ -8,7 +8,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.1"
+  version: "1.2"
   category: stack
 ---
 
@@ -157,6 +157,14 @@ export class RecordGuard {
 
 Other skills use functions to show module shape; this rule applies to the
 TypeScript application and library code you write.
+
+## Public type-contract tests
+
+For package export maps, dependency-free entrypoints and runtime/declaration parity, follow [Library package boundaries](references/library-package-boundaries.md).
+
+When an issue adds values to exported literal unions or fields to public interfaces, add compile-time contract coverage using the public barrel exports: assign each new literal to its exported type, use `satisfies` for representative object fields, and index required keys by name. Keep these tests in the test tree and confirm the repository's typecheck includes them; runtime tests cannot observe erased types. If the test suite expects runtime assertions, assert the representative values as literals without treating that as a substitute for the typecheck.
+
+Prove the contract test is wired to the compiler: temporarily remove one added union member, run typecheck and confirm it fails at the contract test, restore the source immediately, then rerun typecheck. Never commit the deliberate mutation. For fields parsed from API responses, inspect the runtime parser before choosing a type; for example, do not promise `Date` when the parser preserves a timestamp string.
 
 ## Errors
 
