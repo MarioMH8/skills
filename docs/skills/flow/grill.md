@@ -27,7 +27,7 @@ Interviews you until every branch of the decision tree is resolved.
 ## How it works
 
 1. Build the design tree of unresolved branches.
-2. Ask one question at a time, frontier first.
+2. Ask from the frontier, in the batch size the user wants.
 3. Offer a recommended answer with its reason.
 4. Record the decision before moving on.
 
