@@ -7,7 +7,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.0"
+  version: "1.1"
   category: meta
 ---
 
@@ -18,6 +18,9 @@ move and the traps, not the story of how you got there.
 
 Write it for unfinished work. Finished work belongs in the issue, the PR and
 `docs/content/`; `handoff` covers the gap between them.
+
+For a read-only repository continuity pass before writing the handoff, follow
+[repository continuity](references/repository-continuity.md).
 
 ## 1. Ask what comes next
 
