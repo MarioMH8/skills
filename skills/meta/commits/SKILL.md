@@ -8,7 +8,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.3"
+  version: "1.4"
   category: meta
 ---
 
@@ -47,6 +47,8 @@ review requires changes, commit them as follow-up work units and review again.
 Do not amend a commit that has already been reviewed.
 
 ## Before staging
+
+Inspect `git status` and the unstaged diff before editing or staging. Separate pre-existing user changes from the task: preserve them byte-for-byte, do not reset, overwrite, reformat, or stage them accidentally, and commit only the scoped work unless the user explicitly asks otherwise. A user's branch edits are intentional even if they differ from the task plan.
 
 Answer these before `git add`:
 
