@@ -7,7 +7,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.0"
+  version: "1.1"
   category: flow
 ---
 
@@ -28,14 +28,37 @@ Use **primary sources**: official documentation, source code, specifications and
 first-party APIs. Follow every claim to the source that owns it. A secondary
 write-up is a lead, not evidence.
 
+## Procedure
+
+1. Bound the question, repository, and permitted changes; keep investigation
+   separate from implementation unless the user asks for both.
+2. Read repository guidance, package metadata, public exports, implementation,
+   tests, and the current git state before forming conclusions.
+3. Compare the repository with the primary source in both directions: documented
+   surface versus implemented surface, then implemented contracts versus
+   documented and observed behavior.
+4. Verify consequential behavior with the smallest safe reproduction. Prefer an
+   injected fake transport for retries, parsing, and error paths; use restrained
+   live requests only to establish current API behavior.
+5. Check issues in the named repository and separate API/product gaps from
+   unrelated maintenance work.
+6. Write a cited note that distinguishes verified facts, code observations,
+   inferences, and unknowns; run checks only when relevant and report their
+   actual output.
+
 For each source, record:
 
 - The exact version or date.
 - The line, section or file that supports the claim.
 - Whether the claim is a fact, an inference or still unknown.
 
-Do not trust a summary, a snippet or a model's memory when the source is
-reachable. Do not invent a source.
+Do not trust a summary, a snippet or a model's memory when the
+source is reachable. Do not invent a source.
+
+## Optional references
+
+- SDK/API coverage and freshness reviews: [API library audit](references/api-library-audit.md).
+- Hardware/software ecosystem support: [hardware compatibility](references/github-hardware-compatibility.md).
 
 ## Output
 
