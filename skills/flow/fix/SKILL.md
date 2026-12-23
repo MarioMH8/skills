@@ -7,7 +7,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: mariomh8
-  version: "1.3"
+  version: "1.4"
   category: flow
 ---
 
@@ -35,8 +35,11 @@ smuggled into a bug fix is not a fast path.
 - Does the repository require an approved issue before a pull request?
 - Which checks run on a pull request?
 
-The repository's gate wins over this skill. Where no gate exists, open a
-`type:bug` issue before touching code.
+If the repository uses an issue tracker, open a `type:bug` issue before touching
+code even when it has no approval gate. If the repository has no issue tracker,
+do not invent one; proceed with the local fix and record the gap. The
+repository's gate adds any required status or approval; it does not replace the
+issue.
 
 ## Step 2 — reproduce
 
@@ -72,7 +75,7 @@ The repository's gate wins over this skill. Where no gate exists, open a
 ## Never
 
 - Fix without a reproduction.
-- Skip the issue the repository requires.
+- Work without an issue when the repository has an issue tracker.
 - Review uncommitted work; commit the work unit first.
 - Fold review fixes into the reviewed commit.
 - Bundle a refactor or a style sweep.

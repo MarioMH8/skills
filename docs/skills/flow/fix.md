@@ -20,7 +20,7 @@ Fast path for a small bug: issue, reproduction, test, minimal fix, commit and re
 
 ## What it produces
 
-- A `type:bug` issue when the repository requires one.
+- A `type:bug` issue when the repository has an issue tracker; do not invent one when it has none.
 - A failing test and a minimal fix.
 - A commit, a review and a pull request.
 
